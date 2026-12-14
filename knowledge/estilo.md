@@ -1,3 +1,5 @@
+Nota: este archivo es la base constante. Lo que cambia en cada video está en laboratorio.md.
+
 # Style reference (pikacodes-style reel)
 
 Big white bold hook text with a small doodle or sticker; fast cuts to b-roll; vertical split screen (screen capture top, real shot below); two-font text (white bold sans plus pale-yellow serif italic); glassmorphism card with app logos; code overlay tinted purple over the face; black-background inserts with a small rounded clip in the center. Brand colors: black, white, red #E11D2E.
@@ -14,7 +16,7 @@ Seleccionados de una lista de 20 estilos para video corto hablando a cámara, se
 
 Los otros 15 estilos quedan descartados por ahora.
 
-# Lenguaje de movimiento (de su portafolio)
+# Lenguaje de movimiento (de su portafolio) - parte de la base
 
 Todo movimiento es suave, sin saltos bruscos. Valores tomados del código del portafolio, para traducir a video:
 - Curva principal: ease in-out suave, cubic-bezier(0.44, 0, 0.56, 1). Es la curva por defecto de transiciones y entradas.
