@@ -42,3 +42,18 @@ Captions dentro del video:
 - Una palabra a la vez, grandes, en blanco, centradas en pantalla. Cambian con cada palabra, siguiendo la voz.
 
 Tomas: ver tomas.md.
+
+## heigijeong (subtítulos de mayor impacto)
+El reel es una lección de captions con diseño (es un anuncio de una app; se toma la técnica, no el producto).
+
+Sistema de dos capas:
+- Capa base: subtítulo pequeño y discreto, sans clara, centrado en la parte baja, una frase corta a la vez. Acompaña sin competir con la cara.
+- Capa de impacto: una frase o palabra grande en serif cursiva, centrada, aparece como acento. Lo que se lee en el video es "la mayoría de los captions son silenciosos, hazlos ruidosos"; la lectura que se hace aquí es usar una de estas frases grandes cada pocos segundos (cada unos 5 s) para marcar las ideas clave.
+
+Tipografía: serif editoriales como EB Garamond, Instrument Serif y Playfair Display, frente a captions genéricos. La diferencia entre "se ve amateur" y "se ve intencional" está en elegir bien la fuente y repetirla siempre.
+
+Ajustes de texto: centrado; tamaño alrededor del 70% del máximo; interlineado apretado (~1.1); espaciado entre letras ligeramente negativo; reutilizar siempre los mismos ajustes.
+
+Otros recursos: título de apertura en dos líneas con mezcla de sans pequeña y serif cursiva grande; tarjetas de texto sobre fondo degradado con ejemplos "esto se ve amateur / esto se ve intencional".
+
+Para Juan Pablo (por confirmar): combinar con el contraste de color de allenvert (palabra clave en rojo #E11D2E) y tomar las serif de arriba para las frases de impacto.
