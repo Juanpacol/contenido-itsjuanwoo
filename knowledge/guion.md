@@ -12,3 +12,16 @@ Marca personal: dejar momentos que técnicamente sobran pero muestran quién es 
 El guion de montaje (orden de grabación) solo hace falta en producciones grandes.
 
 Fuente: fuentes/guion-christian-belmont.md. Voz: ver voz.md.
+
+# Flujo oficial: de la idea al guion
+
+Juan Pablo manda la idea en bruto (audio transcrito, notas o una frase) y el agente la estructura con él en un solo documento: guiones/<nombre>.md. Se edita ese mismo archivo, sin versiones paralelas.
+
+1. Idea en bruto, sin orden.
+2. El agente hace 3 preguntas cortas: qué debe sentir o aprender quien lo vea, por qué lo necesita ahora, qué debe hacer al final. De ahí salen el hook y el CTA.
+3. Guion narrativo: la idea en orden, con las palabras y muletillas de Juan Pablo (ver voz.md). Él lo corrige hasta aprobarlo.
+4. Solo con el narrativo aprobado: guion técnico con plano, efecto y puntos de pausa (ver ritmo.md), con los colores de fases de arriba.
+5. Lista de material real que hay que tener antes de editar (capturas, grabaciones). No se inventan gráficos.
+6. Entrega: el archivo único queda listo para el editor.
+
+Reglas: las ideas y frases son de Juan Pablo; el agente ordena y recorta, no inventa hechos ni cifras sobre él.
