@@ -22,3 +22,15 @@ Reglas de fluidez:
 - Cambiar de tipo de toma, no solo de ángulo.
 - Grabar siempre más tomas de manos y de detalle (de 5 a 10 segundos cada una); son las que arreglan los cortes.
 - Mantener la luz y el entorno consistentes entre tomas.
+
+# Tomas del día a día
+
+Para que el video sea más dinámico, además de las tomas de trabajo se graban momentos reales de la rutina de Juan Pablo. Siempre reales, nunca montados.
+
+Menú de ideas (se elige según el tema, no todo a la vez): gimnasio o entrenamiento, caminar o ir al trabajo, café o comida, estudiar con cuaderno, programar de noche, reuniones o llamadas (sin mostrar datos de terceros), organizar el escritorio, ciudad y entorno, objetos de uso diario.
+
+Cómo se usa:
+- El director-de-tomas pregunta a Juan Pablo qué hace esa semana y propone de ahí 3 a 5 tomas que respalden lo que se dice en el guion.
+- Cada toma de 5 a 10 segundos, vertical, con buena luz y sin ruido molesto.
+- Todo lo grabado y no usado va al banco: assets/banco-de-tomas/, organizado por tipo (trabajo, entrenamiento, ciudad, objetos...). Antes de pedir tomas nuevas se revisa el banco.
+- No se muestran datos privados, pantallas con información sensible, ni nombres o logos de la universidad y profesores.
