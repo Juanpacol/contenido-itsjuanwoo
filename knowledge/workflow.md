@@ -1,6 +1,6 @@
 # Workflow
 
-0. Setup: one folder under projects/ per video, one working composition, vertical 9:16. Derive 4:5 only when asked.
+0. Setup: one folder under videos/ per video, one working composition, vertical 9:16. Derive 4:5 only when asked.
 1. Script: in the user's spoken voice (knowledge/voice.md). Cold open with the fact.
 2. Material: request real captures before editing.
 3. Rough cut: transcribe, fix transcript, remove stutters.

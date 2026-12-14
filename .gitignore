@@ -1,5 +1,5 @@
-projects/*
-!projects/.gitkeep
+videos/*
+!videos/.gitkeep
 *.mp4
 *.mov
 node_modules/
