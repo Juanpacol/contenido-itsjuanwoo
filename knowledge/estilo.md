@@ -28,4 +28,17 @@ En video: las transiciones de texto, tarjetas y B-roll usan esa curva y esos tie
 
 # Referentes
 
-Pendiente: Juan Pablo comparte los referentes. De cada uno se anotan solo los rasgos que se quieren (transiciones, tipografía, ritmo, color, sonido) y se unifican en reglas propias.
+De cada referente se anotan solo los rasgos que Juan Pablo quiere y se unifican en reglas propias.
+
+## allenvert (portadas, captions y tomas)
+Lo que le gusta a Juan Pablo: la personalidad de las portadas, los captions con contraste de color y el flujo de las tomas.
+
+Portadas:
+- Texto gancho grande en la mitad superior, él en la mitad inferior, en su entorno de trabajo.
+- Dos tipografías: sans blanca gruesa para la frase y, en las palabras clave, otra tipografía de personalidad (cursiva o display) en un color de contraste (amarillo). Ese contraste de tipo y color es lo que da la identidad.
+- Para su marca: la palabra clave en rojo #E11D2E (por confirmar si prefiere otro color).
+
+Captions dentro del video:
+- Una palabra a la vez, grandes, en blanco, centradas en pantalla. Cambian con cada palabra, siguiendo la voz.
+
+Tomas: ver tomas.md.
