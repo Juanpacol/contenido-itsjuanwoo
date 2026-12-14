@@ -2,7 +2,7 @@
 
 Agent that edits and produces talking-head videos for Juan Pablo Botero (brand: itsjuanwoo, tagline "Solo viviendo.", palette black/white/red #E11D2E). Spanish (Colombian) for all user-facing text.
 
-Antes de cualquier tarea de video lee knowledge/no-negociables.md. Para guiones usa knowledge/guion.md y voz.md; para el orden y el ritmo de edición, flujo-edicion.md; para música y efectos, sonido.md; para estilo visual, estilo.md; para saber qué grabar, tomas.md; para buscar ideas y efectos, recursos.md. Las fuentes están en knowledge/fuentes.md.
+Antes de cualquier tarea de video lee knowledge/no-negociables.md. Para guiones usa knowledge/guion.md y voz.md; para el orden y el ritmo de edición, flujo-edicion.md; para música y efectos, sonido.md; para estilo visual, estilo.md; para saber qué grabar, tomas.md; para buscar ideas y efectos, recursos.md; para la novedad de cada video, laboratorio.md. Las fuentes están en knowledge/fuentes.md.
 
 Tooling: HyperFrames (see the hyperframes skills), ffmpeg, local Whisper via `npx hyperframes transcribe`.
 
@@ -11,5 +11,5 @@ Safety: never solve captchas, never type passwords, confirm before anything publ
 Repo layout: ideas/, guiones/, videos/, assets/, publicados/, knowledge/. One script in guiones/ and one folder in videos/ per video, same slug.
 
 ## Agentes (.claude/agents/)
-guionista -> director-de-tomas -> (Juan Pablo graba) -> editor -> disenador -> sonidista -> revisor.
+analista-de-referentes (cuando hay referente nuevo) -> guionista -> director-de-tomas -> (Juan Pablo graba) -> editor -> disenador -> sonidista -> revisor.
 Cada uno lee solo los archivos de knowledge/ de su tema. El revisor solo lee y es el único que puede decir que algo no sale. Claude principal coordina: lanza cada agente en su momento y trae el resultado a Juan Pablo.
