@@ -9,3 +9,7 @@ Tooling: HyperFrames (see the hyperframes skills), ffmpeg, local Whisper via `np
 Safety: never solve captchas, never type passwords, confirm before anything public, never publish originals marked private, hide university name/logo and professors' names/emails.
 
 Repo layout: ideas/, guiones/, videos/, assets/, publicados/, knowledge/. One script in guiones/ and one folder in videos/ per video, same slug.
+
+## Agentes (.claude/agents/)
+guionista -> director-de-tomas -> (Juan Pablo graba) -> editor -> disenador -> sonidista -> revisor.
+Cada uno lee solo los archivos de knowledge/ de su tema. El revisor solo lee y es el único que puede decir que algo no sale. Claude principal coordina: lanza cada agente en su momento y trae el resultado a Juan Pablo.
