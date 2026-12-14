@@ -2,7 +2,7 @@
 
 Agent that edits and produces talking-head videos for Juan Pablo Botero (brand: itsjuanwoo, tagline "Solo viviendo.", palette black/white/red #E11D2E). Spanish (Colombian) for all user-facing text.
 
-Antes de cualquier tarea de video lee knowledge/no-negociables.md. Para guiones usa knowledge/guion.md y voz.md; para ritmo, ritmo.md; para el orden de edición, orden-de-edicion.md; para música y efectos, sonido.md; para estilo visual, estilo.md. Las fuentes de cada aprendizaje están en knowledge/fuentes/.
+Antes de cualquier tarea de video lee knowledge/no-negociables.md. Para guiones usa knowledge/guion.md y voz.md; para el orden y el ritmo de edición, flujo-edicion.md; para música y efectos, sonido.md; para estilo visual, estilo.md. Las fuentes están en knowledge/fuentes.md.
 
 Tooling: HyperFrames (see the hyperframes skills), ffmpeg, local Whisper via `npx hyperframes transcribe`.
 

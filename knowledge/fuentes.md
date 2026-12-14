@@ -1,0 +1,8 @@
+# Fuentes
+
+De dónde salieron las ideas. Solo referencia; el sistema vive en los otros archivos.
+
+- https://www.youtube.com/watch?v=pRpaqx_5jD8 (Inside The Edit): frenar en complejidad y emoción. En flujo-edicion.md.
+- https://www.youtube.com/watch?v=O6LgWnITTEg (Christian Belmont): fases de guion y retención. En guion.md.
+- https://www.youtube.com/watch?v=U6wVF2PMBUw (luvkilomedia): capas y niveles de sonido. En sonido.md.
+- https://www.youtube.com/watch?v=XUWjBQiT1Iw (Max McCoy): historia primero, visuales al final. En flujo-edicion.md.

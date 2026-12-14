@@ -11,7 +11,7 @@ Fases (se juntan en un solo documento):
 Marca personal: dejar momentos que técnicamente sobran pero muestran quién es Juan Pablo. No todo video tiene que ser viral; algunos son para la comunidad.
 El guion de montaje (orden de grabación) solo hace falta en producciones grandes.
 
-Fuente: fuentes/guion-christian-belmont.md. Voz: ver voz.md.
+Voz: ver voz.md.
 
 # Flujo oficial: de la idea al guion
 

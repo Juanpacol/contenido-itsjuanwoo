@@ -2,7 +2,7 @@
 
 Everything for the itsjuanwoo content: ideas, scripts, video projects, brand assets and the agent that edits them. See CLAUDE.md.
 
-- knowledge/: no-negociables.md (lo que nunca se rompe), voice.md y style.md.
+- knowledge/: no-negociables.md (lo que nunca se rompe), flujo-edicion.md, guion.md, sonido.md, estilo.md, voz.md y fuentes.md.
 - ideas/: topics and hooks to film.
 - guiones/: scripts in the user's spoken voice, one file per video.
 - videos/: one working project per video (heavy files are not tracked).
