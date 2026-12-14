@@ -57,3 +57,28 @@ Ajustes de texto: centrado; tamaño alrededor del 70% del máximo; interlineado 
 Otros recursos: título de apertura en dos líneas con mezcla de sans pequeña y serif cursiva grande; tarjetas de texto sobre fondo degradado con ejemplos "esto se ve amateur / esto se ve intencional".
 
 Para Juan Pablo (por confirmar): combinar con el contraste de color de allenvert (palabra clave en rojo #E11D2E) y tomar las serif de arriba para las frases de impacto.
+
+# Calidad premium (estilo tipo Apple) - por confirmar
+
+Lo premium sale de la contención y de la precisión, no de más efectos.
+
+Principios:
+- Una idea por escena y un solo elemento protagonista. Mucho espacio vacío alrededor.
+- Texto grande, pocas palabras, alineación y márgenes consistentes. Una o dos tipografías, siempre las mismas.
+- Movimiento con desaceleración larga: entradas con ease-out fuerte (por ejemplo expo.out o power4.out en GSAP), y cambios de posición con in-out suave (la curva de su portafolio). Nada rebota ni se mueve brusco.
+- Entradas con fade, ligero escalado (de 0.96 a 1) y desplazamiento corto; un movimiento a la vez y escalonado con desfases pequeños.
+- Profundidad sutil: sombras suaves, desenfoque ligero del fondo cuando entra texto, parallax mínimo.
+- Color limpio y contrastado (negro, blanco y el rojo de marca como único acento). Etalonaje limpio, sin filtros pesados.
+- Ritmo con respiro: pausas deliberadas entre ideas, sin saturar la pantalla.
+- Sonido mínimo y fino: música baja, efectos muy suaves (ver sonido.md).
+
+Cómo se logra con el stack:
+- HyperFrames + GSAP: tiempos exactos y curvas personalizadas por elemento; un solo timeline por escena.
+- Renderizar a 60 fps cuando hay movimiento de texto o cámara, para que se sienta fluido.
+- Punch-ins y zooms lentos sobre la cara o la pantalla (ver las herramientas de keyframes de HyperFrames).
+- ffmpeg para etalonaje, nitidez y limpieza de audio.
+- Tipografía y márgenes definidos una vez como variables y reutilizados.
+
+Límites:
+- La calidad de la toma de origen pesa más que cualquier efecto: buena luz, fondo ordenado y audio limpio.
+- Lo premium choca con el ritmo muy rápido de redes. Regla propuesta: pocos elementos, pero cada uno con movimiento impecable; los cortes rápidos pueden quedarse si cada animación respeta las curvas.
