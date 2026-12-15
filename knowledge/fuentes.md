@@ -9,3 +9,4 @@ De dónde salieron las ideas. Solo referencia; el sistema vive en los otros arch
 - https://www.instagram.com/reel/DfZ7zw8ghma/ (chandlerintelligence): catálogo de 20 estilos de video corto. En estilo.md.
 - https://www.instagram.com/allenvert/ (allenvert): portadas, captions y variedad de tomas. En estilo.md y tomas.md.
 - https://www.instagram.com/reels/DgXp15Ax3qY/ (heigijeong): sistema de subtítulos de dos capas y tipografías serif. En estilo.md.
+- https://www.instagram.com/reel/Df5WhyyJv4c/ (santiagouribealv): estructura de hoja de vida y formato de video sobre CV. En estilo.md y hoja-de-vida.

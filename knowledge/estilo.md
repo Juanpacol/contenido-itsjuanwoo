@@ -60,6 +60,10 @@ Otros recursos: título de apertura en dos líneas con mezcla de sans pequeña y
 
 Para Juan Pablo (por confirmar): combinar con el contraste de color de allenvert (palabra clave en rojo #E11D2E) y tomar las serif de arriba para las frases de impacto.
 
+## santiagouribealv (video largo sobre hoja de vida)
+Video de 2:50 hablando a cámara. Formato útil: título de apertura en dos fuentes (palabra clave en color de acento sobre sans y el resto en serif blanca) con la etiqueta "PARTE #1"; subtítulos de una palabra, blancos, centrados; la hoja de vida aparece como imagen sobre el pecho y se va mostrando sección por sección (encabezado, habilidades técnicas, certificaciones, experiencia con un ejemplo), mientras él explica. Tomas: casi todo plano medio fijo con cambios de gesto; el ritmo lo dan los recursos en pantalla.
+Límite: se vio sin audio; solo se leyeron los textos en pantalla.
+
 # Calidad premium (estilo tipo Apple) - por confirmar
 
 Lo premium sale de la contención y de la precisión, no de más efectos.
