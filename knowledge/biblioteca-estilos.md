@@ -15,6 +15,7 @@ Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. C
 | 2026-12-15 | nicolebrener_digital (Estudio de reels) | Línea de tiempo con marcadores, zona segura de Instagram, avisos, deshacer y rehacer, estilos base Pop/Clean/Bold/Impacto, subtítulos Arco y Cine, color de imagen, stickers | Estructura del Estudio; Estilo; Color; Títulos (stickers) |
 | 2026-12-15 | _arianmy (edición con Claude) | Archivo de gusto visual, paleta tomada del entorno, sans blanca más una palabra en serif cursiva, etiqueta espaciada con título serif grande | Paleta; subtítulo "Entorno"; título "Etiqueta espaciada + serif grande"; knowledge/gusto-visual.md |
 | 2026-12-15 | danie1q (CV para diseño de producto) | Subtítulos mínimos, nota escrita letra por letra, documento sobre fondo difuminado, logos reales al nombrar empresas (pendiente) | Subtítulo "Minimal limpio"; título "Nota escrita"; CV "Hoja sobre fondo difuminado"; pestaña Sonido |
+| 2026-12-15 | kovaksl (TikTok, sonido con Claude Code) | Earshot, Openverse y el método de Real SFX | Pestaña Sonido: momento por sonido y biblioteca |
 
 ## Recursos
 - **Logos (assets/logos):** de Simple Icons (licencia CC0), salvo aws.svg y linkedin.svg, que vienen de Wikimedia Commons. Son marcas de sus dueños: se usan solo para nombrar la herramienta, nunca como si fueran patrocinio. Falta Canva (no estaba disponible). El Estudio los muestra cuando dices el nombre (tabla LOGO en estudio.html).
@@ -23,7 +24,6 @@ Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. C
   - `openverse`: grabaciones reales CC0 de Freesound encontradas con Openverse (créditos en openverse/CREDITOS.md). Buscar solo con license=cc0.
   - Raíz de la carpeta: los primeros sonidos, hechos por nosotros con código.
   - Método tomado de Real SFX (Clipwing, sin licencia, no instalado): detectar los momentos del video, poner cada sonido en el cuadro exacto, mezclarlo debajo de la voz y entregar también la pista de efectos por separado.
-| 2026-12-15 | kovaksl (TikTok, sonido con Claude Code) | Earshot, Openverse y el método de Real SFX | Pestaña Sonido: momento por sonido y biblioteca |
 
 ## Pendientes
 - Logo de Canva.
