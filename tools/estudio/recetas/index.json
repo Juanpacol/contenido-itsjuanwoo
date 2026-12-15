@@ -9,7 +9,7 @@
   "piezas": {
    "sub": "tech-bold",
    "title": "paso-serif",
-   "trans": "disolver",
+   "trans": "empuje-abajo",
    "cv": "notas-campo",
    "face": [],
    "sfx": [
@@ -23,7 +23,7 @@
    "Gancho en el primer segundo: una línea blanca sans y el tema en cursiva amarilla, con una aclaración pequeña entre corchetes.",
    "Cada paso tiene un encabezado fijo arriba ('1. Read DDIA') que se queda mientras hablas de ese paso.",
    "Tomas a cámara de 4 a 8 s; cada 8 a 12 s una hoja de notas de campo a pantalla completa durante unos 4 s.",
-   "Entra y sale de las hojas con un disuelto corto (unos 0,2 s), nunca con cortes bruscos.",
+   "Entra y sale de las hojas con un empuje vertical de 0,2 a 0,3 s (la escena nueva baja desde arriba); entre tomas a cámara, corte seco.",
    "Cuando nombras algo concreto (un libro, un repo, un curso) aparece una tarjeta con su imagen real sobre tus manos.",
    "Las hojas cuentan una idea con poco texto: etiqueta del paso, título con una palabra en cursiva de color, un diagrama simple y un pie de figura.",
    "Cierre: tarjeta con esquinas de visor ('¿Quieres los links? • En vivo / Comenta system').",
@@ -64,7 +64,7 @@
    ],
    "disuelto_s": 0.2
   },
-  "no_medido": "La tipografía exacta (se aproximó con fuentes libres). Las etiquetas de sonido son pistas del modelo; los tiempos y volúmenes sí son medidos.",
+  "no_medido": "La tipografía exacta (se aproximó con fuentes libres). Las etiquetas de sonido son pistas del modelo; los tiempos y volúmenes sí son medidos. No hay música de fondo en el Estudio todavía, así que el silencio antes del golpe no se puede probar.",
   "ficha": {
    "Tipografía": [
     "Subtítulos: sans moderna semi-gruesa (tipo Inter Display), letras muy juntas, en minúscula normal, 1 a 4 palabras, al centro del pecho. Nosotros: Inter 600 con tracking -0,03em.",
@@ -80,17 +80,19 @@
     "Regla de contraste: un color fuerte por pantalla, y siempre en la palabra que importa."
    ],
    "Transiciones": [
-    "Medido: de cámara a hoja y de hoja a cámara con un disuelto de unos 0,2 s (cuadros intermedios a medio brillo).",
-    "Entre tomas a cámara: corte seco, sin efecto.",
-    "Tarjetas sobre las manos: entran con un pop corto de escala y salen rápido."
+    "Verificado cuadro por cuadro (30 fps): no es un disuelto. La escena nueva entra desde arriba empujando a la anterior hacia abajo (empuje vertical).",
+    "Dura de 6 a 9 cuadros (200 a 300 ms) cada vez que entra o sale una hoja de pantalla completa; se midió en 13,1 s, 17,0 s, 21,2 s, 24,3 s, 25,0 s, 29,6 s, 47,4 s, 51,1 s, 55,9 s y 60,6 s.",
+    "Entre tomas a cámara: corte seco de 1 a 2 cuadros (67 ms o menos).",
+    "El encabezado del paso se queda fijo arriba mientras la hoja entra: lo que cambia es el cuerpo, no el título."
    ],
    "Sonido": [
     "Medido con la grabación del reel (Demucs + Earshot). Voz a -14 LUFS y música más efectos a -34 LUFS: el fondo va unos 20 dB por debajo de la voz, así que se siente pero nunca tapa.",
     "Música: beat de trap/lo-fi con sub-bajo (el post dice 'Tell Em, slowed & reverb'). Suena todo el video, sin cambios de canción.",
-    "Whoosh corto (0,1 a 0,2 s) al entrar a cada hoja de pantalla completa (13,7 s, 47,7 s, 56,1 s) y en algunos cortes (9,0 s).",
+    "Whoosh corto (0,1 a 0,2 s) cerca de la entrada de cada hoja, con ±0,3 s de margen frente al empuje (no cae siempre en el mismo cuadro): 9,0 s, 13,7 s, 47,7 s, 50,0 s, 55,2 s y 56,1 s.",
     "Pop suave tipo notificación cuando aparece un elemento: tarjeta, check o etiqueta (14,7 s, 27,4 s, 29,8 s, 34,1 s, 41,1 s, 59,9 s).",
     "Golpe de impacto: a los 33,2 s la música se corta 0,6 s y a los 34,95 s vuelve con un sub-bajo fuerte (+28 dB, el pico del video). Es justo antes del paso 3: el silencio prepara y el golpe marca el cambio.",
-    "Sincronía: el 77 % de los cortes de imagen tiene un sonido a menos de 100 ms. Casi todo cambio visual se oye."
+    "Sincronía: el 77 % de los cortes de imagen tiene un sonido a menos de 100 ms. Casi todo cambio visual se oye.",
+    "Nuestros sonidos parecidos (Earshot, assets/sfx/earshot/allenvert): whoosh de 0,2 s, pop de 0,28 s y golpe grave de 1,1 s centrado en 55 Hz (el suyo, unos 90 Hz). No son sus archivos: se crearon desde la descripción."
    ],
    "Qué causa el impacto": [
     "Promesa concreta en 1 s: tema en amarillo + 'como principiante' entre corchetes, para que quien lo ve sepa que es para él.",
@@ -100,6 +102,11 @@
     "Cierre con urgencia ('• LIVE') y una sola acción: comentar una palabra.",
     "Silencio y golpe: cortar la música medio segundo antes de un momento clave y volver con un golpe grave."
    ]
+  },
+  "sfxMap": {
+   "whoosh": "earshot/allenvert/whoosh-hoja.wav",
+   "pop": "earshot/allenvert/pop-aparece.wav",
+   "impacto": "earshot/allenvert/golpe-grave.wav"
   }
  }
 ]

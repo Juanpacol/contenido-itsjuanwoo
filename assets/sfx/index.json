@@ -45,6 +45,21 @@
   "nombre": "whoosh"
  },
  {
+  "file": "earshot/allenvert/golpe-grave.wav",
+  "grupo": "earshot · allenvert",
+  "nombre": "golpe-grave"
+ },
+ {
+  "file": "earshot/allenvert/pop-aparece.wav",
+  "grupo": "earshot · allenvert",
+  "nombre": "pop-aparece"
+ },
+ {
+  "file": "earshot/allenvert/whoosh-hoja.wav",
+  "grupo": "earshot · allenvert",
+  "nombre": "whoosh-hoja"
+ },
+ {
   "file": "earshot/film/click.wav",
   "grupo": "earshot · film",
   "nombre": "click"

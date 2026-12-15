@@ -9,9 +9,12 @@ Cada creador nuevo se guarda como receta en tools/estudio/recetas/index.json. Un
 Cada receta lleva una ficha con estas 5 partes. Lo que no se pudo medir se dice.
 1. **Tipografía:** qué familia (sans, serif, cursiva, mono), peso, espaciado, mayúsculas o minúsculas, cuántas palabras por subtítulo, dónde va, y la jerarquía (cuántos tamaños por pantalla). Se indica la fuente libre con la que la aproximamos.
 2. **Colores y contraste:** los colores medidos en los cuadros (hex), en qué va cada uno (subtítulo, palabra clave, fondo, acento) y la regla de contraste que sigue.
-3. **Transiciones:** cuáles usa, cuánto duran (medido cuadro a cuadro) y entre qué tipo de tomas.
+3. **Transiciones:** cuáles usa, de qué tipo (mirar los cuadros consecutivos, no solo el brillo; ya nos equivocamos al llamar disuelto a un empuje) y cuánto duran en cuadros (diferencia entre cuadros a 30 fps).
 4. **Sonido:** música, efectos y en qué momento caen. Para captar el audio sin que Juan Pablo grabe nada: en Chrome, sobre el reel, `video.captureStream()` con volumen 0,01 (graba el audio real casi sin sonar), MediaRecorder y descarga como .webm; pasarlo a referencias/<creador>.mp4. (WebAudio con createMediaElementSource sale en silencio; un fetch a localhost lo bloquea Instagram.) Con el archivo en referencias/, correr `./tools/escuchar_referencia.sh referencias/<archivo>`: separa voz y efectos (Demucs), lista cada sonido con su segundo y tipo, cuenta cuántos cortes llevan sonido y deja sheet.png. Sin grabación se marca como no medido.
 5. **Qué causa el impacto:** por qué retiene (gancho, circuitos abiertos, ritmo de cambios, prueba visual, cierre).
+
+## Regla del Estudio: no crear pestañas por referente
+Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Títulos, Transiciones, Efectos, Sonido). Las piezas se marcan "de @creador" y los sonidos van en un grupo con su nombre dentro de la biblioteca de Sonido. La línea de tiempo del creador va como reglas dentro de su tarjeta de Recetas. Si algo no cabe en una pestaña existente, preguntar antes de crear otra.
 
 ## Cómo se agrega un referente
 1. Ver el video en el navegador sin iniciar sesión y sacar cuadros cada pocos segundos, con primeros planos donde haya texto o efectos.
