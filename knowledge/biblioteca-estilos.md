@@ -10,7 +10,7 @@ Cada receta lleva una ficha con estas 5 partes. Lo que no se pudo medir se dice.
 1. **Tipografía:** qué familia (sans, serif, cursiva, mono), peso, espaciado, mayúsculas o minúsculas, cuántas palabras por subtítulo, dónde va, y la jerarquía (cuántos tamaños por pantalla). Se indica la fuente libre con la que la aproximamos.
 2. **Colores y contraste:** los colores medidos en los cuadros (hex), en qué va cada uno (subtítulo, palabra clave, fondo, acento) y la regla de contraste que sigue.
 3. **Transiciones:** cuáles usa, cuánto duran (medido cuadro a cuadro) y entre qué tipo de tomas.
-4. **Sonido:** música, efectos y en qué momento caen. Sin la grabación con audio se marca como no medido.
+4. **Sonido:** música, efectos y en qué momento caen. Con la grabación de pantalla con audio en referencias/, correr `./tools/escuchar_referencia.sh referencias/<archivo>`: separa voz y efectos (Demucs), lista cada sonido con su segundo y tipo, cuenta cuántos cortes llevan sonido y deja sheet.png. Sin grabación se marca como no medido.
 5. **Qué causa el impacto:** por qué retiene (gancho, circuitos abiertos, ritmo de cambios, prueba visual, cierre).
 
 ## Cómo se agrega un referente

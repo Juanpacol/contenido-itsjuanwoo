@@ -4,3 +4,5 @@ videos/*
 *.mov
 node_modules/
 .venv-earshot/
+referencias/*
+!referencias/.gitkeep
