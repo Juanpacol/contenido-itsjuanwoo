@@ -10,6 +10,7 @@ os.makedirs(f"{base}/assets/clips-cortados", exist_ok=True)
 newclips, words, acc = [], [], 0.0
 for c in D["clips"]:
     rm = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar", []))
+    rmw = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar_datos", E["clips"].get(c["id"], {}).get("quitar", [])))
     dur = c["dur"]; keep = []; t = 0.0
     for a, b in rm:
         if a > t: keep.append((t, a))
@@ -23,15 +24,16 @@ for c in D["clips"]:
                     "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
     def mapt(t):
         off = 0.0
-        for a, b in rm:
+        for a, b in rmw:
             if t >= b: off += b - a
             elif t > a: return None
         return t - off
     for w in D["words"]:
         if c["start"] <= w[0] < c["start"] + dur:
             r0, r1 = w[0] - c["start"], w[1] - c["start"]
+            if mapt((r0 + r1) / 2) is None: continue
             m0 = mapt(r0)
-            if m0 is None: continue
+            if m0 is None: m0 = mapt((r0 + r1) / 2)
             m1 = mapt(min(r1, dur - 1e-6)) or m0
             words.append([round(acc + m0, 3), round(acc + m1, 3), w[2]])
     newclips.append({**c, "start": round(acc, 3), "dur": round(kd, 3)}); acc += kd
