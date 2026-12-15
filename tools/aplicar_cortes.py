@@ -34,7 +34,7 @@ for c in D["clips"]:
             if mapt((r0 + r1) / 2) is None: continue
             m0 = mapt(r0)
             if m0 is None: m0 = mapt((r0 + r1) / 2)
-            m1 = mapt(min(r1, dur - 1e-6)) or m0
+            m1 = mapt(min(r1, dur) - 1e-3); m1 = m0 if m1 is None else m1
             words.append([round(acc + m0, 3), round(acc + m1, 3), w[2]])
     newclips.append({**c, "start": round(acc, 3), "dur": round(kd, 3)}); acc += kd
 json.dump({**D, "clips": newclips, "words": words, "total": round(acc, 3)}, open(f"{base}/estudio-data-cortado.json", "w"), ensure_ascii=False)
