@@ -44,7 +44,7 @@ KEYF = "\n".join(m for m in re.findall(r"@keyframes \w+\{(?:[^{}]|\{[^{}]*\})*\}
 
 # ---------- sonidos ----------
 SFXF = {"pop": "earshot/film/pop.wav", "whoosh": "openverse/whoosh.wav", "teclado": "earshot/film/type.wav", "ding": "earshot/film/success.wav",
-        "impacto": "earshot/itsjuanwoo/golpe-gancho.wav", "subida": "earshot/film/riser.wav", "click": "earshot/film/click.wav"}
+        "impacto": "earshot/itsjuanwoo/golpe-gancho.wav", "subida": "earshot/film/riser.wav", "click": "earshot/film/click.wav", "tarjeta": "earshot/allenvert-camino/burbuja-tarjeta.wav"}
 GAIN = {"teclado": 0.5}
 sfxmap = {**SFXF, **(sel.get("sfxMap") or {})}
 
