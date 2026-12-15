@@ -26,3 +26,9 @@ Los agentes leen este archivo antes de diseñar subtítulos, títulos, tarjetas 
 
 ## Referencias
 - Reel de _arianmy (17 nov 2026): archivo de gusto visual, paleta tomada con cuentagotas del entorno, sans blanca + una palabra en serifa cursiva.
+
+## Reglas de mezcla (las revisa el Estudio en Final > Revisar mezcla)
+- Ningún elemento se encima con otro (título, subtítulo, logo): se mide con las cajas reales cada 0,25 s y se avisa con el segundo.
+- Máximo 3 familias de letra por video y una sola cursiva (Yellowtail, Brush Script o Instrument Serif).
+- Máximo 6 sonidos en 10 segundos, y nunca 3 tipos distintos de sonido en el mismo segundo.
+- Cuando Juan Pablo diga que una mezcla se ve mal, agregar aquí la regla con su porqué.
