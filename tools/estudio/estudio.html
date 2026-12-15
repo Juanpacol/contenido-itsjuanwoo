@@ -94,7 +94,7 @@ textarea{height:90px}
 <script>
 const S=0.3; // escala 1080 -> 324
 let D,CLIPS,WORDS,TOTAL;
-const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",sfx:["whoosh","pop"],sfxMap:{},logos:"si",
+const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",sfx:["whoosh"],sfxMap:{},logos:"si",
  texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{}};
 let st=JSON.parse(localStorage.getItem("estudio3")||"null")||structuredClone(DEF);for(const k in DEF)if(st[k]===undefined)st[k]=structuredClone(DEF[k]);
 let hist=[JSON.stringify(st)],hi=0;
