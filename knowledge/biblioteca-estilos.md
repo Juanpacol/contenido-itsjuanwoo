@@ -2,12 +2,17 @@
 
 Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. Cada vez que Juan Pablo comparte un video que le gusta, el analista de referentes saca las técnicas y las agrega aquí y al Estudio, para usarlas en cualquier video.
 
+## Recetas
+Cada creador nuevo se guarda como receta en tools/estudio/recetas/index.json. Una receta tiene las piezas (las opciones del Estudio que usa), las reglas (su forma de editar: ritmo de cortes, cuándo entra cada cosa), las medidas tomadas del video y lo que no se pudo medir. En la pestaña Recetas se aplica completa o pieza por pieza.
+
 ## Cómo se agrega un referente
 1. Ver el video en el navegador sin iniciar sesión y sacar cuadros cada pocos segundos, con primeros planos donde haya texto o efectos.
 2. Anotar por categoría: subtítulos, títulos, transiciones, efectos sobre la cara, efectos sobre pantallas o documentos, color, stickers u overlays y sonido. Decir qué no se pudo medir (por ejemplo, el audio).
 3. Adaptarlo a la marca: tipografías de assets/fonts, colores con la paleta híbrida (gusto-visual.md). No copiar un diseño ajeno tal cual.
-4. Agregarlo como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
-5. Probarlo sobre un video real en el Estudio y mostrarle capturas a Juan Pablo.
+4. Medir la forma de editar: cortes (diferencia entre cuadros cada 0,2 s), duración de cada toma, cuándo entra cada texto o tarjeta.
+5. Agregarlo como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
+6. Escribir la receta en tools/estudio/recetas/index.json con el creador, el link, las piezas, las reglas y las medidas.
+7. Probarlo sobre un video real en el Estudio y mostrarle capturas a Juan Pablo.
 
 ## Referentes analizados
 | Fecha | Referente | Qué se tomó | Dónde quedó en el Estudio |
@@ -16,6 +21,7 @@ Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. C
 | 2026-12-15 | _arianmy (edición con Claude) | Archivo de gusto visual, paleta tomada del entorno, sans blanca más una palabra en serif cursiva, etiqueta espaciada con título serif grande | Paleta; subtítulo "Entorno"; título "Etiqueta espaciada + serif grande"; knowledge/gusto-visual.md |
 | 2026-12-15 | danie1q (CV para diseño de producto) | Subtítulos mínimos, nota escrita letra por letra, documento sobre fondo difuminado, logos reales al nombrar empresas (pendiente) | Subtítulo "Minimal limpio"; título "Nota escrita"; CV "Hoja sobre fondo difuminado"; pestaña Sonido |
 | 2026-12-15 | kovaksl (TikTok, sonido con Claude Code) | Earshot, Openverse y el método de Real SFX | Pestaña Sonido: momento por sonido y biblioteca |
+| 2026-12-15 | allenvert (system design en 3 pasos) | Receta completa: subtítulo Tech blanco, encabezado del paso en serif, gancho con cursiva amarilla, disuelto corto, hojas de notas de campo, cierre con visor | Pestaña Recetas; Estilo; Títulos; Transiciones; Efectos (CV) |
 
 ## Recursos
 - **Logos (assets/logos):** de Simple Icons (licencia CC0), salvo aws.svg y linkedin.svg, que vienen de Wikimedia Commons. Son marcas de sus dueños: se usan solo para nombrar la herramienta, nunca como si fueran patrocinio. Falta Canva (no estaba disponible). El Estudio los muestra cuando dices el nombre (tabla LOGO en estudio.html).

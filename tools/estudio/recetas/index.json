@@ -1,0 +1,35 @@
+[
+ {
+  "id": "allenvert",
+  "creador": "allenvert",
+  "link": "https://www.instagram.com/reel/Dgs_2S1IDz-/",
+  "fecha": "2026-12-15",
+  "tema": "Cómo dominar system design en 3 pasos (66 s)",
+  "resumen": "Explicador técnico por pasos: tú a cámara con un encabezado del paso arriba, tarjetas que flotan sobre tus manos y cortes a hojas de 'notas de campo' a pantalla completa que explican cada paso.",
+  "piezas": {
+   "sub": "tech-bold",
+   "title": "paso-serif",
+   "trans": "disolver",
+   "cv": "notas-campo",
+   "face": [],
+   "sfx": ["pop", "whoosh"],
+   "cta": "cta-visor"
+  },
+  "reglas": [
+   "Gancho en el primer segundo: una línea blanca sans y el tema en cursiva amarilla, con una aclaración pequeña entre corchetes.",
+   "Cada paso tiene un encabezado fijo arriba ('1. Read DDIA') que se queda mientras hablas de ese paso.",
+   "Tomas a cámara de 4 a 8 s; cada 8 a 12 s una hoja de notas de campo a pantalla completa durante unos 4 s.",
+   "Entra y sale de las hojas con un disuelto corto (unos 0,2 s), nunca con cortes bruscos.",
+   "Cuando nombras algo concreto (un libro, un repo, un curso) aparece una tarjeta con su imagen real sobre tus manos.",
+   "Las hojas cuentan una idea con poco texto: etiqueta del paso, título con una palabra en cursiva de color, un diagrama simple y un pie de figura.",
+   "Cierre: tarjeta con esquinas de visor ('¿Quieres los links? • En vivo / Comenta system')."
+  ],
+  "medidas": {
+   "duracion_s": 66.5,
+   "hojas_pantalla_completa_s": [[13.3, 17.2], [21.5, 24.4], [25.2, 29.8], [47.6, 51.2], [56.1, 60.8]],
+   "cortes_a_camara_s": [4.0, 9.0, 17.2, 29.8, 38.2, 51.2, 60.8],
+   "disuelto_s": 0.2
+  },
+  "no_medido": "El sonido (solo se vieron las imágenes) y la tipografía exacta (se aproximó con fuentes libres)."
+ }
+]
