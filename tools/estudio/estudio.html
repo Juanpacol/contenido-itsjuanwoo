@@ -42,7 +42,7 @@ h3{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:#8a8a8f;text-tran
 .c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:10px 11px;cursor:pointer;position:relative}
 .c:hover{border-color:#555}.c.on{border-color:var(--r);background:#1d1114}
 .c .t{font-weight:650}.c .d{color:#9a9aa0;font-size:12px;margin-top:2px}
-.c .b{position:absolute;top:9px;right:9px;font-size:9px;padding:1px 6px;border-radius:8px;background:var(--r);color:#fff}
+.c .b{display:inline-block;margin-top:6px;font-size:9px;padding:1px 6px;border-radius:8px;background:var(--r);color:#fff}
 .row{display:flex;gap:10px;align-items:center;margin:6px 0}.row label{min-width:170px;color:#bbb}
 input[type=range]{flex:1}input[type=text],textarea{width:100%;background:#0f0f11;color:#eee;border:1px solid #333;border-radius:8px;padding:7px;font:13px system-ui}
 textarea{height:90px}
@@ -110,6 +110,10 @@ const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certi
 let CVW=[],TITLES=[],MARKS=[],TRANS=[];
 function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
 const LOGO={claude:"claude",anthropic:"anthropic",aws:"aws",amazon:"aws",google:"googlecloud",cloud:"googlecloud",linkedin:"linkedin",github:"github",docker:"docker",python:"python",fastapi:"fastapi",rust:"rust",react:"react",vercel:"vercel",postgresql:"postgresql",langchain:"langchain",ollama:"ollama",typescript:"typescript",figma:"figma",instagram:"instagram",tiktok:"tiktok"};
+let PREF={ocultos:[],favoritos:[]},verOcultos=false;
+fetch("/api/prefs").then(r=>r.json()).then(p=>{PREF={ocultos:[],favoritos:[],...p};renderPanel()}).catch(()=>{});
+function savePrefs(){fetch("/api/prefs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(PREF)}).catch(()=>{})}
+function togglePref(list,id){PREF[list]=PREF[list].includes(id)?PREF[list].filter(x=>x!=id):[...PREF[list],id];if(list=="ocultos")PREF.favoritos=PREF.favoritos.filter(x=>x!=id);if(list=="favoritos")PREF.ocultos=PREF.ocultos.filter(x=>x!=id);savePrefs();renderPanel()}
 let PAL=null,typing=false,AC=null,lastS={};
 const SFXF={pop:"earshot/film/pop.wav",whoosh:"openverse/whoosh.wav",teclado:"earshot/film/type.wav",ding:"earshot/film/success.wav",impacto:"earshot/itsjuanwoo/golpe-gancho.wav",subida:"earshot/film/riser.wav",click:"earshot/film/click.wav"},SB={};let SFXLIB=[];fetch("assets/sfx/index.json").then(r=>r.json()).then(x=>SFXLIB=x).catch(()=>{});
 const sfxFile=k=>(st.sfxMap&&st.sfxMap[k])||SFXF[k];
@@ -244,7 +248,7 @@ $("#zoneWarn").onclick=()=>{tab="avisos";renderNav();renderPanel()};
 // ---------- panel ----------
 const TABS=[["estilo","Estilo"],["titulos","Títulos"],["trans","Transiciones"],["efectos","Efectos"],["color","Color"],["paleta","Paleta"],["sonido","Sonido"],["textos","Textos"],["avisos","Avisos"],["render","Render"]];let tab="estilo";
 function renderNav(){$("#nav").innerHTML=TABS.map(([k,n])=>`<a data-k="${k}" class="${k==tab?"on":""}">${n}${k=="avisos"&&ZW.length?`<span class="n">${ZW.length}</span>`:""}</a>`).join("");document.querySelectorAll("#nav a").forEach(a=>a.onclick=()=>{tab=a.dataset.k;renderNav();renderPanel()})}
-function cards(key,list,multi){return `<div class="gr">${list.map(o=>{const on=multi?st[key].includes(o[0]):st[key]==o[0];return `<div class="c ${on?"on":""}" data-key="${key}" data-v="${o[0]}" data-m="${multi?1:0}"><div class="t">${o[1]}</div><div class="d">${o[2]}</div>${o[3]===1?'<span class="b">RECOMENDADO</span>':""}</div>`}).join("")}</div>`}
+function cards(key,list,multi){const fav=o=>PREF.favoritos.includes(key+":"+o[0]),oc=o=>PREF.ocultos.includes(key+":"+o[0]);const sel=o=>multi?st[key].includes(o[0]):st[key]==o[0];list=[...list.filter(o=>!oc(o)||verOcultos||sel(o))].sort((a,b)=>fav(b)-fav(a));const nOc=OPT[key]?OPT[key].filter(o=>oc(o)).length:0;return `<div class="gr">${list.map(o=>{const id=key+":"+o[0];const on=multi?st[key].includes(o[0]):st[key]==o[0];return `<div class="c ${on?"on":""}" data-key="${key}" data-v="${o[0]}" data-m="${multi?1:0}"><div class="t">${o[1]}</div><div class="d">${o[2]}</div><div style="position:absolute;top:7px;right:8px;display:flex;gap:4px"><span data-fav="${id}" title="Favorito" style="cursor:pointer;color:${fav(o)?'#FFD54A':'#555'}">★</span><span data-oc="${id}" title="${oc(o)?'Volver a mostrar':'Ocultar: no lo uso'}" style="cursor:pointer;color:${oc(o)?'#7be39b':'#555'}">${oc(o)?'↺':'✕'}</span></div>${oc(o)?'<div class="d" style="color:#a07a00">oculto</div>':''}</div>`}).join("")}</div>${nOc?`<div style="color:#777;font-size:11px;margin-top:4px">${nOc} oculto(s)</div>`:""}`}
 function renderPanel(){const P=$("#panel");let h="";
  if(tab=="estilo")h=`<h3>Estilo base</h3>${cards("base",OPT.base)}<h3>Subtítulos</h3>${cards("sub",OPT.sub)}<h3>Posición</h3><div class="row"><label>Altura de subtítulos</label><input type="range" min="300" max="1500" step="10" value="${st.subY}" data-r="subY"><span>${st.subY}px</span></div>`;
  if(tab=="titulos")h=`<h3>Estilo de títulos</h3>${cards("title",OPT.title)}<h3>Logos</h3>${cards("logos",OPT.logos)}<h3>Stickers junto a los títulos</h3>${cards("stk",OPT.stk)}<h3>Posición</h3><div class="row"><label>Altura de títulos</label><input type="range" min="100" max="1300" step="10" value="${st.titleY}" data-r="titleY"><span>${st.titleY}px</span></div>`;
@@ -263,7 +267,11 @@ function renderPanel(){const P=$("#panel");let h="";
  if(tab=="avisos")h=`<h3>Zona segura de Reels/TikTok</h3>${ZW.length?ZW.map(x=>`<div class="av">⚠ ${x}</div>`).join(""):`<div class="av okk">✓ Títulos y subtítulos dentro de la zona segura.</div>`}<p style="color:#888">Activa “Zona” bajo el video para ver la interfaz de Instagram encima.</p>
  <h3>Del material</h3><div class="av">El clip 03 no tiene pausas en 83 s: al cortar lo reviso palabra por palabra.</div><div class="av">Faltan IMG_3062 y IMG_3063 (si existen).</div><div class="av">En el CV se ve el nombre de la universidad: en el render lo tapo.</div>`;
  if(tab=="render")h=`<h3>Lo que vas a guardar</h3><pre style="white-space:pre-wrap;background:#0f0f11;border:1px solid #333;border-radius:8px;padding:10px">${summary()}</pre><button class="btn p" id="save2">Guardar para Claude</button> <span id="sv" style="color:#7be39b"></span><p style="color:#888">Al guardar escribo <code>estudio-seleccion.json</code> en la carpeta del video. Después me dices “listo” en el chat y yo corto y renderizo con esto en HyperFrames.</p>`;
+ h=`<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;color:#888;font-size:12px">★ favorito (va primero en todos los videos) · ✕ ocultar <button class="btn ${verOcultos?'on':''}" id="verOc">${verOcultos?'Esconder ocultos':'Ver ocultos ('+PREF.ocultos.length+')'}</button></div>`+h;
  P.innerHTML=h;
+ P.querySelectorAll("[data-fav]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePref("favoritos",e.dataset.fav)});
+ P.querySelectorAll("[data-oc]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePref("ocultos",e.dataset.oc)});
+ P.querySelectorAll("#verOc").forEach(e=>e.onclick=()=>{verOcultos=!verOcultos;renderPanel()});
  P.querySelectorAll(".c").forEach(el=>el.onclick=()=>{const k=el.dataset.key,val=el.dataset.v;if(el.dataset.m=="1")st[k]=st[k].includes(val)?st[k].filter(x=>x!=val):[...st[k],val];else st[k]=val;commit();lastCap=lastTtl=lastCv="";
   if(k=="trans"){const x=TRANS.find(x=>x>G)||TRANS[0];seek(x-1.2);play()} if(k=="title"||k=="stk"){const T=TITLES.find(x=>x.b>G)||TITLES[0];seek(T.a);play()} if(k=="cv"){seek(CVW[1]?.a||CVW[0].a);play()} if(k=="sub"||k=="base")frame(true)});
  P.querySelectorAll("input[type=range]").forEach(r=>{r.oninput=()=>{st[r.dataset.r]=+r.value;r.nextElementSibling.textContent=r.value+"px";lastCap=lastTtl="";frame(true);checkZone()};r.onchange=()=>commit()});
