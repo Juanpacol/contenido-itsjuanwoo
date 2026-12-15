@@ -54,7 +54,7 @@ input[type=range]{flex:1}input[type=text],textarea{width:100%;background:#0f0f11
 textarea{height:90px}
 .av{background:#1c1606;border:1px solid #4d3b00;border-radius:8px;padding:8px 10px;margin:6px 0;color:#f3d27a}
 .av.okk{background:#0f1f14;border-color:#245a33;color:#86e0a0}
-@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes blk{50%{opacity:0}}@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @keyframes slamL{from{transform:translateX(-120%)}to{transform:none}}@keyframes slamR{from{transform:translateX(120%)}to{transform:none}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes rise{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
@@ -148,7 +148,8 @@ function rebuild(){applyPal();
  if((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")){const all=CVW.slice(),out=[];all.forEach((w,i)=>{const d=i==0?2.6:3.0,b=Math.min(w.b,w.a+d);if(b-w.a>0.8)out.push({...w,b})});CVW=out}
  TITLES=[{a:0.3,b:4.6,k:"",m:st.texts.hookM,ac:st.texts.hookA,hook:1},{a:CLIPS[1].start+0.3,b:CLIPS[1].start+3.6,k:st.texts.t2k,m:st.texts.t2m,ac:st.texts.t2a},{a:c3.start+0.2,b:c3.start+3.1,k:st.texts.t3k,m:st.texts.t3m,ac:st.texts.t3a}];
  if(st.title=="paso-serif"){TITLES[1].b=CLIPS[2].start;TITLES[2].b=(CVW[0]||{a:c3.start+3}).a}
- TITLES.push({a:CLIPS[3].start+0.5,b:CLIPS[3].start+CLIPS[3].dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CB",cta:1});
+ {const c4=CLIPS[3],W4=WORDS.filter(w=>w[0]>=c4.start),nz=w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,""),ac0=(st.texts.ctaA||"CB").toLowerCase(),cw=W4.find(w=>/^coment/.test(nz(w))),kw=W4.find(w=>w[0]>=(cw?cw[0]:0)&&nz(w)===ac0),sw=W4.find(w=>w[0]>=(kw?kw[0]:0)&&/^env/.test(nz(w))),sync=st.cta=="cta-comentario"&&cw,ta=sync?Math.max(c4.start,cw[0]-0.15):c4.start+0.5,tt=kw?kw[0]:ta+0.5;
+ TITLES.push({a:ta,b:c4.start+c4.dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CB",cta:1,tType:tt,tSend:sw?sw[0]:tt+1.0})}
  TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
  MARKS=[...new Set([0,...CLIPS.map(c=>c.start),...TITLES.map(t=>t.a),...CVW.map(w=>w.a)])].sort((a,b)=>a-b);
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
@@ -197,11 +198,12 @@ function capHTML(gi,t){const s=st.sub,n=s=="caption-kinetic-slam"||s=="cine"?1:s
  else if(s=="caption-matrix-decode"){const p=Math.min(1,(t-g[0][0])/0.25);h=`<div class="g" style="color:#6f6;font-family:ui-monospace,monospace">${txt.split("").map((c,i)=>c==" "||i<p*24?c:"▒▓░#@"[(i+Math.floor(t*20))%5]).join("")}</div>`}
  const cap=$("#cap"),enCV=CVW.some(w=>t>=w.a&&t<w.b);cap.style.cssText=`top:${(enCV?((st.cv.startsWith("split")&&!(CVW[0]&&t>=CVW[0].a&&t<CVW[0].b))?780:Math.min(1380,Y+140)):Y)*S}px;${BASE[st.base]}${enCV?";-webkit-text-stroke:4px rgba(0,0,0,.75);paint-order:stroke fill;text-shadow:0 2px 10px #000":""}`;return h}
 // ---------- títulos ----------
-function ctaComentario(T){const e=Math.max(0,G-T.a),w=String(T.ac||"CB"),n=Math.max(0,Math.min(w.length,Math.floor((e-0.6)/0.32)+1)),typed=w.slice(0,n),listo=n>=w.length,env=e>=0.6+w.length*0.32+0.7,btn=listo&&!env;
- return `<div style="width:262px;background:#111;border:1px solid #333;border-radius:14px;padding:10px 12px;text-align:left;font-family:Inter,system-ui,sans-serif;box-shadow:0 8px 28px #000a;animation:rise .35s both">
+function ctaFase(T,t){const e=t-(T.tType||T.a),w=String(T.ac||"CB"),n=e<0?0:Math.min(w.length,Math.floor(e/0.14)+1);return t>=(T.tSend||1e9)?100:n>=w.length?50+n:n}
+function ctaComentario(T){const ph=ctaFase(T,G),w=String(T.ac||"CB"),env=ph>=100,n=env?w.length:ph>=50?ph-50:ph,typed=w.slice(0,n),btn=n>=w.length&&!env;
+ return `<div style="width:262px;background:#111;border:1px solid #333;border-radius:14px;padding:10px 12px;text-align:left;font-family:Inter,system-ui,sans-serif;box-shadow:0 8px 28px #000a;${ph==0?"animation:rise .3s both":""}">
  <div style="display:flex;align-items:center;gap:8px"><div style="width:22px;height:22px;border-radius:50%;background:#E11D2E;color:#fff;font:700 11px Inter;display:flex;align-items:center;justify-content:center">J</div>
- <div style="flex:1;font:400 13px Inter;color:${typed?"#fff":"#777"}">${typed?typed+(env?"":`<span style="opacity:${Math.floor(e*2)%2?0:1}">|</span>`):"Añade un comentario…"}</div>
- <div style="font:600 12px Inter;color:${env?"#8a8a8a":btn?"#E11D2E":"#555"};${btn?"animation:pop .25s both;display:inline-block":""}">${env?"✓ Enviado":"Publicar"}</div></div>
+ <div style="flex:1;font:400 13px Inter;color:${typed?"#fff":"#777"}">${typed?typed+(env?"":`<span style="animation:blk 1s steps(1) infinite">|</span>`):"Añade un comentario…"}</div>
+ <div style="font:600 12px Inter;color:${env?"#8a8a8a":btn?"#E11D2E":"#555"}">${env?"✓ Enviado":"Publicar"}</div></div>
  <div style="margin-top:7px;font:500 9px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#888">${T.m||"¿QUIERES EL TEMPLATE?"}</div></div>`}
 function titleHTML(T){if(T.cta&&st.cta=="cta-comentario")return ctaComentario(T);if(T.cta)return st.cta=="cta-visor"?`<div style="position:relative;display:inline-block;background:#F3F2EC;padding:9px 16px 10px;text-align:left;animation:rise .35s both"><div style="display:flex;justify-content:space-between;gap:30px;font:500 8px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#555">${T.m}<span style="color:var(--deep)">● EN VIVO</span></div><div style="font:400 30px 'Instrument Serif',Georgia,serif;color:#1d1d1d">Comenta <i style="color:var(--deep)">${T.ac}</i></div></div>`:"";const k=T.k?`<div class="k">${T.k}</div>`:"",m=T.m,a=T.ac,id=st.title,HF="font:900 30px 'Archivo Black','Arial Black',sans-serif;text-shadow:0 3px 12px #000";
  const acc=`<i style="font:italic 400 38px 'Instrument Serif',Georgia,serif;color:var(--kw);text-transform:none">${a}</i>`;
@@ -242,7 +244,7 @@ function frame(force){const t=G;
  v.style.transform=sp&&w?(sb?"translateY(-150px)":"translateY(-190px)"):"";$("#inner").style.transform=sp&&w?"":st.face.includes("push-in")&&!w?`scale(${1+0.12*Math.min(1,(t-c.start)/4)})`:"";
  $("#vig").style.opacity=st.face.includes("vignette")?1:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
  // títulos
- const T=TITLES.find(x=>t>=x.a&&t<x.b),tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):"")+(T.cta&&st.cta=="cta-comentario"?Math.floor((t-T.a)*8):""):"";
+ const T=TITLES.find(x=>t>=x.a&&t<x.b),tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):"")+(T.cta&&st.cta=="cta-comentario"?ctaFase(T,t):""):"";
  if(tk!==lastTtl||force){if(T&&lastTA!==T.a&&playing){T.hook?sfx("impacto"):sfx("pop")}lastTA=T?T.a:null;if(T&&st.title=="nota"&&typing&&playing)sfx("teclado");lastTtl=tk;$("#ttl").style.top=st.titleY*S+"px";$("#ttl").innerHTML=T?titleHTML(T):"";$("#visor").style.display=T&&T.cta&&st.cta=="cta-visor"?"block":"none";
   const sk=OPT.stk.find(x=>x[0]==st.stk)[2].split(" ").filter(Boolean);$("#stk").innerHTML=T&&sk.length?sk.map((e,i)=>`<span style="position:absolute;left:${i?78:10}%;top:${st.titleY*S/5.76-4+i*7}%;font-size:26px;color:#ffd1dc;animation:pop .35s ${.2+i*.15}s both">${e}</span>`).join(""):""}
  // subtítulos (no encima de un título)
