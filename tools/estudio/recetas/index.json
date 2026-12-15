@@ -123,9 +123,11 @@
    "face": [],
    "sfx": [
     "whoosh",
-    "impacto"
+    "impacto",
+    "tarjeta"
    ],
-   "cta": "cta-visor"
+   "cta": "cta-visor",
+   "tarj": "evidencia"
   },
   "sfxMap": {
    "whoosh": "earshot/allenvert/whoosh-hoja.wav",

@@ -72,7 +72,7 @@ rec = B["rec"]
 def segments(key):
     out, cur, t0 = [], None, 0
     for i, r in enumerate(rec):
-        v = json.dumps(r["r"][key])
+        v = json.dumps(r["r"].get(key))
         if v != cur:
             if cur is not None:
                 out.append((t0, r["t"], json.loads(cur)))
@@ -86,12 +86,12 @@ def esc(s):
 
 
 clips_html, n = [], 0
-for key, cls in (("cap", "cap"), ("ttl", "ttl"), ("logo", "logo")):
+for key, cls in (("cap", "cap"), ("ttl", "ttl"), ("logo", "logo"), ("tarj", "tarj")):
     for a, b, v in segments(key):
-        if not v or not v[0].strip() or b - a < 0.02:
+        if not v or not v[0].strip() or b - a < 0.02 or "data-ph" in v[0]:  # marcadores de captura pendiente no entran al render
             continue
         n += 1
-        clips_html.append(f'<div id="s{n}" class="clip {cls}" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="{ {"cap": 5, "ttl": 6, "logo": 7}[key] }" style="{v[1]}">{v[0]}</div>')
+        clips_html.append(f'<div id="s{n}" class="clip {cls}" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="{ {"cap": 5, "ttl": 6, "logo": 7, "tarj": 4}[key] }" style="{v[1]}">{v[0]}</div>')
 
 # ---------- estado del CV (instantáneo + tween de la hoja) ----------
 
@@ -184,6 +184,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 .cap .g{{display:inline-block;font-size:27px;line-height:1.1;color:#fff}}
 .ttl{{position:absolute;left:0;right:0;text-align:center;padding:0 14px;z-index:6}}
 .logo{{position:absolute}}
+.tarj{{position:absolute;inset:0;z-index:5}}
 </style>
 </head>
 <body>

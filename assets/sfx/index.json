@@ -60,6 +60,16 @@
   "nombre": "whoosh-hoja"
  },
  {
+  "file": "earshot/allenvert-camino/burbuja-tarjeta.wav",
+  "grupo": "earshot · allenvert-camino",
+  "nombre": "burbuja-tarjeta"
+ },
+ {
+  "file": "earshot/allenvert-camino/swish-corte.wav",
+  "grupo": "earshot · allenvert-camino",
+  "nombre": "swish-corte"
+ },
+ {
   "file": "earshot/film/click.wav",
   "grupo": "earshot · film",
   "nombre": "click"

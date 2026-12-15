@@ -45,4 +45,4 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 ## Pendientes
 - Logo de Canva.
 
-- **allenvert · camino** (segunda receta, reel de 53 s): voz en off sobre un plano fijo, una palabra grande abajo, tarjetas reales de evidencia arriba, 20 cortes secos de 1 cuadro, música lo-fi 10 dB bajo la voz. Pendiente: efecto 'tarjeta flotante de evidencia' en la pestaña Efectos (hoy se usa 'Hoja sobre fondo difuminado').
+- **allenvert · camino** (segunda receta, reel de 53 s): voz en off sobre un plano fijo, una palabra grande abajo, tarjetas reales de evidencia arriba, 20 cortes secos de 1 cuadro, música lo-fi 10 dB bajo la voz. Efecto 'Tarjetas de evidencia' (pestaña Efectos, clip 02): medido cuadro a cuadro, las tarjetas entran a corte seco (sin animación, 1 cuadro) en un grupo que se acumula sobre la cabeza y se solapa, cada una pegada a una palabra; sonido: burbuja suave a ~1,37 s y swish de 0,25 s, extraídos a assets/sfx/earshot/allenvert-camino/. Las imágenes salen de videos/<slug>/tarjetas.json (solo capturas reales; sin imagen se ve un marcador y no entra al render).
