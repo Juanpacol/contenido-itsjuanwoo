@@ -13,8 +13,9 @@
    "cv": "notas-campo",
    "face": [],
    "sfx": [
+    "whoosh",
     "pop",
-    "whoosh"
+    "impacto"
    ],
    "cta": "cta-visor"
   },
@@ -25,7 +26,8 @@
    "Entra y sale de las hojas con un disuelto corto (unos 0,2 s), nunca con cortes bruscos.",
    "Cuando nombras algo concreto (un libro, un repo, un curso) aparece una tarjeta con su imagen real sobre tus manos.",
    "Las hojas cuentan una idea con poco texto: etiqueta del paso, título con una palabra en cursiva de color, un diagrama simple y un pie de figura.",
-   "Cierre: tarjeta con esquinas de visor ('¿Quieres los links? • En vivo / Comenta system')."
+   "Cierre: tarjeta con esquinas de visor ('¿Quieres los links? • En vivo / Comenta system').",
+   "Sonido: música baja (unos 20 dB bajo la voz) todo el video; whoosh al entrar a cada hoja; pop cuando aparece algo; antes del momento clave, medio segundo de silencio y un golpe grave."
   ],
   "medidas": {
    "duracion_s": 66.5,
@@ -62,7 +64,7 @@
    ],
    "disuelto_s": 0.2
   },
-  "no_medido": "El sonido (solo se vieron las imágenes) y la tipografía exacta (se aproximó con fuentes libres).",
+  "no_medido": "La tipografía exacta (se aproximó con fuentes libres). Las etiquetas de sonido son pistas del modelo; los tiempos y volúmenes sí son medidos.",
   "ficha": {
    "Tipografía": [
     "Subtítulos: sans moderna semi-gruesa (tipo Inter Display), letras muy juntas, en minúscula normal, 1 a 4 palabras, al centro del pecho. Nosotros: Inter 600 con tracking -0,03em.",
@@ -83,15 +85,20 @@
     "Tarjetas sobre las manos: entran con un pop corto de escala y salen rápido."
    ],
    "Sonido": [
-    "No medido: solo se vieron las imágenes. Para captarlo hace falta la grabación de pantalla con audio.",
-    "Música: 'Tell Em (Slowed & Reverb)', una canción lenta con reverb de fondo (dato del post), que da un tono calmado de estudio."
+    "Medido con la grabación del reel (Demucs + Earshot). Voz a -14 LUFS y música más efectos a -34 LUFS: el fondo va unos 20 dB por debajo de la voz, así que se siente pero nunca tapa.",
+    "Música: beat de trap/lo-fi con sub-bajo (el post dice 'Tell Em, slowed & reverb'). Suena todo el video, sin cambios de canción.",
+    "Whoosh corto (0,1 a 0,2 s) al entrar a cada hoja de pantalla completa (13,7 s, 47,7 s, 56,1 s) y en algunos cortes (9,0 s).",
+    "Pop suave tipo notificación cuando aparece un elemento: tarjeta, check o etiqueta (14,7 s, 27,4 s, 29,8 s, 34,1 s, 41,1 s, 59,9 s).",
+    "Golpe de impacto: a los 33,2 s la música se corta 0,6 s y a los 34,95 s vuelve con un sub-bajo fuerte (+28 dB, el pico del video). Es justo antes del paso 3: el silencio prepara y el golpe marca el cambio.",
+    "Sincronía: el 77 % de los cortes de imagen tiene un sonido a menos de 100 ms. Casi todo cambio visual se oye."
    ],
    "Qué causa el impacto": [
     "Promesa concreta en 1 s: tema en amarillo + 'como principiante' entre corchetes, para que quien lo ve sepa que es para él.",
     "Pasos numerados con encabezado fijo: crea un circuito abierto ('voy en el 1 de 3') que mantiene viendo hasta el final.",
     "Cambio de pantalla cada 8 a 12 s: la hoja a pantalla completa interrumpe la toma a cámara antes de que aburra.",
     "Prueba visual: cada cosa que nombra aparece (libro, repo, curso); nada se queda solo en palabras.",
-    "Cierre con urgencia ('• LIVE') y una sola acción: comentar una palabra."
+    "Cierre con urgencia ('• LIVE') y una sola acción: comentar una palabra.",
+    "Silencio y golpe: cortar la música medio segundo antes de un momento clave y volver con un golpe grave."
    ]
   }
  }
