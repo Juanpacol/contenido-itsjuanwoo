@@ -127,7 +127,7 @@ let PREF={ocultos:[],favoritos:[]},verOcultos=false;
 fetch("/api/prefs").then(r=>r.json()).then(p=>{PREF={ocultos:[],favoritos:[],...p};renderPanel()}).catch(()=>{});
 function savePrefs(){fetch("/api/prefs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(PREF)}).catch(()=>{})}
 function togglePref(list,id){PREF[list]=PREF[list].includes(id)?PREF[list].filter(x=>x!=id):[...PREF[list],id];if(list=="ocultos")PREF.favoritos=PREF.favoritos.filter(x=>x!=id);if(list=="favoritos")PREF.ocultos=PREF.ocultos.filter(x=>x!=id);savePrefs();renderPanel()}
-let PAL=null,typing=false,AC=null,lastS={};
+let lastPh=-1,PAL=null,typing=false,AC=null,lastS={};
 const SFXF={pop:"earshot/film/pop.wav",whoosh:"openverse/whoosh.wav",teclado:"earshot/film/type.wav",ding:"earshot/film/success.wav",impacto:"earshot/itsjuanwoo/golpe-gancho.wav",subida:"earshot/film/riser.wav",click:"earshot/film/click.wav"},SB={};let SFXLIB=[];fetch("assets/sfx/index.json").then(r=>r.json()).then(x=>SFXLIB=x).catch(()=>{});
 const sfxFile=k=>(st.sfxMap&&st.sfxMap[k])||SFXF[k];
 function playFile(f){AC=AC||new AudioContext();fetch("assets/sfx/"+f).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{const n=AC.createBufferSource();n.buffer=b;n.connect(AC.destination);n.start()})}
@@ -243,7 +243,7 @@ function frame(force){const t=G;
  $("#vig").style.opacity=st.face.includes("vignette")?1:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
  // títulos
  let T=TITLES.find(x=>t>=x.a&&t<x.b);if(T&&!T.hook&&!T.cta&&st.title=="paso-serif"&&w&&!(sp&&!intro))T=null;const tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):"")+(T.cta&&st.cta=="cta-comentario"?ctaFase(T,t):""):"";
- if(tk!==lastTtl||force){if(T&&lastTA!==T.a&&playing){T.hook?sfx("impacto"):sfx("pop")}lastTA=T?T.a:null;if(T&&st.title=="nota"&&typing&&playing)sfx("teclado");lastTtl=tk;$("#ttl").style.top=st.titleY*S+"px";$("#ttl").innerHTML=T?titleHTML(T):"";$("#visor").style.display=T&&T.cta&&st.cta=="cta-visor"?"block":"none";
+ if(tk!==lastTtl||force){if(T&&lastTA!==T.a&&playing){T.hook?sfx("impacto"):sfx("pop")}lastTA=T?T.a:null;if(T&&st.title=="nota"&&typing&&playing)sfx("teclado");lastTtl=tk;if(T&&T.cta&&st.cta=="cta-comentario"&&playing){const ph=ctaFase(T,G);if(ph>0&&ph%50>0&&ph<100&&ph!=lastPh)sfx("teclado");lastPh=ph}else lastPh=-1;$("#ttl").style.top=st.titleY*S+"px";$("#ttl").innerHTML=T?titleHTML(T):"";$("#visor").style.display=T&&T.cta&&st.cta=="cta-visor"?"block":"none";
   const sk=OPT.stk.find(x=>x[0]==st.stk)[2].split(" ").filter(Boolean);$("#stk").innerHTML=T&&sk.length?sk.map((e,i)=>`<span style="position:absolute;left:${i?78:10}%;top:${st.titleY*S/5.76-4+i*7}%;font-size:26px;color:#ffd1dc;animation:pop .35s ${.2+i*.15}s both">${e}</span>`).join(""):""}
  // subtítulos (no encima de un título)
  const gi=WORDS.findIndex(w=>t>=w[0]&&t<w[1]+0.04);
@@ -333,6 +333,7 @@ function eventosSonido(){const e=[];const on=k=>st.sfx.includes(k);
  if(on("whoosh"))TRANS.forEach(t=>e.push([t,"whoosh"]));
  TITLES.forEach(T=>{if(T.hook){if(on("impacto"))e.push([T.a,"impacto"])}else if(on("pop"))e.push([T.a,"pop"])});
  CVW.forEach((w,i)=>{if(on("pop"))e.push([w.a,"pop"]);if(on("ding")&&(w.k=="proyectos"||w.k=="viñetas"))e.push([w.a,"ding"]);if(i==0&&on("subida"))e.push([w.a-1.2,"subida"])});
+ if(on("teclado")&&st.cta=="cta-comentario"){const T=TITLES.find(x=>x.cta);if(T)for(let i=0;i<String(T.ac||"CV").length;i++)e.push([T.tType+i*0.14,"teclado"])}
  if(st.logos=="si"&&on("click"))WORDS.forEach(w=>{if(LOGO[clean(w[2]).toLowerCase()])e.push([w[0],"click"])});
  return e.sort((a,b)=>a[0]-b[0])}
 const mmss=t=>Math.floor(t/60)+":"+(t%60).toFixed(1).padStart(4,"0");
