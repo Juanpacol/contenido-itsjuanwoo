@@ -2,11 +2,13 @@
 
 Agent that edits and produces talking-head videos for Juan Pablo Botero (brand: itsjuanwoo, tagline "Solo viviendo.", palette black/white/red #E11D2E). Spanish (Colombian) for all user-facing text.
 
-Antes de cualquier tarea de video lee knowledge/no-negociables.md. Para guiones usa knowledge/guion.md y voz.md; para el gancho, ganchos.md; para organizar y verificar la información, informacion.md; para hablar con persuasión y sin muletillas, oratoria.md (y tools/muletillas.py); para el orden y el ritmo de edición, flujo-edicion.md; para música y efectos, sonido.md; para estilo visual, estilo.md; para saber qué grabar, tomas.md; para buscar ideas y efectos, recursos.md; para la novedad de cada video, laboratorio.md. Las fuentes están en knowledge/fuentes.md.
+Antes de cualquier tarea de video lee knowledge/no-negociables.md. Para guiones usa knowledge/guion.md y voz.md; para el gancho, ganchos.md; para organizar y verificar la información, informacion.md; para hablar con persuasión y sin muletillas, oratoria.md (y tools/muletillas.py); para el orden y el ritmo de edición, flujo-edicion.md; para música y efectos, sonido.md; para estilo visual, estilo.md y gusto-visual.md (paleta híbrida con tools/paleta.py y fuentes en assets/fonts); para saber qué grabar, tomas.md; para buscar ideas y efectos, recursos.md; para la novedad de cada video, laboratorio.md; para los estilos del Estudio y de qué referente salió cada uno, biblioteca-estilos.md. Las fuentes están en knowledge/fuentes.md.
 
 Tooling: HyperFrames (see the hyperframes skills), ffmpeg, local Whisper via `npx hyperframes transcribe`.
 
 Safety: never solve captchas, never type passwords, confirm before anything public, never publish originals marked private, hide university name/logo and professors' names/emails.
+
+Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/estudio/nuevo.sh <slug> lo enlaza a videos/<slug>). Cada referente nuevo se agrega ahí.
 
 Repo layout: ideas/, guiones/, videos/, assets/, publicados/, knowledge/. One script in guiones/ and one folder in videos/ per video, same slug.
 
