@@ -12,7 +12,10 @@
    "trans": "disolver",
    "cv": "notas-campo",
    "face": [],
-   "sfx": ["pop", "whoosh"],
+   "sfx": [
+    "pop",
+    "whoosh"
+   ],
    "cta": "cta-visor"
   },
   "reglas": [
@@ -26,10 +29,70 @@
   ],
   "medidas": {
    "duracion_s": 66.5,
-   "hojas_pantalla_completa_s": [[13.3, 17.2], [21.5, 24.4], [25.2, 29.8], [47.6, 51.2], [56.1, 60.8]],
-   "cortes_a_camara_s": [4.0, 9.0, 17.2, 29.8, 38.2, 51.2, 60.8],
+   "hojas_pantalla_completa_s": [
+    [
+     13.3,
+     17.2
+    ],
+    [
+     21.5,
+     24.4
+    ],
+    [
+     25.2,
+     29.8
+    ],
+    [
+     47.6,
+     51.2
+    ],
+    [
+     56.1,
+     60.8
+    ]
+   ],
+   "cortes_a_camara_s": [
+    4.0,
+    9.0,
+    17.2,
+    29.8,
+    38.2,
+    51.2,
+    60.8
+   ],
    "disuelto_s": 0.2
   },
-  "no_medido": "El sonido (solo se vieron las imágenes) y la tipografía exacta (se aproximó con fuentes libres)."
+  "no_medido": "El sonido (solo se vieron las imágenes) y la tipografía exacta (se aproximó con fuentes libres).",
+  "ficha": {
+   "Tipografía": [
+    "Subtítulos: sans moderna semi-gruesa (tipo Inter Display), letras muy juntas, en minúscula normal, 1 a 4 palabras, al centro del pecho. Nosotros: Inter 600 con tracking -0,03em.",
+    "Gancho: dos fuentes que chocan a propósito: sans blanca recta ('How to master') + cursiva de pincel amarilla e inclinada ('system design') + aclaración pequeña entre corchetes. Nosotros: Inter + Yellowtail.",
+    "Encabezado del paso: serif condensada blanca ('1. Read DDIA'), fija arriba. Nosotros: Instrument Serif.",
+    "Hojas de notas: serif para el título con una palabra en cursiva de color, y monoespaciada pequeña en mayúsculas espaciadas para etiquetas y pies ('01 · READ DDIA', 'FIG. 1'). Nosotros: Instrument Serif + JetBrains Mono.",
+    "Jerarquía: máximo 3 tamaños por pantalla (gancho grande, subtítulo medio, etiqueta mínima)."
+   ],
+   "Colores y contraste": [
+    "Medido en el video: amarillo #F0E000 solo en la palabra del tema del gancho; nunca en los subtítulos.",
+    "Subtítulos y encabezados en blanco puro sobre el video, con sombra muy suave; el fondo cálido del cuarto hace que el blanco resalte.",
+    "Hojas: papel #F1F1EF con cuadrícula gris muy tenue, texto casi negro y un solo color de acento, verde #107050 (también en la barra de progreso y los checks); detalles en azul marino #102030.",
+    "Regla de contraste: un color fuerte por pantalla, y siempre en la palabra que importa."
+   ],
+   "Transiciones": [
+    "Medido: de cámara a hoja y de hoja a cámara con un disuelto de unos 0,2 s (cuadros intermedios a medio brillo).",
+    "Entre tomas a cámara: corte seco, sin efecto.",
+    "Tarjetas sobre las manos: entran con un pop corto de escala y salen rápido."
+   ],
+   "Sonido": [
+    "No medido: solo se vieron las imágenes. Para captarlo hace falta la grabación de pantalla con audio.",
+    "Música: 'Tell Em (Slowed & Reverb)', una canción lenta con reverb de fondo (dato del post), que da un tono calmado de estudio."
+   ],
+   "Qué causa el impacto": [
+    "Promesa concreta en 1 s: tema en amarillo + 'como principiante' entre corchetes, para que quien lo ve sepa que es para él.",
+    "Pasos numerados con encabezado fijo: crea un circuito abierto ('voy en el 1 de 3') que mantiene viendo hasta el final.",
+    "Cambio de pantalla cada 8 a 12 s: la hoja a pantalla completa interrumpe la toma a cámara antes de que aburra.",
+    "Prueba visual: cada cosa que nombra aparece (libro, repo, curso); nada se queda solo en palabras.",
+    "Cierre con urgencia ('• LIVE') y una sola acción: comentar una palabra."
+   ]
+  }
  }
 ]
