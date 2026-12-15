@@ -41,6 +41,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         json.loads(body)  # valida
         if self.path == "/api/save": dest = "estudio-seleccion.json"
         elif self.path == "/api/prefs": dest = PREFS
+        elif self.path == "/api/bake":  # solo el Estudio de esta misma página puede escribir el bake del render
+            if self.headers.get("Origin") not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"): return self.send_error(403)
+            dest = "render/bake.json"
         else: return self.send_error(404)
         open(dest, "wb").write(body)
         self._json(b'{"ok":true}')
