@@ -44,3 +44,5 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 
 ## Pendientes
 - Logo de Canva.
+
+- **allenvert · camino** (segunda receta, reel de 53 s): voz en off sobre un plano fijo, una palabra grande abajo, tarjetas reales de evidencia arriba, 20 cortes secos de 1 cuadro, música lo-fi 10 dB bajo la voz. Pendiente: efecto 'tarjeta flotante de evidencia' en la pestaña Efectos (hoy se usa 'Hoja sobre fondo difuminado').

@@ -108,5 +108,77 @@
    "pop": "earshot/allenvert/pop-aparece.wav",
    "impacto": "earshot/allenvert/golpe-grave.wav"
   }
+ },
+ {
+  "id": "allenvert-camino",
+  "creador": "@allenvert",
+  "link": "https://www.instagram.com/reel/DgJsDBaown4/",
+  "fecha": "2026-12-15",
+  "tema": "Cómo llegó a ser ingeniero de software (53 s)",
+  "resumen": "Voz en off sobre un video suyo trabajando. Una palabra grande abajo y, arriba, una tarjeta real (certificado, perfil, curso) que cambia con cada idea. Es el formato 'mi historia con pruebas'.",
+  "piezas": {
+   "sub": "una-palabra",
+   "title": "kicker-serif",
+   "trans": "corte-limpio",
+   "cv": "fondo-difuminado",
+   "face": [],
+   "sfx": [
+    "whoosh",
+    "pop",
+    "impacto"
+   ],
+   "cta": "cta-visor"
+  },
+  "sfxMap": {
+   "whoosh": "earshot/allenvert/whoosh-hoja.wav",
+   "pop": "earshot/allenvert/pop-aparece.wav",
+   "impacto": "earshot/allenvert/golpe-grave.wav"
+  },
+  "reglas": [
+   "Un solo plano de fondo todo el video (él trabajando visto de lado); el movimiento lo ponen las tarjetas, no la cámara.",
+   "Una palabra por vez, grande y blanca, en el tercio de abajo. Cambia con cada palabra dicha.",
+   "Cada idea trae su prueba real arriba al centro: certificado, perfil, curso, captura. Se queda lo que dura la idea y cambia al siguiente concepto.",
+   "Gancho arriba, en dos líneas: frase en Inter y la última parte en serif cursiva con símbolos de código, por ejemplo <software engineer/>.",
+   "Cortes secos de 1 cuadro, cerca de 20 en 53 s (uno cada 2,7 s). Sin empujes ni disolvencias.",
+   "Sonido: música lo-fi de unos 84 BPM, solo unos 10 dB bajo la voz (más presente que en el otro reel). Un riser (subida) antes de cada giro de la historia y un golpe al entrar la prueba.",
+   "Cierre con la cuenta: una tarjeta pequeña con su foto y usuario, sin pedir nada más."
+  ],
+  "medidas": {
+   "duracion": 53.4,
+   "cortes_secos": 20,
+   "cuadros_por_corte": 1,
+   "bpm": 84.5,
+   "voz_lufs": -14.8,
+   "musica_lufs": -24.4,
+   "rapidos_en_sonido": "riser a 3,4 s, 31,8 s, 33,9 s y el más fuerte a 47,5 s (+21 dB, un barrido inverso)"
+  },
+  "no_medido": "Tipografía exacta del gancho (se aproximó con Inter e Instrument Serif). La tarjeta flotante de evidencia todavía no existe como efecto del Estudio: se usa 'Hoja sobre fondo difuminado' como lo más cercano.",
+  "ficha": {
+   "Tipografía": [
+    "Palabra suelta: sans blanca semi-gruesa, letras juntas, sombra suave, ~40 px en el tercio de abajo (Inter).",
+    "Gancho: sans blanca más serif cursiva con símbolos de código <…/> en la segunda línea.",
+    "Las tarjetas traen su propia tipografía real (no se rediseñan)."
+   ],
+   "Colores": [
+    "Todo en blanco sobre el video; no hay color de acento propio.",
+    "El color lo ponen las pruebas reales: azul y blanco del certificado, naranja de Amazon, azul de LinkedIn.",
+    "El fondo es el entorno real (pared cálida, luz morada del escritorio)."
+   ],
+   "Transiciones": [
+    "Corte seco de 1 cuadro, 20 en todo el video, sin efecto. Medido a 30 fps.",
+    "Las tarjetas aparecen y se quitan de golpe, sin empuje ni disolvencia."
+   ],
+   "Sonido": [
+    "Música lo-fi de ~84 BPM todo el video, voz a -14.8 LUFS y música más efectos a -24.4 LUFS: unos 10 dB de diferencia.",
+    "Risers (subidas) antes de los giros: 3,4 s, 31,8 s, 33,9 s; el más fuerte a 47,5 s con barrido inverso (+21 dB).",
+    "Golpes suaves cerca de la entrada de cada tarjeta (4,1 s, 5,5 s, 25,8 s, 39,4 s, 43,1 s).",
+    "El 38 % de los cortes cae a menos de 1 cuadro de un sonido y el 51 % a menos de 100 ms; es más suelto que en el reel de las hojas."
+   ],
+   "Qué causa el impacto": [
+    "La prueba real al lado de cada palabra: no dice 'tengo certificaciones', las muestra.",
+    "Ritmo constante: un cambio visual cada 2,7 s sin que el fondo se mueva.",
+    "El cierre con su foto y usuario como firma."
+   ]
+  }
  }
 ]
