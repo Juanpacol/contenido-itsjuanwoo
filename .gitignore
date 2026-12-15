@@ -6,3 +6,4 @@ node_modules/
 .venv-earshot/
 referencias/*
 !referencias/.gitkeep
+.venv-whisperx/
