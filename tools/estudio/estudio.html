@@ -118,7 +118,7 @@ logos:[["si","Logos al nombrarlos","Aparece el logo real cuando dices la herrami
 cta:[["cta-comentario","Comentario que se escribe","Una caja de comentario aparece, escribe la palabra clave letra por letra y se envía. (idea propia)"],["cta-visor","Cierre con visor","Tarjeta clara “¿Quieres el template? • En vivo / Comenta CB” con esquinas de cámara. (de @allenvert)"],["sin-cta","Sin tarjeta de cierre","Solo lo dices."]],
 stk:[["ninguno","Sin stickers",""],["estrellas","Estrellas","✦ ★"],["corazones","Corazones","♥ ♡"],["destellos","Destellos","✨ ⚡"]]};
 const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certificaciones:[.32,.385],experiencia:[.40,.53],"viñetas":[.43,.53],proyectos:[.62,.86]};
-let CVW=[],TITLES=[],MARKS=[],TRANS=[];
+let CVW=[],TITLES=[],MARKS=[],TRANS=[],CWI=Infinity;
 function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
 const LOGO={claude:"claude",anthropic:"anthropic",aws:"aws",amazon:"aws",google:"googlecloud",cloud:"googlecloud",linkedin:"linkedin",github:"github",docker:"docker",python:"python",fastapi:"fastapi",rust:"rust",react:"react",vercel:"vercel",postgresql:"postgresql",langchain:"langchain",ollama:"ollama",typescript:"typescript",figma:"figma",instagram:"instagram",tiktok:"tiktok"};
 let RECETAS=[];fetch("recetas.json").then(r=>r.json()).then(x=>{RECETAS=x;renderPanel()}).catch(()=>{});
@@ -149,7 +149,7 @@ function rebuild(){applyPal();
  TITLES=[{a:0.3,b:4.6,k:"",m:st.texts.hookM,ac:st.texts.hookA,hook:1},{a:CLIPS[1].start+0.3,b:CLIPS[1].start+3.6,k:st.texts.t2k,m:st.texts.t2m,ac:st.texts.t2a},{a:c3.start+0.2,b:c3.start+3.1,k:st.texts.t3k,m:st.texts.t3m,ac:st.texts.t3a}];
  if(st.title=="paso-serif"){TITLES[1].b=CLIPS[2].start;TITLES[2].b=(CVW[0]||{a:c3.start+3}).a}
  {const c4=CLIPS[3],W4=WORDS.filter(w=>w[0]>=c4.start),nz=w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,""),ac0=(st.texts.ctaA||"CV").toLowerCase(),cw=W4.find(w=>/^coment/.test(nz(w))),kw=W4.find(w=>w[0]>=(cw?cw[0]:0)&&(nz(w)===ac0||nz(w)==="cb"||nz(w)==="cv")),sw=W4.find(w=>w[0]>=(kw?kw[0]:0)&&/^env/.test(nz(w))),sync=st.cta=="cta-comentario"&&cw,ta=sync?Math.max(c4.start,cw[0]-0.15):c4.start+0.5,tt=kw?kw[0]:ta+0.5;
- TITLES.push({a:ta,b:c4.start+c4.dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CV",cta:1,tType:tt,tSend:sw?sw[0]:tt+1.0});if(st.title=="paso-serif")TITLES[2].b=ta}
+ CWI=sync?WORDS.indexOf(cw):Infinity;TITLES.push({a:ta,b:c4.start+c4.dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CV",cta:1,tType:tt,tSend:sw?sw[0]:tt+1.0});if(st.title=="paso-serif")TITLES[2].b=ta}
  TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
  MARKS=[...new Set([0,...CLIPS.map(c=>c.start),...TITLES.map(t=>t.a),...CVW.map(w=>w.a)])].sort((a,b)=>a-b);
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
@@ -177,7 +177,7 @@ const STOP=new Set("si tus para es un una más y en te voy a lo que de la el los
 const clean=s=>s.replace(/[^\wáéíóúñü]/gi,"");
 function keyW(g){let b=g[0];for(const w of g)if(!STOP.has(clean(w[2]).toLowerCase())&&clean(w[2]).length>clean(b[2]).length)b=w;return b}
 const BASE={pop:"font-family:'Archivo Black','Arial Black',sans-serif;text-transform:uppercase",clean:"font:700 26px system-ui,sans-serif;text-transform:none",bold:"font-family:'Arial Black',sans-serif;font-weight:900;text-transform:uppercase",impacto:"font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em"};
-function capHTML(gi,t){const s=st.sub,n=s=="caption-kinetic-slam"||s=="cine"?1:s=="actual"?2:s=="entorno"?4:s=="minimal"?6:s=="tech-bold"?3:s=="una-palabra"?1:3;const i0=Math.floor(gi/n)*n;const g=WORDS.slice(i0,i0+n).filter(w=>clipAt(w[0])==clipAt(WORDS[gi][0]));const kw=keyW(g);const act=WORDS[gi];
+function capHTML(gi,t){const s=st.sub,n=s=="caption-kinetic-slam"||s=="cine"?1:s=="actual"?2:s=="entorno"?4:s=="minimal"?6:s=="tech-bold"?3:s=="una-palabra"?1:3;const i0=Math.floor(gi/n)*n;const g=WORDS.slice(i0,Math.min(i0+n,CWI)).filter(w=>clipAt(w[0])==clipAt(WORDS[gi][0]));const kw=keyW(g);const act=WORDS[gi];
  const txt=g.map(w=>w[2]).join(" "),Y=st.sub=="arco"?160:st.sub=="cine"?260:st.subY;let h="";
  const keyStyle=st.base=="clean"?"font-style:italic;font-family:Georgia,serif":"";
  if(s=="actual")h=`<div class="g" style="background:rgba(8,8,8,.8);padding:5px 12px;border-radius:9px">${g.map(w=>`<span style="color:${w===kw?"var(--kw)":"#fff"};${w===kw?keyStyle:""};${w===kw&&st.base=="pop"?"display:inline-block;animation:pop .22s both":""}">${w[2]}</span>`).join(" ")}</div>`;
@@ -247,7 +247,7 @@ function frame(force){const t=G;
   const sk=OPT.stk.find(x=>x[0]==st.stk)[2].split(" ").filter(Boolean);$("#stk").innerHTML=T&&sk.length?sk.map((e,i)=>`<span style="position:absolute;left:${i?78:10}%;top:${st.titleY*S/5.76-4+i*7}%;font-size:26px;color:#ffd1dc;animation:pop .35s ${.2+i*.15}s both">${e}</span>`).join(""):""}
  // subtítulos (no encima de un título)
  const gi=WORDS.findIndex(w=>t>=w[0]&&t<w[1]+0.04);
- if(gi>=0&&!(T&&T.hook)&&!(T&&T.cta&&st.cta=="cta-comentario")){const dyn=["caption-highlight","caption-pill-karaoke","caption-matrix-decode"].includes(st.sub);const k=st.sub+st.base+st.subY+gi+(dyn?Math.floor(t*12):"");if(k!==lastCap||force){lastCap=k;$("#cap").innerHTML=capHTML(gi,t)}}else if(lastCap){lastCap="";$("#cap").innerHTML=""}
+ if(gi>=0&&gi<CWI&&!(T&&T.hook)&&!(T&&T.cta&&st.cta=="cta-comentario")){const dyn=["caption-highlight","caption-pill-karaoke","caption-matrix-decode"].includes(st.sub);const k=st.sub+st.base+st.subY+gi+(dyn?Math.floor(t*12):"");if(k!==lastCap||force){lastCap=k;$("#cap").innerHTML=capHTML(gi,t)}}else if(lastCap){lastCap="";$("#cap").innerHTML=""}
  const lw=st.logos=="si"?WORDS.find(w=>t>=w[0]&&t<w[0]+1.6&&LOGO[clean(w[2]).toLowerCase()]):null,lk=lw?LOGO[clean(lw[2]).toLowerCase()]+lw[0]:"";
  if(lk!==lastLogo){lastLogo=lk;const L=$("#logo");L.style.top=(st.titleY*S+120)+"px";if(lw){const id=LOGO[clean(lw[2]).toLowerCase()];L.innerHTML=`<img src="assets/logos/${id}.svg" style="width:54px;height:54px;object-fit:contain;filter:${["aws","linkedin"].includes(id)?"none":"invert(1)"} drop-shadow(0 3px 8px #0008);animation:pop .3s both">`;if(playing)sfx("click")}else L.innerHTML=""}
  $("#time").textContent=fmt(t)+" / "+fmt(TOTAL);drawPH(t)}
