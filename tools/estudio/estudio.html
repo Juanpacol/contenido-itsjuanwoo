@@ -68,7 +68,7 @@ textarea{height:90px}
   <div class="ov" id="vig" style="opacity:0;z-index:3;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.8) 100%)"></div>
   <div class="ov" id="fl" style="opacity:0;z-index:8"></div>
   <div id="ttl"></div><div id="cap"></div><div id="stk"></div><div id="logo" style="position:absolute;right:22px;top:190px;z-index:7"></div>
-  <div class="ov" id="zone"><div class="safe"></div>
+  <div id="badge" style="position:absolute;left:8px;top:8px;z-index:10;background:#000c;color:#fff;font:600 11px system-ui;padding:4px 9px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none"></div><div class="ov" id="zone"><div class="safe"></div>
    <div class="ui" style="top:2.5%;left:4%;font-size:15px;font-weight:700">Reels</div><div class="ui" style="top:2.5%;right:4%;font-size:15px">📷</div>
    <div class="ui" style="right:3%;top:56%;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:18px">♡<span>💬</span><span>↗</span><span>⋯</span></div>
    <div class="ui" style="left:4%;bottom:7%">● itsjuanwoo · Seguir</div><div class="ui" style="left:4%;bottom:3.5%;font-weight:400">Así arreglé mi hoja de vida... más</div></div>
@@ -138,12 +138,12 @@ function rebuild(){applyPal();
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
 // ---------- reproducción ----------
 let G=0,curClip=-1,playing=false,loopOn=false,lastG=0;
-let pend=null;
+let pend=null,transPend=false;
 function load(i,off){curClip=i;pend=off;v.src=CLIPS[i].src;v.load();}
-function applyPend(){if(pend==null)return;if(Math.abs(v.currentTime-pend)>0.2){v.currentTime=pend;return}pend=null;if(playing)v.play()}
+function applyPend(){if(pend==null)return;if(Math.abs(v.currentTime-pend)>0.2){v.currentTime=pend;return}pend=null;if(playing)v.play();if(transPend){transPend=false;requestAnimationFrame(fireTrans)}}
 v.addEventListener("loadedmetadata",applyPend);v.addEventListener("canplay",applyPend);v.addEventListener("seeked",applyPend);
 function seek(t){t=Math.max(0,Math.min(TOTAL-0.05,t));const i=clipAt(t);G=t;if(i!==curClip)load(i,t-CLIPS[i].start);else v.currentTime=t-CLIPS[i].start;lastG=t;frame(true)}
-v.onended=()=>{if(loopOn){v.currentTime=0;v.play();return}if(curClip<CLIPS.length-1){fireTrans();load(curClip+1,0)}else{playing=false;$("#pp").textContent="▶"}};
+v.onended=()=>{if(loopOn){v.currentTime=0;v.play();return}if(curClip<CLIPS.length-1){transPend=true;load(curClip+1,0)}else{playing=false;$("#pp").textContent="▶"}};
 function tick(){if(curClip>=0)G=CLIPS[curClip].start+(pend!=null?pend:v.currentTime);frame(false);requestAnimationFrame(tick)}
 // ---------- transiciones ----------
 function fireTrans(){sfx("whoosh");const el=$("#inner"),f=$("#fl"),n=st.trans,o={duration:450,easing:"cubic-bezier(.2,.7,.2,1)"};
@@ -211,7 +211,7 @@ function frame(force){const t=G;
  else{if(lastCv){lastCv="";dim.style.opacity=0;$("#cur")?.remove()}}
  // cara: efectos
  const ci=clipAt(t),c=CLIPS[ci],p=(t-c.start)/c.dur;
- $("#inner").style.transform=st.face.includes("push-in")&&!w?`scale(${1+0.07*p})`:"";
+ $("#inner").style.transform=st.face.includes("push-in")&&!w?`scale(${1+0.12*Math.min(1,(t-c.start)/4)})`:"";
  $("#vig").style.opacity=st.face.includes("vignette")?1:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
  // títulos
  const T=TITLES.find(x=>t>=x.a&&t<x.b),tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):""):"";
@@ -267,12 +267,14 @@ function renderPanel(){const P=$("#panel");let h="";
  <h3>Del material</h3><div class="av">El clip 03 no tiene pausas en 83 s: al cortar lo reviso palabra por palabra.</div><div class="av">Faltan IMG_3062 y IMG_3063 (si existen).</div><div class="av">En el CV se ve el nombre de la universidad: en el render lo tapo.</div>`;
  if(tab=="render")h=`<h3>Lo que vas a guardar</h3><pre style="white-space:pre-wrap;background:#0f0f11;border:1px solid #333;border-radius:8px;padding:10px">${summary()}</pre><button class="btn p" id="save2">Guardar para Claude</button> <span id="sv" style="color:#7be39b"></span><p style="color:#888">Al guardar escribo <code>estudio-seleccion.json</code> en la carpeta del video. Después me dices “listo” en el chat y yo corto y renderizo con esto en HyperFrames.</p>`;
  h=`<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;color:#888;font-size:12px">★ favorito (va primero en todos los videos) · ✕ ocultar <button class="btn ${verOcultos?'on':''}" id="verOc">${verOcultos?'Esconder ocultos':'Ver ocultos ('+PREF.ocultos.length+')'}</button></div>`+h;
+ const GUIA={estilo:"Clic en un estilo: salta a una parte con subtítulos y la reproduce.",titulos:"Clic en un estilo: salta al título “TIP #1” y lo reproduce. El gancho del inicio usa el mismo estilo.",trans:"Clic en una transición: salta 1 s antes del cambio del clip 01 al 02 y la reproduce.",efectos:"Clic en un efecto: “sobre ti” salta a una toma tuya; “sobre el CV” salta al recorrido del CV.",color:"Clic en un color: salta a una toma tuya para ver el cambio.",paleta:"Clic en un modo: salta a un título para ver los colores aplicados.",sonido:"Activa “Sonido” bajo el video. Los botones ▶ suenan al instante.",textos:"",avisos:"",render:""};
+ if(GUIA[tab])h=`<div style="background:#16161a;border:1px solid #2a2a2e;border-radius:8px;padding:7px 10px;margin:6px 0 4px;color:#bbb">👁 ${GUIA[tab]}</div>`+h;
  P.innerHTML=h;
  P.querySelectorAll("[data-fav]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePref("favoritos",e.dataset.fav)});
  P.querySelectorAll("[data-oc]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePref("ocultos",e.dataset.oc)});
  P.querySelectorAll("#verOc").forEach(e=>e.onclick=()=>{verOcultos=!verOcultos;renderPanel()});
  P.querySelectorAll(".c").forEach(el=>el.onclick=()=>{const k=el.dataset.key,val=el.dataset.v;if(el.dataset.m=="1")st[k]=st[k].includes(val)?st[k].filter(x=>x!=val):[...st[k],val];else st[k]=val;commit();lastCap=lastTtl=lastCv="";
-  if(k=="trans"){const x=TRANS.find(x=>x>G)||TRANS[0];seek(x-1.2);play()} if(k=="title"||k=="stk"){const T=TITLES.find(x=>x.a>G+0.5&&!x.hook)||TITLES[1];seek(T.a);play()} if(k=="cv"){seek(CVW[1]?.a||CVW[0].a);play()} if(k=="sub"||k=="base")frame(true)});
+  preview(k,el.querySelector(".t").textContent)});
  P.querySelectorAll("input[type=range]").forEach(r=>{r.oninput=()=>{st[r.dataset.r]=+r.value;r.nextElementSibling.textContent=r.value+"px";lastCap=lastTtl="";frame(true);checkZone()};r.onchange=()=>commit()});
  P.querySelectorAll("[data-tx]").forEach(i=>i.onchange=()=>{st.texts[i.dataset.tx]=i.value;commit()});
  $("#applyT")&&($("#applyT").onclick=()=>{P.querySelectorAll("[data-ct]").forEach(t=>st.clipText[t.dataset.ct]=t.value);commit()});
@@ -280,6 +282,9 @@ function renderPanel(){const P=$("#panel");let h="";
  P.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>playFile(b.dataset.play));
  P.querySelectorAll("[data-role]").forEach(sl=>sl.onchange=()=>{st.sfxMap={...st.sfxMap,[sl.dataset.role]:sl.value};playFile(sl.value);commit()});
  $("#save2")&&($("#save2").onclick=save)}
+const PREV={sub:()=>CLIPS[1].start+4,base:()=>CLIPS[1].start+4,title:()=>TITLES[1].a,stk:()=>TITLES[1].a,pal:()=>TITLES[1].a,trans:()=>CLIPS[1].start-1.3,face:()=>CLIPS[1].start+1,color:()=>CLIPS[1].start+1,cv:()=>(CVW[2]||CVW[0]).a,logos:()=>null,sfx:()=>null};
+function preview(k,name){const f=PREV[k];const t=f?f():null;lastCap=lastTtl=lastCv="";if(t!=null){seek(t);play()}else frame(true);
+ const b=$("#badge");b.textContent="Viendo: "+name;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>b.style.opacity=0,2200)}
 function summary(){const n=(k,id)=>(OPT[k].find(x=>x[0]==id)||[,id])[1];return [`Subtítulos: ${n("sub",st.sub)} · estilo base ${n("base",st.base)} · altura ${st.subY}px`,`Títulos: ${n("title",st.title)} · altura ${st.titleY}px · stickers: ${n("stk",st.stk)}`,`Transición: ${n("trans",st.trans)}`,`Efectos en cara: ${st.face.map(x=>n("face",x)).join(", ")||"ninguno"}`,`Efecto en CV: ${n("cv",st.cv)}`,`Color: ${n("color",st.color)}`,`Paleta: ${n("pal",st.pal)}`,`Logos: ${n("logos",st.logos)}`,`Sonidos: ${st.sfx.map(x=>n("sfx",x)+" ("+sfxFile(x)+")").join(", ")||"ninguno"}`,`Gancho: ${st.texts.hookM} / ${st.texts.hookA}`,`Clip 02: ${st.texts.t2k} · ${st.texts.t2m} ${st.texts.t2a}`,`Clip 03: ${st.texts.t3k} · ${st.texts.t3m} ${st.texts.t3a}`,`Textos de subtítulos editados: ${Object.keys(st.clipText).length?"sí":"no"}`,`Avisos de zona: ${ZW.length}`].join("\n")}
 async function save(){try{const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...st,summary:summary(),saved:new Date().toISOString()})});if(!r.ok)throw 0;$("#save").textContent="✓ Guardado";$("#sv")&&($("#sv").textContent="✓ Guardado en estudio-seleccion.json");setTimeout(()=>$("#save").textContent="Guardar para Claude",1800)}catch(e){alert("Abre el estudio desde http://127.0.0.1:4323 para poder guardar.")}}
 $("#save").onclick=save;
