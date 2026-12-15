@@ -16,6 +16,9 @@ Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. C
 | 2026-12-15 | _arianmy (edición con Claude) | Archivo de gusto visual, paleta tomada del entorno, sans blanca más una palabra en serif cursiva, etiqueta espaciada con título serif grande | Paleta; subtítulo "Entorno"; título "Etiqueta espaciada + serif grande"; knowledge/gusto-visual.md |
 | 2026-12-15 | danie1q (CV para diseño de producto) | Subtítulos mínimos, nota escrita letra por letra, documento sobre fondo difuminado, logos reales al nombrar empresas (pendiente) | Subtítulo "Minimal limpio"; título "Nota escrita"; CV "Hoja sobre fondo difuminado"; pestaña Sonido |
 
+## Recursos
+- **Logos (assets/logos):** de Simple Icons (licencia CC0), salvo aws.svg y linkedin.svg, que vienen de Wikimedia Commons. Son marcas de sus dueños: se usan solo para nombrar la herramienta, nunca como si fueran patrocinio. Falta Canva (no estaba disponible). El Estudio los muestra cuando dices el nombre (tabla LOGO en estudio.html).
+- **Efectos de sonido (assets/sfx):** generados por nosotros con código, así que no tienen licencia de terceros. Son pop, whoosh, whoosh-suave, tecla, tecleo, ding, click, impacto y subida. Para un sonido nuevo, agrégalo aquí y en SFXF del Estudio.
+
 ## Pendientes
-- Logos oficiales al nombrar empresas o herramientas (hay que pedir permiso para descargarlos).
-- Efectos de sonido reales de licencia libre para el render (la vista previa usa sonidos sintetizados).
+- Logo de Canva.

@@ -67,7 +67,7 @@ textarea{height:90px}
   <div class="ov" id="dim" style="opacity:0;z-index:3"></div>
   <div class="ov" id="vig" style="opacity:0;z-index:3;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.8) 100%)"></div>
   <div class="ov" id="fl" style="opacity:0;z-index:8"></div>
-  <div id="ttl"></div><div id="cap"></div><div id="stk"></div>
+  <div id="ttl"></div><div id="cap"></div><div id="stk"></div><div id="logo" style="position:absolute;right:22px;top:190px;z-index:7"></div>
   <div class="ov" id="zone"><div class="safe"></div>
    <div class="ui" style="top:2.5%;left:4%;font-size:15px;font-weight:700">Reels</div><div class="ui" style="top:2.5%;right:4%;font-size:15px">📷</div>
    <div class="ui" style="right:3%;top:56%;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:18px">♡<span>💬</span><span>↗</span><span>⋯</span></div>
@@ -88,7 +88,7 @@ textarea{height:90px}
 <script>
 const S=0.3; // escala 1080 -> 324
 let D,CLIPS,WORDS,TOTAL;
-const DEF={sub:"entorno",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",sfx:["whoosh","pop"],
+const DEF={sub:"entorno",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",sfx:["whoosh","pop"],logos:"si",
  texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{}};
 let st=JSON.parse(localStorage.getItem("estudio3")||"null")||structuredClone(DEF);for(const k in DEF)if(st[k]===undefined)st[k]=structuredClone(DEF[k]);
 let hist=[JSON.stringify(st)],hi=0;
@@ -103,19 +103,18 @@ face:[["push-in","Empuje lento","Zoom lento en cada toma tuya.",1],["vignette","
 cv:[["fondo-difuminado","Hoja sobre fondo difuminado","Tu video se difumina detrás y el CV entra como hoja al centro.",1],["resaltado-colores","Zoom a la zona","Amplía la parte del CV que nombras.",1],["yt-feather-highlight","Atenuar el resto","Oscurece todo menos la zona.",1],["cursor-zoom-follow","Zoom + cursor","Zoom con un puntero que señala.",0],["cv-completo","CV completo fijo","Sin zoom, la hoja entera.",0]],
 color:[["natural","Natural","Sin cambios.","none"],["calido","Cálido","Un poco más cálido.","sepia(.12) saturate(1.12)"],["frio","Frío","Tonos fríos.","hue-rotate(-8deg) saturate(.92) brightness(1.03)"],["contraste","Contraste","Más contraste y color.","contrast(1.15) saturate(1.12)"],["cine","Cine","Contraste suave, menos saturado.","contrast(1.08) saturate(.82) sepia(.08)"],["bn","Blanco y negro","Sin color.","grayscale(1) contrast(1.1)"]],
 pal:[["hibrida","Híbrida (recomendada)","Negro, blanco y rojo de marca fijos; palabra clave, tarjetas y acentos del entorno."],["entorno","Solo entorno","Todo con los colores del lugar; el rojo cambia por el acento profundo."],["marca","Marca fija","Siempre amarillo y rojo, sin adaptar."]],
-sfx:[["whoosh","Whoosh en transiciones","Barrido de aire en cada cambio de escena."],["pop","Pop en títulos y zooms","Golpe corto cuando aparece algo."],["teclado","Tecleo en notas","Clics de teclado mientras se escribe la nota."],["ding","Ding en logros","Campanita al llegar a métricas y logros."]],
+sfx:[["whoosh","Whoosh en transiciones","Barrido de aire en cada cambio de escena."],["pop","Pop en títulos y zooms","Golpe corto cuando aparece algo."],["teclado","Tecleo en notas","Clics de teclado mientras se escribe la nota."],["ding","Ding en logros","Campanita al llegar a métricas y logros."],["impacto","Impacto en el gancho","Golpe grave cuando entra el gancho."],["subida","Subida antes del CV","Sube la tensión justo antes de mostrar la hoja."],["click","Click en logos","Click suave cuando aparece un logo."]],
+logos:[["si","Logos al nombrarlos","Aparece el logo real cuando dices la herramienta o empresa."],["no","Sin logos","Nada de logos."]],
 stk:[["ninguno","Sin stickers",""],["estrellas","Estrellas","✦ ★"],["corazones","Corazones","♥ ♡"],["destellos","Destellos","✨ ⚡"]]};
 const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certificaciones:[.32,.385],experiencia:[.40,.53],"viñetas":[.43,.53],proyectos:[.62,.86]};
 let CVW=[],TITLES=[],MARKS=[],TRANS=[];
 function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
+const LOGO={claude:"claude",anthropic:"anthropic",aws:"aws",amazon:"aws",google:"googlecloud",cloud:"googlecloud",linkedin:"linkedin",github:"github",docker:"docker",python:"python",fastapi:"fastapi",rust:"rust",react:"react",vercel:"vercel",postgresql:"postgresql",langchain:"langchain",ollama:"ollama",typescript:"typescript",figma:"figma",instagram:"instagram",tiktok:"tiktok"};
 let PAL=null,typing=false,AC=null,lastS={};
+const SFXF={pop:"pop",whoosh:"whoosh",teclado:"tecla",ding:"ding",impacto:"impacto",subida:"subida",click:"click"},SB={};
 function sfx(k){if(!st.sfx.includes(k)||v.muted)return;const now=performance.now();if(now-(lastS[k]||0)<(k=="teclado"?60:250))return;lastS[k]=now;
- AC=AC||new AudioContext();const t=AC.currentTime,g=AC.createGain();g.connect(AC.destination);
- const noise=d=>{const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;const n=AC.createBufferSource();n.buffer=b;return n};
- if(k=="pop"){const o=AC.createOscillator();o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(180,t+.09);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);o.start(t);o.stop(t+.13)}
- if(k=="whoosh"){const n=noise(.45),f=AC.createBiquadFilter();f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3500,t+.35);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.4,t+.15);g.gain.exponentialRampToValueAtTime(.001,t+.45);n.connect(f);f.connect(g);n.start(t)}
- if(k=="teclado"){const n=noise(.03),f=AC.createBiquadFilter();f.type="highpass";f.frequency.value=2500;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.03);n.connect(f);f.connect(g);n.start(t)}
- if(k=="ding"){[1320,1980].forEach((fr,i)=>{const o=AC.createOscillator(),gg=AC.createGain();o.frequency.value=fr;gg.gain.setValueAtTime(.18/(i+1),t);gg.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(gg);gg.connect(AC.destination);o.start(t);o.stop(t+.9)})}}
+ AC=AC||new AudioContext();const go=b=>{const n=AC.createBufferSource(),g=AC.createGain();g.gain.value=k=="teclado"?.5:.8;n.buffer=b;n.connect(g);g.connect(AC.destination);n.start()};
+ if(SB[k])return go(SB[k]);fetch(`assets/sfx/${SFXF[k]}.wav`).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{SB[k]=b;go(b)}).catch(()=>{})}
 function applyPal(){const r=PAL&&PAL.roles,x=$("#st").style,set=(k,v)=>x.setProperty(k,v);
  if(!r||st.pal=="marca"){set("--kw","#FFE14D");set("--acc","#E11D2E");set("--pill","#E11D2E");set("--card","#1c1c1c");set("--cardT","#fff");set("--deep","#111");return}
  set("--kw",r.palabra_clave);set("--acc",st.pal=="entorno"?r.acento_calido:r.firma);set("--pill",st.pal=="entorno"?r.acento_profundo:r.firma);
@@ -191,10 +190,10 @@ function titleHTML(T){const k=T.k?`<div class="k">${T.k}</div>`:"",m=T.m,a=T.ac,
  if(id=="hw-title")return `<div style="font:italic 700 40px 'Brush Script MT',cursive;color:#fff;text-shadow:0 3px 12px #000;animation:wipe .8s both">${(m+" "+a).toLowerCase()}</div>`;
  if(id=="yt-prism-title")return `<div style="${HF};text-shadow:-3px 0 #f33,3px 0 #39f;animation:rise .35s both">${m} ${a.toUpperCase()}</div>`;}
 // ---------- cuadro ----------
-let lastCap="",lastTtl="",lastCv="";
+let lastLogo="",lastCap="",lastTtl="",lastCv="";
 function frame(force){const t=G;
  // transición en cambios cara/CV
- if(playing&&!force){for(const x of TRANS)if(lastG<x&&t>=x&&Math.abs(x-CLIPS[clipAt(x)].start)>0.01)fireTrans()}lastG=t;
+ if(playing&&!force){for(const x of TRANS)if(lastG<x&&t>=x&&Math.abs(x-CLIPS[clipAt(x)].start)>0.01)fireTrans()}if(playing&&!force&&CVW.length&&lastG<CVW[0].a-1.2&&t>=CVW[0].a-1.2)sfx("subida");lastG=t;
  // CV
  const w=CVW.find(w=>t>=w.a&&t<w.b),cvw=$("#cvw"),img=$("#cvi"),dim=$("#dim");
  const fd=st.cv=="fondo-difuminado";cvw.style.display=w?"block":"none";cvw.style.background=fd?"transparent":"#0a0a0a";v.style.filter=(OPT.color.find(x=>x[0]==st.color)[3]).replace("none","")+(w&&fd?" blur(14px) brightness(.85)":"")||"none";img.style.width=fd?"270px":"324px";img.style.left=fd?"27px":"0";img.style.boxShadow=fd?"0 14px 40px #0008":"none";img.style.borderRadius=fd?"4px":"0";img.style.top=fd?"113px":"78px";
@@ -211,11 +210,13 @@ function frame(force){const t=G;
  $("#vig").style.opacity=st.face.includes("vignette")?1:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
  // títulos
  const T=TITLES.find(x=>t>=x.a&&t<x.b),tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):""):"";
- if(tk!==lastTtl||force){if(T&&lastTtl.split("|")[0]!==String(T.a)){sfx("pop")}if(T&&st.title=="nota"&&typing&&playing)sfx("teclado");lastTtl=T?T.a+"|"+tk:"";$("#ttl").style.top=st.titleY*S+"px";$("#ttl").innerHTML=T?titleHTML(T):"";
+ if(tk!==lastTtl||force){if(T&&lastTtl.split("|")[0]!==String(T.a)&&playing){T.hook?sfx("impacto"):sfx("pop")}if(T&&st.title=="nota"&&typing&&playing)sfx("teclado");lastTtl=T?T.a+"|"+tk:"";$("#ttl").style.top=st.titleY*S+"px";$("#ttl").innerHTML=T?titleHTML(T):"";
   const sk=OPT.stk.find(x=>x[0]==st.stk)[2].split(" ").filter(Boolean);$("#stk").innerHTML=T&&sk.length?sk.map((e,i)=>`<span style="position:absolute;left:${i?78:10}%;top:${st.titleY*S/5.76-4+i*7}%;font-size:26px;color:#ffd1dc;animation:pop .35s ${.2+i*.15}s both">${e}</span>`).join(""):""}
  // subtítulos (no encima de un título)
  const gi=WORDS.findIndex(w=>t>=w[0]&&t<w[1]+0.04);
  if(gi>=0&&!(T&&T.hook)){const dyn=["caption-highlight","caption-pill-karaoke","caption-matrix-decode"].includes(st.sub);const k=st.sub+st.base+st.subY+gi+(dyn?Math.floor(t*12):"");if(k!==lastCap||force){lastCap=k;$("#cap").innerHTML=capHTML(gi,t)}}else if(lastCap){lastCap="";$("#cap").innerHTML=""}
+ const lw=st.logos=="si"?WORDS.find(w=>t>=w[0]&&t<w[0]+1.6&&LOGO[clean(w[2]).toLowerCase()]):null,lk=lw?LOGO[clean(lw[2]).toLowerCase()]+lw[0]:"";
+ if(lk!==lastLogo){lastLogo=lk;const L=$("#logo");if(lw){const id=LOGO[clean(lw[2]).toLowerCase()];L.innerHTML=`<img src="assets/logos/${id}.svg" style="width:54px;height:54px;object-fit:contain;filter:${["aws","linkedin"].includes(id)?"none":"invert(1)"} drop-shadow(0 3px 8px #0008);animation:pop .3s both">`;if(playing)sfx("click")}else L.innerHTML=""}
  $("#time").textContent=fmt(t)+" / "+fmt(TOTAL);drawPH(t)}
 const fmt=t=>Math.floor(t/60)+":"+(t%60).toFixed(1).padStart(4,"0");
 // ---------- línea de tiempo ----------
@@ -244,11 +245,11 @@ function renderNav(){$("#nav").innerHTML=TABS.map(([k,n])=>`<a data-k="${k}" cla
 function cards(key,list,multi){return `<div class="gr">${list.map(o=>{const on=multi?st[key].includes(o[0]):st[key]==o[0];return `<div class="c ${on?"on":""}" data-key="${key}" data-v="${o[0]}" data-m="${multi?1:0}"><div class="t">${o[1]}</div><div class="d">${o[2]}</div>${o[3]===1?'<span class="b">RECOMENDADO</span>':""}</div>`}).join("")}</div>`}
 function renderPanel(){const P=$("#panel");let h="";
  if(tab=="estilo")h=`<h3>Estilo base</h3>${cards("base",OPT.base)}<h3>Subtítulos</h3>${cards("sub",OPT.sub)}<h3>Posición</h3><div class="row"><label>Altura de subtítulos</label><input type="range" min="300" max="1500" step="10" value="${st.subY}" data-r="subY"><span>${st.subY}px</span></div>`;
- if(tab=="titulos")h=`<h3>Estilo de títulos</h3>${cards("title",OPT.title)}<h3>Stickers junto a los títulos</h3>${cards("stk",OPT.stk)}<h3>Posición</h3><div class="row"><label>Altura de títulos</label><input type="range" min="100" max="1300" step="10" value="${st.titleY}" data-r="titleY"><span>${st.titleY}px</span></div>`;
+ if(tab=="titulos")h=`<h3>Estilo de títulos</h3>${cards("title",OPT.title)}<h3>Logos</h3>${cards("logos",OPT.logos)}<h3>Stickers junto a los títulos</h3>${cards("stk",OPT.stk)}<h3>Posición</h3><div class="row"><label>Altura de títulos</label><input type="range" min="100" max="1300" step="10" value="${st.titleY}" data-r="titleY"><span>${st.titleY}px</span></div>`;
  if(tab=="trans")h=`<h3>Transición entre clips y al entrar/salir del CV</h3>${cards("trans",OPT.trans)}<p style="color:#888">Los rombos amarillos de la línea de tiempo marcan dónde ocurre. Dale ▶ cerca de uno para verla.</p>`;
  if(tab=="efectos")h=`<h3>Sobre ti (cara)</h3>${cards("face",OPT.face,1)}<h3>Sobre el CV (clip 03)</h3>${cards("cv",OPT.cv)}`;
  if(tab=="color")h=`<h3>Color de la imagen</h3>${cards("color",OPT.color.map(x=>[x[0],x[1],x[2]]))}<p style="color:#888">Vista previa aproximada. En el render final el color se aplica con el tratamiento de video de HyperFrames.</p>`;
- if(tab=="sonido")h=`<h3>Efectos de sonido (puedes elegir varios)</h3>${cards("sfx",OPT.sfx,1)}<p style="color:#888">En la vista previa los sonidos son sintetizados para que sientas el ritmo. En el render uso efectos reales de licencia libre, mezclados debajo de tu voz. Activa “Sonido” bajo el video.</p><div class="row"><button class="btn" id="tPop">▶ pop</button><button class="btn" id="tWh">▶ whoosh</button><button class="btn" id="tTy">▶ tecleo</button><button class="btn" id="tDi">▶ ding</button></div>`;
+ if(tab=="sonido")h=`<h3>Efectos de sonido (puedes elegir varios)</h3>${cards("sfx",OPT.sfx,1)}<p style="color:#888">Son los mismos archivos de assets/sfx que van al render, mezclados debajo de tu voz. Activa “Sonido” bajo el video.</p><div class="row"><button class="btn" id="tPop">▶ pop</button><button class="btn" id="tWh">▶ whoosh</button><button class="btn" id="tTy">▶ tecleo</button><button class="btn" id="tDi">▶ ding</button><button class="btn" id="tIm">▶ impacto</button><button class="btn" id="tSu">▶ subida</button><button class="btn" id="tCl">▶ click</button></div>`;
  if(tab=="paleta"){const r=(PAL&&PAL.roles)||{},C=(PAL&&PAL.contraste)||{};const sw=(c,n)=>`<div style="display:inline-block;margin:0 12px 10px 0;text-align:center;vertical-align:top"><div style="width:56px;height:56px;border-radius:50%;background:${c};border:1px solid #444;margin:auto"></div><div style="font:11px ui-monospace;color:#aaa;margin-top:4px">${c}</div><div style="font-size:11px;color:#ddd">${n}</div></div>`;
   h=`<h3>Modo de paleta</h3>${cards("pal",OPT.pal)}<h3>Colores de tu entorno (sacados de tus clips)</h3><div>${((PAL&&PAL.entorno)||[]).map(e=>sw(e.hex,Math.round(e.peso*100)+"%")).join("")}</div>
   <h3>Roles propuestos</h3><div>${sw(r.palabra_clave,"palabra clave")}${sw(r.acento_calido,"acento cálido")}${sw(r.acento_profundo,"acento profundo")}${sw(r.tarjeta,"tarjeta")}${sw(r.texto_oscuro,"texto oscuro")}${sw(r.firma,"firma (marca)")}</div>
@@ -264,9 +265,9 @@ function renderPanel(){const P=$("#panel");let h="";
  P.querySelectorAll("input[type=range]").forEach(r=>{r.oninput=()=>{st[r.dataset.r]=+r.value;r.nextElementSibling.textContent=r.value+"px";lastCap=lastTtl="";frame(true);checkZone()};r.onchange=()=>commit()});
  P.querySelectorAll("[data-tx]").forEach(i=>i.onchange=()=>{st.texts[i.dataset.tx]=i.value;commit()});
  $("#applyT")&&($("#applyT").onclick=()=>{P.querySelectorAll("[data-ct]").forEach(t=>st.clipText[t.dataset.ct]=t.value);commit()});
- const tb=(id,k)=>{const b=$(id);if(b)b.onclick=()=>{const on=st.sfx;st.sfx=[k];v.muted=false;if(k=="teclado"){for(let i=0;i<8;i++)setTimeout(()=>{lastS.teclado=0;sfx(k)},i*70)}else sfx(k);st.sfx=on}};tb("#tPop","pop");tb("#tWh","whoosh");tb("#tTy","teclado");tb("#tDi","ding");
+ const tb=(id,k)=>{const b=$(id);if(b)b.onclick=()=>{const on=st.sfx;st.sfx=[k];v.muted=false;if(k=="teclado"){for(let i=0;i<8;i++)setTimeout(()=>{lastS.teclado=0;sfx(k)},i*70)}else sfx(k);st.sfx=on}};tb("#tPop","pop");tb("#tWh","whoosh");tb("#tTy","teclado");tb("#tDi","ding");tb("#tIm","impacto");tb("#tSu","subida");tb("#tCl","click");
  $("#save2")&&($("#save2").onclick=save)}
-function summary(){const n=(k,id)=>(OPT[k].find(x=>x[0]==id)||[,id])[1];return [`Subtítulos: ${n("sub",st.sub)} · estilo base ${n("base",st.base)} · altura ${st.subY}px`,`Títulos: ${n("title",st.title)} · altura ${st.titleY}px · stickers: ${n("stk",st.stk)}`,`Transición: ${n("trans",st.trans)}`,`Efectos en cara: ${st.face.map(x=>n("face",x)).join(", ")||"ninguno"}`,`Efecto en CV: ${n("cv",st.cv)}`,`Color: ${n("color",st.color)}`,`Paleta: ${n("pal",st.pal)}`,`Sonidos: ${st.sfx.map(x=>n("sfx",x)).join(", ")||"ninguno"}`,`Gancho: ${st.texts.hookM} / ${st.texts.hookA}`,`Clip 02: ${st.texts.t2k} · ${st.texts.t2m} ${st.texts.t2a}`,`Clip 03: ${st.texts.t3k} · ${st.texts.t3m} ${st.texts.t3a}`,`Textos de subtítulos editados: ${Object.keys(st.clipText).length?"sí":"no"}`,`Avisos de zona: ${ZW.length}`].join("\n")}
+function summary(){const n=(k,id)=>(OPT[k].find(x=>x[0]==id)||[,id])[1];return [`Subtítulos: ${n("sub",st.sub)} · estilo base ${n("base",st.base)} · altura ${st.subY}px`,`Títulos: ${n("title",st.title)} · altura ${st.titleY}px · stickers: ${n("stk",st.stk)}`,`Transición: ${n("trans",st.trans)}`,`Efectos en cara: ${st.face.map(x=>n("face",x)).join(", ")||"ninguno"}`,`Efecto en CV: ${n("cv",st.cv)}`,`Color: ${n("color",st.color)}`,`Paleta: ${n("pal",st.pal)}`,`Logos: ${n("logos",st.logos)}`,`Sonidos: ${st.sfx.map(x=>n("sfx",x)).join(", ")||"ninguno"}`,`Gancho: ${st.texts.hookM} / ${st.texts.hookA}`,`Clip 02: ${st.texts.t2k} · ${st.texts.t2m} ${st.texts.t2a}`,`Clip 03: ${st.texts.t3k} · ${st.texts.t3m} ${st.texts.t3a}`,`Textos de subtítulos editados: ${Object.keys(st.clipText).length?"sí":"no"}`,`Avisos de zona: ${ZW.length}`].join("\n")}
 async function save(){try{const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...st,summary:summary(),saved:new Date().toISOString()})});if(!r.ok)throw 0;$("#save").textContent="✓ Guardado";$("#sv")&&($("#sv").textContent="✓ Guardado en estudio-seleccion.json");setTimeout(()=>$("#save").textContent="Guardar para Claude",1800)}catch(e){alert("Abre el estudio desde http://127.0.0.1:4323 para poder guardar.")}}
 $("#save").onclick=save;
 $("#undo").onclick=()=>{if(hi>0){hi--;st=JSON.parse(hist[hi]);localStorage.setItem("estudio3",hist[hi]);rebuild();renderPanel();lastCap=lastTtl=lastCv="";frame(true)}};
