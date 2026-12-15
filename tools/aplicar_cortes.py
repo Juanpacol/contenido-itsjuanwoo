@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Aplica videos/<slug>/cortes.json: genera clips recortados en assets/clips-cortados/
+y estudio-data-cortado.json con las palabras y tiempos recalculados.
+Uso: python3 tools/aplicar_cortes.py cv-v2"""
+import json, subprocess, sys, os
+slug = sys.argv[1]; base = f"videos/{slug}"
+E = json.load(open(f"{base}/cortes.json")); D = json.load(open(f"{base}/estudio-data.json"))
+FPS = 30; snap = lambda t: round(t * FPS) / FPS
+os.makedirs(f"{base}/assets/clips-cortados", exist_ok=True)
+newclips, words, acc = [], [], 0.0
+for c in D["clips"]:
+    rm = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar", []))
+    dur = c["dur"]; keep = []; t = 0.0
+    for a, b in rm:
+        if a > t: keep.append((t, a))
+        t = max(t, b)
+    if t < dur: keep.append((t, dur))
+    kd = sum(b - a for a, b in keep)
+    fv = ";".join(f"[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0,b-a-0.008):.4f}:d=0.008[a{i}]" for i, (a, b) in enumerate(keep))
+    cat = "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v][a]"
+    out = f"{base}/assets/clips-cortados/{c['id']}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{base}/assets/clips/{c['id']}.mov", "-filter_complex", fv + ";" + cat, "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    def mapt(t):
+        off = 0.0
+        for a, b in rm:
+            if t >= b: off += b - a
+            elif t > a: return None
+        return t - off
+    for w in D["words"]:
+        if c["start"] <= w[0] < c["start"] + dur:
+            r0, r1 = w[0] - c["start"], w[1] - c["start"]
+            m0 = mapt(r0)
+            if m0 is None: continue
+            m1 = mapt(min(r1, dur - 1e-6)) or m0
+            words.append([round(acc + m0, 3), round(acc + m1, 3), w[2]])
+    newclips.append({**c, "start": round(acc, 3), "dur": round(kd, 3)}); acc += kd
+json.dump({**D, "clips": newclips, "words": words, "total": round(acc, 3)}, open(f"{base}/estudio-data-cortado.json", "w"), ensure_ascii=False)
+print(f"antes {D['total']:.1f}s -> después {acc:.1f}s ({D['total']-acc:.1f}s menos); {len(D['words'])} -> {len(words)} palabras")
