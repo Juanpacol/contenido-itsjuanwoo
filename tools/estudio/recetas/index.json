@@ -14,7 +14,6 @@
    "face": [],
    "sfx": [
     "whoosh",
-    "pop",
     "impacto"
    ],
    "cta": "cta-visor"
@@ -27,7 +26,7 @@
    "Cuando nombras algo concreto (un libro, un repo, un curso) aparece una tarjeta con su imagen real sobre tus manos.",
    "Las hojas cuentan una idea con poco texto: etiqueta del paso, título con una palabra en cursiva de color, un diagrama simple y un pie de figura.",
    "Cierre: tarjeta con esquinas de visor ('¿Quieres los links? • En vivo / Comenta system').",
-   "Sonido: música baja (unos 20 dB bajo la voz) todo el video; whoosh al entrar a cada hoja; pop cuando aparece algo; antes del momento clave, medio segundo de silencio y un golpe grave."
+   "Sonido: música baja (unos 20 dB bajo la voz) todo el video; whoosh al entrar a cada hoja; antes del momento clave, medio segundo de silencio y un golpe grave."
   ],
   "medidas": {
    "duracion_s": 66.5,
@@ -124,7 +123,6 @@
    "face": [],
    "sfx": [
     "whoosh",
-    "pop",
     "impacto"
    ],
    "cta": "cta-visor"

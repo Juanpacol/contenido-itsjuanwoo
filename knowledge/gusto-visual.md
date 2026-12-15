@@ -32,3 +32,4 @@ Los agentes leen este archivo antes de diseñar subtítulos, títulos, tarjetas 
 - Máximo 3 familias de letra por video y una sola cursiva (Yellowtail, Brush Script o Instrument Serif).
 - Máximo 6 sonidos en 10 segundos, y nunca 3 tipos distintos de sonido en el mismo segundo.
 - Cuando Juan Pablo diga que una mezcla se ve mal, agregar aquí la regla con su porqué.
+- Sonido: a Juan Pablo no le gusta el efecto "pop" al aparecer cosas; no usarlo (oculto en el Estudio y fuera de las recetas).

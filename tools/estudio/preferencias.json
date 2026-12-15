@@ -1,1 +1,19 @@
-{"ocultos":["sub:caption-highlight","sub:caption-pill-karaoke","sub:arco","sub:caption-gradient-fill","sub:caption-neon-glow","sub:caption-glitch-rgb","sub:caption-matrix-decode","title:lt-kicker-name","title:lt-accent-underline","title:lt-bold-block","title:lt-color-block","title:lt-dark-card","title:yt-prism-title"],"favoritos":[]}
+{
+ "ocultos": [
+  "sub:caption-highlight",
+  "sub:caption-pill-karaoke",
+  "sub:arco",
+  "sub:caption-gradient-fill",
+  "sub:caption-neon-glow",
+  "sub:caption-glitch-rgb",
+  "sub:caption-matrix-decode",
+  "title:lt-kicker-name",
+  "title:lt-accent-underline",
+  "title:lt-bold-block",
+  "title:lt-color-block",
+  "title:lt-dark-card",
+  "title:yt-prism-title",
+  "sfx:pop"
+ ],
+ "favoritos": []
+}
