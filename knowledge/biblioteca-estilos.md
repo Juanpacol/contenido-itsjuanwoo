@@ -18,7 +18,12 @@ Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. C
 
 ## Recursos
 - **Logos (assets/logos):** de Simple Icons (licencia CC0), salvo aws.svg y linkedin.svg, que vienen de Wikimedia Commons. Son marcas de sus dueños: se usan solo para nombrar la herramienta, nunca como si fueran patrocinio. Falta Canva (no estaba disponible). El Estudio los muestra cuando dices el nombre (tabla LOGO en estudio.html).
-- **Efectos de sonido (assets/sfx):** generados por nosotros con código, así que no tienen licencia de terceros. Son pop, whoosh, whoosh-suave, tecla, tecleo, ding, click, impacto y subida. Para un sonido nuevo, agrégalo aquí y en SFXF del Estudio.
+- **Efectos de sonido (assets/sfx):** son 43 y el Estudio los lista desde index.json. Después de agregar sonidos, correr `python3 tools/sfx_index.py`.
+  - `earshot/film` y `earshot/itsjuanwoo`: hechos con Earshot (MIT, github.com/Leonxlnx/earshot), instalado en `.venv-earshot`. Para uno nuevo: `.venv-earshot/bin/earshot make "descripción en inglés" -o assets/sfx/earshot/itsjuanwoo/nombre.wav`. Earshot no entiende todas las palabras; revisa lo que imprime.
+  - `openverse`: grabaciones reales CC0 de Freesound encontradas con Openverse (créditos en openverse/CREDITOS.md). Buscar solo con license=cc0.
+  - Raíz de la carpeta: los primeros sonidos, hechos por nosotros con código.
+  - Método tomado de Real SFX (Clipwing, sin licencia, no instalado): detectar los momentos del video, poner cada sonido en el cuadro exacto, mezclarlo debajo de la voz y entregar también la pista de efectos por separado.
+| 2026-12-15 | kovaksl (TikTok, sonido con Claude Code) | Earshot, Openverse y el método de Real SFX | Pestaña Sonido: momento por sonido y biblioteca |
 
 ## Pendientes
 - Logo de Canva.

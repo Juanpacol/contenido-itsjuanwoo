@@ -3,3 +3,4 @@ videos/*
 *.mp4
 *.mov
 node_modules/
+.venv-earshot/

@@ -1,0 +1,217 @@
+[
+ {
+  "file": "click.wav",
+  "grupo": "propios",
+  "nombre": "click"
+ },
+ {
+  "file": "ding.wav",
+  "grupo": "propios",
+  "nombre": "ding"
+ },
+ {
+  "file": "impacto.wav",
+  "grupo": "propios",
+  "nombre": "impacto"
+ },
+ {
+  "file": "pop.wav",
+  "grupo": "propios",
+  "nombre": "pop"
+ },
+ {
+  "file": "subida.wav",
+  "grupo": "propios",
+  "nombre": "subida"
+ },
+ {
+  "file": "tecla.wav",
+  "grupo": "propios",
+  "nombre": "tecla"
+ },
+ {
+  "file": "tecleo.wav",
+  "grupo": "propios",
+  "nombre": "tecleo"
+ },
+ {
+  "file": "whoosh-suave.wav",
+  "grupo": "propios",
+  "nombre": "whoosh-suave"
+ },
+ {
+  "file": "whoosh.wav",
+  "grupo": "propios",
+  "nombre": "whoosh"
+ },
+ {
+  "file": "earshot/film/click.wav",
+  "grupo": "earshot · film",
+  "nombre": "click"
+ },
+ {
+  "file": "earshot/film/drop.wav",
+  "grupo": "earshot · film",
+  "nombre": "drop"
+ },
+ {
+  "file": "earshot/film/glint.wav",
+  "grupo": "earshot · film",
+  "nombre": "glint"
+ },
+ {
+  "file": "earshot/film/hit.wav",
+  "grupo": "earshot · film",
+  "nombre": "hit"
+ },
+ {
+  "file": "earshot/film/impact.wav",
+  "grupo": "earshot · film",
+  "nombre": "impact"
+ },
+ {
+  "file": "earshot/film/logo.wav",
+  "grupo": "earshot · film",
+  "nombre": "logo"
+ },
+ {
+  "file": "earshot/film/pop.wav",
+  "grupo": "earshot · film",
+  "nombre": "pop"
+ },
+ {
+  "file": "earshot/film/riser.wav",
+  "grupo": "earshot · film",
+  "nombre": "riser"
+ },
+ {
+  "file": "earshot/film/shutter.wav",
+  "grupo": "earshot · film",
+  "nombre": "shutter"
+ },
+ {
+  "file": "earshot/film/slide.wav",
+  "grupo": "earshot · film",
+  "nombre": "slide"
+ },
+ {
+  "file": "earshot/film/sting.wav",
+  "grupo": "earshot · film",
+  "nombre": "sting"
+ },
+ {
+  "file": "earshot/film/success.wav",
+  "grupo": "earshot · film",
+  "nombre": "success"
+ },
+ {
+  "file": "earshot/film/swell.wav",
+  "grupo": "earshot · film",
+  "nombre": "swell"
+ },
+ {
+  "file": "earshot/film/tick.wav",
+  "grupo": "earshot · film",
+  "nombre": "tick"
+ },
+ {
+  "file": "earshot/film/type.wav",
+  "grupo": "earshot · film",
+  "nombre": "type"
+ },
+ {
+  "file": "earshot/film/whoosh.wav",
+  "grupo": "earshot · film",
+  "nombre": "whoosh"
+ },
+ {
+  "file": "earshot/film/whoosh_soft.wav",
+  "grupo": "earshot · film",
+  "nombre": "whoosh_soft"
+ },
+ {
+  "file": "earshot/itsjuanwoo/burbuja.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "burbuja"
+ },
+ {
+  "file": "earshot/itsjuanwoo/camara.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "camara"
+ },
+ {
+  "file": "earshot/itsjuanwoo/error.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "error"
+ },
+ {
+  "file": "earshot/itsjuanwoo/golpe-gancho.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "golpe-gancho"
+ },
+ {
+  "file": "earshot/itsjuanwoo/marcador.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "marcador"
+ },
+ {
+  "file": "earshot/itsjuanwoo/notificacion.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "notificacion"
+ },
+ {
+  "file": "earshot/itsjuanwoo/pagina.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "pagina"
+ },
+ {
+  "file": "earshot/itsjuanwoo/papel.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "papel"
+ },
+ {
+  "file": "earshot/itsjuanwoo/teclado.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "teclado"
+ },
+ {
+  "file": "earshot/itsjuanwoo/whoosh-grave.wav",
+  "grupo": "earshot · itsjuanwoo",
+  "nombre": "whoosh-grave"
+ },
+ {
+  "file": "openverse/boligrafo.wav",
+  "grupo": "openverse",
+  "nombre": "boligrafo"
+ },
+ {
+  "file": "openverse/click-raton.wav",
+  "grupo": "openverse",
+  "nombre": "click-raton"
+ },
+ {
+  "file": "openverse/marcador.wav",
+  "grupo": "openverse",
+  "nombre": "marcador"
+ },
+ {
+  "file": "openverse/pagina.wav",
+  "grupo": "openverse",
+  "nombre": "pagina"
+ },
+ {
+  "file": "openverse/papel.wav",
+  "grupo": "openverse",
+  "nombre": "papel"
+ },
+ {
+  "file": "openverse/teclado.wav",
+  "grupo": "openverse",
+  "nombre": "teclado"
+ },
+ {
+  "file": "openverse/whoosh.wav",
+  "grupo": "openverse",
+  "nombre": "whoosh"
+ }
+]
