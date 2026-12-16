@@ -33,6 +33,7 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 | 2026-12-15 | danie1q (CV para diseño de producto) | Subtítulos mínimos, nota escrita letra por letra, documento sobre fondo difuminado, logos reales al nombrar empresas (pendiente) | Subtítulo "Minimal limpio"; título "Nota escrita"; CV "Hoja sobre fondo difuminado"; pestaña Sonido |
 | 2026-12-15 | kovaksl (TikTok, sonido con Claude Code) | Earshot, Openverse y el método de Real SFX | Pestaña Sonido: momento por sonido y biblioteca |
 | 2026-12-15 | allenvert (system design en 3 pasos) | Receta completa: subtítulo Tech blanco, encabezado del paso en serif, gancho con cursiva amarilla, disuelto corto, hojas de notas de campo, cierre con visor | Pestaña Recetas; Estilo; Títulos; Transiciones; Efectos (CV) |
+| 2026-12-15 | heigijeong · ElevenLabs (cómo editar captions) | Estilo de título 'Dos líneas': línea corta en sans blanca + palabra clave grande en serif cursiva, escrita letra por letra (~16 letras/s, medido ~12), con stickers que aparecen al final (corazón, carpeta, cursor). Entrada del tipo máquina de escribir, sin rebote | Pestaña Títulos (estilo 'Dos líneas: sans + serif grande'); colores de marca (blanco + amarillo) |
 
 ## Recursos
 - **Logos (assets/logos):** de Simple Icons (licencia CC0), salvo aws.svg y linkedin.svg, que vienen de Wikimedia Commons. Son marcas de sus dueños: se usan solo para nombrar la herramienta, nunca como si fueran patrocinio. Falta Canva (no estaba disponible). El Estudio los muestra cuando dices el nombre (tabla LOGO en estudio.html).
