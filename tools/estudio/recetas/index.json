@@ -180,5 +180,72 @@
     "El cierre con su foto y usuario como firma."
    ]
   }
+ },
+ {
+  "id": "pikacodes-ia",
+  "creador": "@pikacodes",
+  "link": "https://www.instagram.com/reel/Dg8qfejo-E5/",
+  "fecha": "2026-12-15",
+  "tema": "Using AI for the boring stuff, parte 3 (39,6 s)",
+  "resumen": "Persona a cámara y tomas de apoyo (ella trabajando, pantallas, meme). Subtítulos de 2 a 4 palabras en sans blanca gruesa y títulos en dos líneas: sans blanca más serif cursiva amarilla. Pantalla dividida con captura arriba y plano real abajo. Es el formato 'te explico con pruebas en pantalla'.",
+  "piezas": {
+   "sub": "tech-bold",
+   "title": "dos-lineas",
+   "trans": "corte-limpio",
+   "cv": "split-abajo",
+   "face": [],
+   "sfx": [
+    "whoosh",
+    "campanita",
+    "cristal"
+   ],
+   "cta": "cta-comentario"
+  },
+  "sfxMap": {
+   "whoosh": "earshot/pikacodes/swish-corte.wav",
+   "campanita": "earshot/pikacodes/campanita.wav",
+   "cristal": "earshot/pikacodes/cristal-acento.wav"
+  },
+  "reglas": [
+   "Un corte cada 2,2 s en promedio (18 en 39,6 s): 0,8, 1,7, 2,7, 3,9, 5,2, 6,1, 9,3, 10,9, 12,6, 14,2, 16,4, 22,9, 28,6, 29,6, 35,9, 37,4, 38,2 y 39,1 s.",
+   "Subtítulo de 2 a 4 palabras, sans blanca gruesa con sombra, en el centro del cuadro; cambia con la frase.",
+   "Título en dos líneas: primera en sans blanca, segunda en serif cursiva amarilla; el gancho lleva un óvalo amarillo dibujado a mano alrededor de la palabra clave.",
+   "Pantalla dividida (de 18 a 31 s): captura arriba, plano real abajo, palabra clave en la costura.",
+   "Variedad de planos para no aburrir: plano en círculo tipo ojo de pez sobre negro (6 s) y un meme pequeño sobre negro (26 s).",
+   "Sonido escaso: solo 2 de 18 cortes llevan un sonido fuerte pegado; la música (house y electrónica a ~103 BPM) sostiene el ritmo y los acentos van sueltos."
+  ],
+  "medidas": {
+   "duracion": 39.6,
+   "cortes": 18,
+   "segundos_por_corte": 2.2,
+   "bpm": 103.4,
+   "cortes_con_sonido_fuerte": "2 de 18 (a ±0,2 s)",
+   "sonidos_sacados": "swish a 1,65 s; glockenspiel a 2,33 s; cristal a 8,29 s; swishes a 3,19, 15,5, 18,6 y 34,9 s"
+  },
+  "no_medido": "Los niveles absolutos de voz y música: el audio se grabó a volumen 0,01 y solo sirve para medir momentos y tipo de sonido, no cuánto suena. Tipografía exacta (se aproximó con Inter e Instrument Serif) y el color amarillo exacto del título (se usó el amarillo de marca). El óvalo dibujado a mano, el plano en círculo y el meme no son efectos del Estudio todavía.",
+  "ficha": {
+   "Tipografía": [
+    "Subtítulo: sans geométrica blanca muy gruesa, 2 a 4 palabras, sombra suave, centrado (Inter bold la aproxima).",
+    "Título: línea 1 sans blanca gruesa y línea 2 serif cursiva amarilla, en dos tamaños (Instrument Serif cursiva la aproxima).",
+    "Nunca más de dos niveles de tamaño por pantalla."
+   ],
+   "Colores": [
+    "Blanco para el texto principal, amarillo cálido solo en la serif cursiva y en el óvalo del gancho.",
+    "Fondo: el video real; en los planos sobre negro, el texto blanco sin caja."
+   ],
+   "Transiciones": [
+    "Corte seco, 18 en 39,6 s. Pantalla dividida y plano en círculo como cambios de composición, no de transición."
+   ],
+   "Sonido": [
+    "Música de ~103 BPM en cuatro secciones (electrónica mínima, house, guitarra acústica, house), 0 a 12,7 s, 12,7 a 26,7 s, 26,7 a 30,8 s y 30,8 a 39,6 s.",
+    "Acentos sueltos: glockenspiel a 2,33 s y 38,8 s; cristal a 4,1 s, 8,3 s, 31,7 s, 36,8 s y 38,8 s; swish a 1,65 s, 3,19 s, 15,5 s, 18,6 s y 34,9 s.",
+    "Pasos y respiraciones que detectó el análisis son ruido de ambiente y música, no efectos puestos."
+   ],
+   "Qué causa el impacto": [
+    "La variedad de planos cada pocos segundos sin perder el hilo de la frase.",
+    "La prueba en pantalla (captura arriba) mientras la persona explica.",
+    "El título en dos tamaños hace que la palabra clave se lea primero."
+   ]
+  }
  }
 ]

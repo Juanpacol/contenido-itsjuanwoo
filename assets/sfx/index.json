@@ -205,6 +205,21 @@
   "nombre": "whoosh-grave"
  },
  {
+  "file": "earshot/pikacodes/campanita.wav",
+  "grupo": "earshot · pikacodes",
+  "nombre": "campanita"
+ },
+ {
+  "file": "earshot/pikacodes/cristal-acento.wav",
+  "grupo": "earshot · pikacodes",
+  "nombre": "cristal-acento"
+ },
+ {
+  "file": "earshot/pikacodes/swish-corte.wav",
+  "grupo": "earshot · pikacodes",
+  "nombre": "swish-corte"
+ },
+ {
   "file": "openverse/boligrafo.wav",
   "grupo": "openverse",
   "nombre": "boligrafo"
