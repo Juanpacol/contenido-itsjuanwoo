@@ -20,7 +20,9 @@ for c in D["clips"]:
     pad = float(E["clips"].get(c["id"], {}).get("congelar_final", 0))  # segundos de último cuadro congelado (tarjeta de cierre)
     fv = ";".join(f"[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0,b-a-0.008):.4f}:d=0.008[a{i}]" for i, (a, b) in enumerate(keep))
     cat = "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v0][a0]"
-    if pad: cat += f";[v0]tpad=stop_mode=clone:stop_duration={pad}[v];[a0]apad=pad_dur={pad}[a]"
+    pad_n = float(E["clips"].get(c["id"], {}).get("negro_final", 0))  # segundos de negro con silencio al final (cierre tipo pikacodes)
+    if pad_n: cat += f";[v0]tpad=stop_mode=add:stop_duration={pad_n}:color=black[v];[a0]apad=pad_dur={pad_n}[a]"; pad = pad_n
+    elif pad: cat += f";[v0]tpad=stop_mode=clone:stop_duration={pad}[v];[a0]apad=pad_dur={pad}[a]"
     else: cat += ";[v0]null[v];[a0]anull[a]"
     kd += pad
     out = f"{base}/assets/clips-cortados/{c['id']}.mp4"
@@ -40,6 +42,6 @@ for c in D["clips"]:
             if m0 is None: m0 = mapt((r0 + r1) / 2)
             m1 = mapt(min(r1, dur) - 1e-3); m1 = m0 if m1 is None else m1
             words.append([round(acc + m0, 3), round(acc + m1, 3), w[2]])
-    newclips.append({**c, "start": round(acc, 3), "dur": round(kd, 3)}); acc += kd
+    newclips.append({**c, "src": f"assets/proxy-cortado/{c['id']}.mp4", "start": round(acc, 3), "dur": round(kd, 3)}); acc += kd
 json.dump({**D, "clips": newclips, "words": words, "total": round(acc, 3)}, open(f"{base}/estudio-data-cortado.json", "w"), ensure_ascii=False)
 print(f"antes {D['total']:.1f}s -> después {acc:.1f}s ({D['total']-acc:.1f}s menos); {len(D['words'])} -> {len(words)} palabras")
