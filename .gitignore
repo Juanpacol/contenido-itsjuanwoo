@@ -7,3 +7,5 @@ node_modules/
 referencias/*
 !referencias/.gitkeep
 .venv-whisperx/
+assets/musica/*.mp3
+assets/musica/*.wav
