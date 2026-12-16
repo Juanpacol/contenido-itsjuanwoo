@@ -8,7 +8,7 @@ Tooling: HyperFrames (see the hyperframes skills), ffmpeg, local Whisper via `np
 
 Safety: never solve captchas, never type passwords, confirm before anything public, never publish originals marked private, hide university name/logo and professors' names/emails.
 
-Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/estudio/nuevo.sh <slug> lo enlaza a videos/<slug>). Cada referente nuevo se agrega ahí.
+Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/estudio/nuevo.sh <slug> lo enlaza a videos/<slug>). Cada referente nuevo se agrega ahí. Para sacar el MP4 usa siempre ./tools/video.sh <slug> (cortes, sincronización, horneado sin ventana, validación y render); no hornear ni copiar clips a mano. Guía: tools/estudio/README.md.
 
 Repo layout: ideas/, guiones/, videos/, assets/, publicados/, knowledge/. One script in guiones/ and one folder in videos/ per video, same slug.
 
