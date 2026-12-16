@@ -220,6 +220,26 @@
   "nombre": "swish-corte"
  },
  {
+  "file": "earshot/thelondonfounder/click-palabra.wav",
+  "grupo": "earshot · thelondonfounder",
+  "nombre": "click-palabra"
+ },
+ {
+  "file": "earshot/thelondonfounder/gota-corte.wav",
+  "grupo": "earshot · thelondonfounder",
+  "nombre": "gota-corte"
+ },
+ {
+  "file": "earshot/thelondonfounder/latigazo.wav",
+  "grupo": "earshot · thelondonfounder",
+  "nombre": "latigazo"
+ },
+ {
+  "file": "earshot/thelondonfounder/obturador.wav",
+  "grupo": "earshot · thelondonfounder",
+  "nombre": "obturador"
+ },
+ {
   "file": "openverse/boligrafo.wav",
   "grupo": "openverse",
   "nombre": "boligrafo"

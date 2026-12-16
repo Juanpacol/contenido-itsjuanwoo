@@ -17,7 +17,7 @@ os.makedirs(f"{R}/assets/logos", exist_ok=True)
 
 # ---------- assets ----------
 for f in os.listdir(f"{ROOT}/videos/{slug}/assets/fonts"):
-    if f.endswith(".ttf"):
+    if f.endswith((".ttf", ".woff2")):
         shutil.copy2(f"{ROOT}/videos/{slug}/assets/fonts/{f}", f"{R}/assets/fonts/{f}")
 for f in os.listdir(f"{ROOT}/videos/{slug}/assets/logos"):
     if f.endswith(".svg"):
@@ -30,10 +30,10 @@ for c in B["clips"]:
         os.link(src, dst)
 
 # ---------- paleta ----------
-PAL = {"--kw": "#FFE14D", "--acc": "#E11D2E", "--pill": "#E11D2E", "--card": "#1c1c1c", "--cardT": "#fff", "--deep": "#111"}
+PAL = {"--bloque": "#E11D2E", "--kw": "#FFE14D", "--acc": "#E11D2E", "--pill": "#E11D2E", "--card": "#1c1c1c", "--cardT": "#fff", "--deep": "#111"}
 if sel.get("pal") != "marca":
     p = json.load(open(f"{ROOT}/videos/{slug}/assets/paleta.json"))["roles"]
-    PAL = {"--kw": p["palabra_clave"], "--acc": p["acento_calido"] if sel["pal"] == "entorno" else p["firma"],
+    PAL = {"--bloque": "#E11D2E", "--kw": p["palabra_clave"], "--acc": p["acento_calido"] if sel["pal"] == "entorno" else p["firma"],
            "--pill": p["acento_profundo"] if sel["pal"] == "entorno" else p["firma"], "--card": p["tarjeta"], "--cardT": p["texto_oscuro"], "--deep": p["acento_profundo"]}
 
 # ---------- keyframes y reglas del Estudio ----------
@@ -44,7 +44,8 @@ KEYF = "\n".join(m for m in re.findall(r"@keyframes \w+\{(?:[^{}]|\{[^{}]*\})*\}
 
 # ---------- sonidos ----------
 SFXF = {"pop": "earshot/film/pop.wav", "whoosh": "openverse/whoosh.wav", "teclado": "earshot/film/type.wav", "ding": "earshot/film/success.wav",
-        "impacto": "earshot/itsjuanwoo/golpe-gancho.wav", "subida": "earshot/film/riser.wav", "click": "earshot/film/click.wav", "tarjeta": "earshot/allenvert-camino/burbuja-tarjeta.wav", "campanita": "earshot/pikacodes/campanita.wav", "cristal": "earshot/pikacodes/cristal-acento.wav"}
+        "impacto": "earshot/itsjuanwoo/golpe-gancho.wav", "subida": "earshot/film/riser.wav", "click": "earshot/film/click.wav", "tarjeta": "earshot/allenvert-camino/burbuja-tarjeta.wav", "campanita": "earshot/pikacodes/campanita.wav", "cristal": "earshot/pikacodes/cristal-acento.wav",
+        "click-palabra": "earshot/thelondonfounder/click-palabra.wav", "latigazo": "earshot/thelondonfounder/latigazo.wav", "obturador": "earshot/thelondonfounder/obturador.wav", "gota": "earshot/thelondonfounder/gota-corte.wav"}
 GAIN = {"teclado": 0.5}
 sfxmap = {**SFXF, **(sel.get("sfxMap") or {})}
 
@@ -179,6 +180,7 @@ html = f"""<!doctype html>
 @font-face{{font-family:"Instrument Serif";src:url(assets/fonts/InstrumentSerif-Regular.ttf);font-style:normal}}
 @font-face{{font-family:"Archivo Black";src:url(assets/fonts/ArchivoBlack-Regular.ttf)}}
 @font-face{{font-family:"Yellowtail";src:url(assets/fonts/Yellowtail-Regular.ttf)}}
+@font-face{{font-family:"Caveat";src:url(assets/fonts/Caveat-Regular.woff2)}}
 @font-face{{font-family:"JetBrains Mono";src:url(assets/fonts/JetBrainsMono-Variable.ttf);font-weight:100 900}}
 {KEYF}
 *{{margin:0;padding:0;box-sizing:border-box}}

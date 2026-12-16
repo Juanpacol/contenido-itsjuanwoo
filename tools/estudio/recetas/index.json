@@ -254,5 +254,72 @@
     "Pendiente por probar: sticker animado real (GIF o webm), frase de invitación, 3 a 3,5 s de duración, y stickers de reacción dentro del video."
    ]
   }
+ },
+ {
+  "id": "thelondonfounder-gusto",
+  "creador": "@thelondonfounder",
+  "link": "https://www.instagram.com/reels/DgQUyjfO_Ys/",
+  "fecha": "2026-12-16",
+  "tema": "Cómo desarrollar buen gusto creativo (28,5 s)",
+  "resumen": "Persona a cámara casi sin cortes visibles, con texto tipográfico de un solo color: el gancho se apila palabra por palabra en bloque grande y luego los subtítulos van de a una palabra. Tres cortes secos a pantalla de color plano con una palabra escrita a mano, un meme de reacción y collages de libros, miniaturas y perfiles que se llenan de a uno. Es el formato 'diario personal con gusto de diseñadora'.",
+  "piezas": {
+   "sub": "palabra-color",
+   "title": "apilado",
+   "trans": "corte-color",
+   "tarj": "collage",
+   "face": [],
+   "sfx": [
+    "click-palabra",
+    "latigazo",
+    "obturador",
+    "tarjeta"
+   ]
+  },
+  "reglas": [
+   "Gancho de 0 a 5,7 s: cada palabra aparece cuando se dice y se apila; se va de golpe en el primer corte.",
+   "Después del gancho, subtítulo de UNA palabra (cambia cada 0,2 a 0,4 s), centrado a la altura del pecho, sin sombra.",
+   "Pantallas de color: cortes secos de 0,9 a 1,9 s (6,3 s, 10,7 s y 15,5 s) mientras la voz sigue; la palabra dicha se escribe pequeña, a mano, al centro.",
+   "Collages: las imágenes entran de golpe, sin animación, una cada 0,2 a 0,5 s mientras las nombra; se van todas juntas en el siguiente corte.",
+   "Ritmo: 17 cortes en 28,5 s (1,7 s por corte), música funk/jazz suave de ~94 BPM bajo la voz."
+  ],
+  "medidas": {
+   "duracion": 28.5,
+   "cortes": 17,
+   "segundos_por_corte": 1.68,
+   "bpm": 94.4,
+   "color_bloque_original": "#2D4BF7 (fondo) y #0022F6 (texto)",
+   "pantallas_de_color": "6,3–8,2 s · 10,7–11,6 s (meme) · 15,5–16,4 s",
+   "cortes_con_sonido": "82 % de los cortes con un sonido a menos de 100 ms",
+   "sonidos_sacados": "clic a 0,52 s; gota a 1,54 s; latigazo a 6,62 s; obturador a 7,20 s"
+  },
+  "no_medido": "Los niveles absolutos (el audio se grabó a volumen 0,01). La tipografía exacta del bloque (se aproximó con Inter 800 muy apretada) y la manuscrita (se aproximó con Caveat). Los pops del collage quedan tapados por la música y no se sacaron: se usa la burbuja de allenvert. La música es 'Freedom' de Pharrell Williams, comercial: no entra al catálogo. El meme 'upsi' no es efecto del Estudio todavía: necesita memes reales.",
+  "ficha": {
+   "Tipografía": [
+    "Bloque: grotesca muy gruesa en minúscula, letras casi pegadas (≈ -6 %), interlineado apretado (≈ 0,8). Aproximada con Inter 800.",
+    "Subtítulo de una sola palabra, mismo estilo, más pequeño, sin caja ni sombra.",
+    "Pantalla de color: una palabra manuscrita pequeña, espaciada, blanco cálido. Aproximada con Caveat.",
+    "Jerarquía: un solo tamaño por pantalla."
+   ],
+   "Colores": [
+    "Original en azul eléctrico: fondo #2D4BF7 y texto #0022F6. En el Estudio usa el rojo de marca #E11D2E (variable --bloque), para no copiarlo tal cual.",
+    "Un solo color de acento en todo el video; nada de amarillo ni blanco en los textos."
+   ],
+   "Transiciones": [
+    "Cortes secos (diferencia de cuadros: 0 cuadros de mezcla).",
+    "Pantalla de color: entra y sale en un cuadro, sin animación.",
+    "Collage e imágenes: aparecen en un cuadro, sin rebote ni desliz."
+   ],
+   "Sonido": [
+    "Música suave (funk/jazz, ~94 BPM) todo el video.",
+    "Clic seco por cada palabra del gancho (0,5 a 1,6 s).",
+    "Latigazo + obturador al entrar la pantalla de color (6,62 s y 7,20 s).",
+    "Gota corta en algunos cortes (1,54 s)."
+   ],
+   "Qué causa el impacto": [
+    "Promesa polémica en el gancho ('creative directors van a ganar más que los ingenieros de IA') que se construye frente a tus ojos.",
+    "La palabra sola obliga a mirar; las pantallas de color cortan el ritmo justo antes de la idea clave.",
+    "Prueba visual: los libros, videos y perfiles que nombra aparecen al instante."
+   ]
+  }
  }
 ]
