@@ -45,7 +45,7 @@ KEYF = "\n".join(m for m in re.findall(r"@keyframes \w+\{(?:[^{}]|\{[^{}]*\})*\}
 # ---------- sonidos ----------
 SFXF = {"pop": "earshot/film/pop.wav", "whoosh": "openverse/whoosh.wav", "teclado": "earshot/film/type.wav", "ding": "earshot/film/success.wav",
         "impacto": "earshot/itsjuanwoo/golpe-gancho.wav", "subida": "earshot/film/riser.wav", "click": "earshot/film/click.wav", "tarjeta": "earshot/allenvert-camino/burbuja-tarjeta.wav", "campanita": "earshot/pikacodes/campanita.wav", "cristal": "earshot/pikacodes/cristal-acento.wav",
-        "click-palabra": "earshot/thelondonfounder/click-palabra.wav", "latigazo": "earshot/thelondonfounder/latigazo.wav", "obturador": "earshot/thelondonfounder/obturador.wav", "gota": "earshot/thelondonfounder/gota-corte.wav"}
+        "click-palabra": "earshot/thelondonfounder/click-palabra.wav", "latigazo": "earshot/thelondonfounder/latigazo.wav", "obturador": "earshot/thelondonfounder/obturador.wav", "whoosh-grave": "earshot/samjohncreates/whoosh-grave.wav", "subida-corta": "earshot/samjohncreates/subida-corta.wav", "golpe-seco": "earshot/samjohncreates/golpe-seco.wav", "whoosh-papel": "earshot/samjohncreates/whoosh-papel.wav", "gota": "earshot/thelondonfounder/gota-corte.wav"}
 GAIN = {"teclado": 0.5}
 sfxmap = {**SFXF, **(sel.get("sfxMap") or {})}
 

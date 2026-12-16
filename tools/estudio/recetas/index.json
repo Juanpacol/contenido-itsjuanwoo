@@ -326,5 +326,73 @@
     "Prueba visual: los libros, videos y perfiles que nombra aparecen al instante."
    ]
   }
+ },
+ {
+  "id": "samjohncreates-motion",
+  "creador": "sam.john.creates",
+  "link": "https://www.instagram.com/reel/Deb92wnISDm/",
+  "fecha": "2026-12-16",
+  "tema": "Cómo hacer motion graphics gratis con Claude y un editor (49 s)",
+  "resumen": "Explicación a cámara cortada con mucha energía: 55 cortes en 49 s. Alterna pantallas de papel crema con una palabra negra gigante, el presentador con palabras enormes en naranja y sombra sobre su cámara, grabaciones de pantalla con zoom y, al final, un resumen en cuadrícula de todas las animaciones. Es el formato 'te enseño el proceso mientras lo muestro'.",
+  "piezas": {
+   "sub": "palabra-gigante",
+   "trans": "corte-papel",
+   "stk": "formas",
+   "face": [],
+   "sfx": [
+    "whoosh-grave",
+    "subida-corta",
+    "golpe-seco",
+    "whoosh-papel"
+   ]
+  },
+  "reglas": [
+   "Apertura de 0 a 7,7 s en pantallas de papel crema: 'OKKK AYYY' en bloque gigante, una caja de texto que se escribe con cursor ('SHOWING'), un título 'how I make' sobre negro y '& graphics' con círculo, cuadrado y triángulo al lado.",
+   "Con el presentador a cámara, las palabras importantes salen enormes y una a la vez (0,5 a 0,9 s cada una), en naranja con sombra, un poco a la izquierda o la derecha.",
+   "Las pantallas de papel interrumpen al presentador 1 a 2 s justo antes de una idea clave, con la palabra dicha en mayúscula negra.",
+   "Grabaciones de pantalla con zoom entre las tomas del presentador, para probar lo que dice.",
+   "Cierre: resumen en cuadrícula con todas las animaciones y un círculo con el presentador en una esquina.",
+   "Ritmo: 55 cortes en 49 s (0,9 s por corte). Música electrónica suave de ~95 BPM que pasa de tech house a lo-fi."
+  ],
+  "medidas": {
+   "duracion": 49.2,
+   "formato_original": "960×720 (4:3)",
+   "cortes": 55,
+   "segundos_por_corte": 0.9,
+   "bpm": 95.1,
+   "colores": "papel #F1F0E9, tinta #1F1F1F, naranja #F26E01 (texto sobre cámara #F17006), azul #2C4B99, verde-amarillo #BFC31D",
+   "palabra_gigante": "0,5 a 0,9 s por palabra; ancho ≈63 % del cuadro (workflows); sombra suave",
+   "pantalla_papel": "1 a 2 s; dos líneas punteadas a 6 % arriba y abajo",
+   "cortes_con_sonido": "62 % a menos de 100 ms",
+   "sonidos_sacados": "whoosh grave a 1,70 s; subida corta a 2,45 s; golpe seco a 12,21 s; whoosh a 27,72 s"
+  },
+  "no_medido": "Niveles absolutos (el audio se grabó a volumen 0,01). Las tipografías exactas: la grotesca negra y gruesa se aproximó con Inter 900 y la cursiva '& taste' con Instrument Serif. No se abrieron los reels de referencia que el video muestra en pantalla (los enlaces salen demasiado pequeños para leerlos). Pendientes como piezas: caja de texto que se escribe con cursor, grabación de pantalla con zoom, cuadrícula final con todas las animaciones, círculo con el presentador y relojes animados.",
+  "ficha": {
+   "Tipografía": [
+    "Palabra gigante: grotesca negra de peso 900, letras casi pegadas (≈ -5 %), minúscula, una por pantalla. Aproximada con Inter 900.",
+    "Pantalla de papel: mayúscula negra gigante que ocupa casi todo el ancho; en 9:16 se ajusta al largo de la palabra.",
+    "Acento: cursiva serif ('& taste') en gris cálido. Aproximada con Instrument Serif.",
+    "Jerarquía: un solo tamaño por pantalla."
+   ],
+   "Colores": [
+    "Papel crema #F1F0E9 con tinta casi negra #1F1F1F.",
+    "Naranja #F26E01 para las palabras sobre cámara; azul #2C4B99 y verde-amarillo #BFC31D solo en las formas.",
+    "En el Estudio la palabra gigante sale en rojo de marca; el botón 'Naranja del original' pone el color del reel."
+   ],
+   "Transiciones": [
+    "Corte seco a pantalla de papel; sin mezcla (diferencia de cuadros de un solo cuadro).",
+    "Zoom en las grabaciones de pantalla.",
+    "Palabras sobre cámara: pop corto de 0,2 s."
+   ],
+   "Sonido": [
+    "Música suave de ~95 BPM: tech house, luego minimal electrónica y lo-fi hip hop.",
+    "Whoosh grave de 0,75 s a 1,7 s; subida corta de 0,6 s a 2,45 s; golpe seco a 12,21 s; whoosh corto a 27,7 s."
+   ],
+   "Qué causa el impacto": [
+    "Cambia de formato cada 1 s: papel, cámara, pantalla, cuadrícula; no hay un segundo igual al anterior.",
+    "La palabra gigante sobre cámara obliga a mirar justo lo que dice.",
+    "Prueba visual: muestra el proceso real en pantalla en vez de contarlo."
+   ]
+  }
  }
 ]

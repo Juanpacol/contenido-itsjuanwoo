@@ -220,6 +220,26 @@
   "nombre": "swish-corte"
  },
  {
+  "file": "earshot/samjohncreates/golpe-seco.wav",
+  "grupo": "earshot · samjohncreates",
+  "nombre": "golpe-seco"
+ },
+ {
+  "file": "earshot/samjohncreates/subida-corta.wav",
+  "grupo": "earshot · samjohncreates",
+  "nombre": "subida-corta"
+ },
+ {
+  "file": "earshot/samjohncreates/whoosh-grave.wav",
+  "grupo": "earshot · samjohncreates",
+  "nombre": "whoosh-grave"
+ },
+ {
+  "file": "earshot/samjohncreates/whoosh-papel.wav",
+  "grupo": "earshot · samjohncreates",
+  "nombre": "whoosh-papel"
+ },
+ {
   "file": "earshot/thelondonfounder/click-palabra.wav",
   "grupo": "earshot · thelondonfounder",
   "nombre": "click-palabra"
