@@ -1,20 +1,38 @@
 #!/usr/bin/env python3
 """Aplica videos/<slug>/cortes.json: genera clips recortados en assets/clips-cortados/
 y estudio-data-cortado.json con las palabras y tiempos recalculados.
-Uso: python3 tools/aplicar_cortes.py cv-v2"""
-import json, subprocess, sys, os
+Solo recorta de nuevo los clips cuyos cortes cambiaron: los demás conservan su video y sus palabras
+(incluidas las correcciones a mano de subtítulos), solo corridas al nuevo inicio del clip.
+Uso: python3 tools/aplicar_cortes.py cv-v2 [--firmar]
+  --firmar: no corta nada; marca el estudio-data-cortado.json actual como hecho con el cortes.json actual."""
+import hashlib, json, subprocess, sys, os
 slug = sys.argv[1]; base = f"videos/{slug}"
 E = json.load(open(f"{base}/cortes.json")); D = json.load(open(f"{base}/estudio-data.json"))
+F = f"{base}/estudio-data-cortado.json"
+firma = lambda c: hashlib.sha256(json.dumps([c["dur"], E["clips"].get(c["id"], {})], sort_keys=True).encode()).hexdigest()[:12]
+if "--firmar" in sys.argv:
+    P = json.load(open(F)); fs = {c["id"]: firma(c) for c in D["clips"]}
+    for c in P["clips"]: c["firma"] = fs[c["id"]]
+    json.dump(P, open(F, "w"), ensure_ascii=False); print(f"Firmado {F}"); sys.exit()
+PREV = {c["id"]: c for c in json.load(open(F))["clips"]} if os.path.exists(F) else {}
+PREVW = json.load(open(F))["words"] if os.path.exists(F) else []
+cambiados = []
 FPS = 30; snap = lambda t: round(t * FPS) / FPS
 os.makedirs(f"{base}/assets/clips-cortados", exist_ok=True)
 newclips, words, acc = [], [], 0.0
 for c in D["clips"]:
+    p = PREV.get(c["id"])
+    if p and p.get("firma") == firma(c) and os.path.exists(f"{base}/assets/clips-cortados/{c['id']}.mp4"):
+        words += [[round(w[0] - p["start"] + acc, 3), round(w[1] - p["start"] + acc, 3), w[2]] for w in PREVW if p["start"] <= w[0] < round(p["start"] + p["dur"], 3)]
+        newclips.append({**p, "start": round(acc, 3)}); acc += p["dur"]
+        continue
+    cambiados.append(c["id"])
     neg = float(E["clips"].get(c["id"], {}).get("solo_negro", 0))  # clip que se reemplaza por N s de negro con silencio (cierre sin grabación)
     if neg:
         out = f"{base}/assets/clips-cortados/{c['id']}.mp4"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=black:s=1080x1920:r=30:d={neg}", "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=stereo", "-t", str(neg),
                         "-c:v", "libx264", "-crf", "17", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
-        newclips.append({**c, "src": f"assets/proxy-cortado/{c['id']}.mp4", "start": round(acc, 3), "dur": round(neg, 3)}); acc += neg
+        newclips.append({**c, "src": f"assets/proxy-cortado/{c['id']}.mp4", "start": round(acc, 3), "dur": round(neg, 3), "firma": firma(c)}); acc += neg
         continue
     rm = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar", []))
     rmw = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar_datos", E["clips"].get(c["id"], {}).get("quitar", [])))
@@ -49,6 +67,7 @@ for c in D["clips"]:
             if m0 is None: m0 = mapt((r0 + r1) / 2)
             m1 = mapt(min(r1, dur) - 1e-3); m1 = m0 if m1 is None else m1
             words.append([round(acc + m0, 3), round(acc + m1, 3), w[2]])
-    newclips.append({**c, "src": f"assets/proxy-cortado/{c['id']}.mp4", "start": round(acc, 3), "dur": round(kd, 3)}); acc += kd
-json.dump({**D, "clips": newclips, "words": words, "total": round(acc, 3)}, open(f"{base}/estudio-data-cortado.json", "w"), ensure_ascii=False)
+    newclips.append({**c, "src": f"assets/proxy-cortado/{c['id']}.mp4", "start": round(acc, 3), "dur": round(kd, 3), "firma": firma(c)}); acc += kd
+json.dump({**D, "clips": newclips, "words": words, "total": round(acc, 3)}, open(F, "w"), ensure_ascii=False)
 print(f"antes {D['total']:.1f}s -> después {acc:.1f}s ({D['total']-acc:.1f}s menos); {len(D['words'])} -> {len(words)} palabras")
+print("CAMBIADOS:" + " ".join(cambiados))

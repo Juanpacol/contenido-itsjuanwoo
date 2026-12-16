@@ -27,10 +27,13 @@ echo "== 1/5 Cortes"
 D="$B/estudio-data-cortado.json"
 if [ -f "$B/cortes.json" ] && { [ ! -f "$D" ] || [ "$B/cortes.json" -nt "$D" ] || [ "$B/estudio-data.json" -nt "$D" ]; }; then
   [ -f "$D" ] && cp "$D" "$D.antes" && echo "Copia de las palabras anteriores en $D.antes"
-  python3 tools/aplicar_cortes.py "$slug"
-  if [ -x .venv-whisperx/bin/python ]; then .venv-whisperx/bin/python tools/realinear.py "$slug" 2>/dev/null | tail -1
-  else echo "Aviso: no está .venv-whisperx; los subtítulos no se realinearon con el audio."; fi
-  echo "Ojo: las palabras se recalcularon. Revisa los subtítulos en el Estudio antes de publicar."
+  CAMB=$(python3 tools/aplicar_cortes.py "$slug" | tee /dev/stderr | sed -n 's/^CAMBIADOS://p')
+  if [ -n "$CAMB" ]; then
+    echo "Clips recortados de nuevo: $CAMB (los demás conservan sus subtítulos)"
+    if [ -x .venv-whisperx/bin/python ]; then .venv-whisperx/bin/python tools/realinear.py "$slug" $CAMB 2>/dev/null | tail -1
+    else echo "Aviso: no está .venv-whisperx; los subtítulos no se realinearon con el audio."; fi
+    echo "Ojo: revisa los subtítulos de esos clips en el Estudio antes de publicar."
+  fi
 else
   echo "Sin cambios en cortes.json."
 fi

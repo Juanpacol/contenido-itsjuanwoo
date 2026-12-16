@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Realinea las palabras de estudio-data-cortado.json con el AUDIO de cada clip cortado (WhisperX).
-Uso: .venv-whisperx/bin/python tools/realinear.py cv-v2
+Uso: .venv-whisperx/bin/python tools/realinear.py cv-v2 [clip ...]  (sin clips: todos)
 Conserva el texto; solo corrige los tiempos. Si WhisperX no ubica alguna palabra, deja el clip como estaba."""
 import json, subprocess, sys, tempfile, os
 import whisperx
-slug = sys.argv[1]; base = f"videos/{slug}"
+slug = sys.argv[1]; SOLO = set(sys.argv[2:]); base = f"videos/{slug}"
 F = f"{base}/estudio-data-cortado.json"; D = json.load(open(F))
 dev = "cpu"; model, meta = whisperx.load_align_model(language_code="es", device=dev)
 new = []; fixed = []
 for c in D["clips"]:
     ws = sorted([w for w in D["words"] if c["start"] <= w[0] < c["start"] + c["dur"]], key=lambda w: w[0])
+    if SOLO and c["id"] not in SOLO: new += ws; continue  # solo los clips que se volvieron a cortar
     if not ws or "negro" in c["id"] or c["id"].startswith("04") and not ws: new += ws; continue
     wav = tempfile.mktemp(suffix=".wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{base}/assets/clips-cortados/{c['id']}.mp4", "-vn", "-ac", "1", "-ar", "16000", wav], check=True)

@@ -1,14 +1,56 @@
 # Servidor local del Estudio: sirve la carpeta del video, guarda la selección del video
 # en estudio-seleccion.json y las preferencias generales (favoritos y ocultos) en
 # tools/estudio/preferencias.json, que comparten todos los videos.
-import http.server, json, os, sys
-PREFS = os.path.join(os.path.dirname(os.path.realpath(__file__)), "preferencias.json")
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+# También: los cortes (cortes.json), el render con tools/video.sh y el estado de cada paso.
+import glob, http.server, json, os, subprocess, sys
+AQUI = os.path.dirname(os.path.realpath(__file__))  # tools/estudio
+PREFS = os.path.join(AQUI, "preferencias.json")
+os.chdir(os.path.dirname(os.path.abspath(__file__)))  # videos/<slug>
+SLUG, RAIZ = os.path.basename(os.getcwd()), os.path.abspath("../..")
+LOG = "render/ultimo-proceso.log"
+PROC = None
+
+
+def mtime(p): return os.path.getmtime(p) if os.path.exists(p) else 0
+
+
+def estado_render():
+    lineas = open(LOG, encoding="utf-8", errors="replace").read().splitlines() if os.path.exists(LOG) else []
+    paso = next((l.strip("= ") for l in reversed(lineas) if l.startswith("== ")), "")
+    listo = next((l for l in reversed(lineas) if l.startswith("Listo")), "")
+    mp4 = listo.split("Listo: videos/" + SLUG + "/", 1)[1].split(" (")[0] if "Listo: videos/" in listo else ""
+    corriendo = PROC is not None and PROC.poll() is None
+    return {"corriendo": corriendo, "codigo": None if corriendo or PROC is None else PROC.returncode,
+            "paso": paso, "cola": lineas[-14:], "mp4": mp4}
+
+
+def estado():
+    D, C = "estudio-data-cortado.json", "cortes.json"
+    cortes = "ok" if os.path.exists(D) and mtime(D) >= max(mtime(C), mtime("estudio-data.json")) else ("sin" if not os.path.exists(C) else "pendiente")
+    sel = json.load(open("estudio-seleccion.json")) if os.path.exists("estudio-seleccion.json") else {}
+    bake = json.load(open("render/bake.json")) if os.path.exists("render/bake.json") else {}
+    try:
+        h = subprocess.run(["node", "--input-type=module", "-e", f"import {{huella}} from './tools/huella.mjs'; console.log(huella(process.cwd(), {json.dumps(SLUG)}))"],
+                           cwd=RAIZ, capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        h = ""
+    horneado = "ok" if bake.get("huella") and bake.get("huella") == h else ("sin" if not bake else "viejo")
+    mp4s = sorted((m for m in glob.glob("render/renders/*.mp4") if not m.endswith("_ligero.mp4")), key=os.path.getmtime)
+    ult = mp4s[-1] if mp4s else ""
+    render = "ok" if ult and horneado == "ok" and mtime(ult) >= mtime("render/bake.json") else ("sin" if not ult else "viejo")
+    return {"cortes": cortes, "estilo": sel.get("saved", ""), "horneado": horneado, "render": render, "ultimo": ult, "renderizando": estado_render()["corriendo"]}
 class H(http.server.SimpleHTTPRequestHandler):
     def _json(self, data):
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
+        if self.path == "/api/estado": return self._json(json.dumps(estado()).encode())
+        if self.path == "/api/render": return self._json(json.dumps(estado_render()).encode())
+        if self.path.startswith("/_estudio/") and "/" not in self.path[10:]:  # archivos del Estudio compartidos (tools/estudio)
+            p = os.path.join(AQUI, self.path[10:].split("?")[0])
+            if not os.path.isfile(p): return self.send_error(404)
+            self.send_response(200); self.send_header("Content-Type", self.guess_type(p)); self.end_headers()
+            return self.wfile.write(open(p, "rb").read())
         if self.path == "/api/prefs":
             return self._json(open(PREFS, "rb").read() if os.path.exists(PREFS) else b'{"ocultos":[],"favoritos":[]}')
         rng = self.headers.get("Range")
@@ -37,8 +79,27 @@ class H(http.server.SimpleHTTPRequestHandler):
             return
         return super().do_GET()
     def do_POST(self):
+        global PROC
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-        json.loads(body)  # valida
+        datos = json.loads(body)  # valida
+        mio = self.headers.get("Origin") in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")
+        if self.path == "/api/cortes":  # {clip: [[a,b],...]}: reemplaza "quitar" de cada clip; lo demás de cortes.json se conserva
+            if not mio: return self.send_error(403)
+            E = json.load(open("cortes.json")) if os.path.exists("cortes.json") else {"clips": {}}
+            for cid, rangos in datos.items():
+                c = E["clips"].setdefault(cid, {})
+                r = sorted([round(float(a), 3), round(float(b), 3)] for a, b in rangos if float(b) > float(a))
+                if r != sorted(c.get("quitar", [])):
+                    c["quitar"] = r; c.pop("quitar_datos", None)  # los subtítulos de ese clip se recalculan
+            json.dump(E, open("cortes.json", "w"), ensure_ascii=False, indent=1)
+            return self._json(b'{"ok":true}')
+        if self.path == "/api/render":  # {"sinRender": bool}: corre tools/video.sh en segundo plano
+            if not mio: return self.send_error(403)
+            if PROC is not None and PROC.poll() is None: return self._json(b'{"ok":false,"error":"Ya hay un render corriendo."}')
+            os.makedirs("render", exist_ok=True)
+            cmd = ["sh", "tools/video.sh", SLUG] + (["--sin-render"] if datos.get("sinRender") else [])
+            PROC = subprocess.Popen(cmd, cwd=RAIZ, stdout=open(LOG, "w"), stderr=subprocess.STDOUT, start_new_session=True)
+            return self._json(b'{"ok":true}')
         if self.path == "/api/save": dest = "estudio-seleccion.json"
         elif self.path == "/api/prefs": dest = PREFS
         elif self.path == "/api/bake":  # solo el Estudio de esta misma página puede escribir el bake del render

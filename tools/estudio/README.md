@@ -6,11 +6,13 @@ Un solo Estudio para todos los videos. Se elige el estilo en el navegador y un c
 
 1. Preparar el video (una vez): `./tools/estudio/nuevo.sh <slug>`.
    Requiere `videos/<slug>/assets/proxy/*.mp4` y `videos/<slug>/estudio-data.json` (clips y palabras).
-2. Cortes: editar `videos/<slug>/cortes.json` (por clip: `quitar`, `quitar_datos`, `congelar_final`, `negro_final`, `solo_negro`).
-3. Elegir el estilo en el Estudio:
+2. Abrir el Estudio: `cd videos/<slug> && python3 server.py 4323` y `http://127.0.0.1:4323/estudio.html`.
+3. Cortes, en la pestaña **Cortes** (sin `?cortado`): clic en una palabra y Shift + clic en otra quita ese tramo; ⏸ quita una pausa; las muletillas salen en amarillo. Al reproducir, lo quitado se salta. **Guardar cortes** escribe `cortes.json` (solo `quitar`; `solo_negro`, `negro_final`, etc. se siguen editando a mano).
+4. Elegir el estilo en el Estudio:
    `cd videos/<slug> && python3 server.py 4323`, abrir `http://127.0.0.1:4323/estudio.html?cortado=1` y pulsar Guardar.
    La selección queda en `videos/<slug>/estudio-seleccion.json`.
-4. Sacar el video: `./tools/video.sh <slug>`.
+5. Sacar el video: en **Final**, "Guardar y renderizar" (o "Solo revisar"), o en la terminal `./tools/video.sh <slug>`.
+   La barra de arriba dice si cortes, estilo, horneado y render están al día.
    - `--sin-render`: llega hasta la validación, sin renderizar (unos 20 s).
    - `-o nombre.mp4`: nombre del archivo; si no, usa el siguiente `<slug>_borradorN.mp4`.
    Deja el MP4 y una versión `_ligero` en `videos/<slug>/render/renders/`.
@@ -19,7 +21,7 @@ Un solo Estudio para todos los videos. Se elige el estilo en el navegador y un c
 
 | Paso | Herramienta | Qué hace |
 | --- | --- | --- |
-| 1. Cortes | `tools/aplicar_cortes.py`, `tools/realinear.py` | Solo si `cortes.json` o los datos cambiaron. Guarda las palabras anteriores en `estudio-data-cortado.json.antes` y realinea los subtítulos con el audio (WhisperX). |
+| 1. Cortes | `tools/aplicar_cortes.py`, `tools/realinear.py` | Solo si `cortes.json` o los datos cambiaron, y solo los clips cuyos cortes cambiaron: los demás conservan video y subtítulos (con sus correcciones a mano). Realinea con WhisperX solo los clips recortados. Copia de seguridad en `estudio-data-cortado.json.antes`. |
 | 2. Sincronizar | `tools/sincronizar.py` | Copia los clips cortados al render, rehace los enlaces viejos y recodifica proxies solo si cambiaron. |
 | 3. Hornear | `tools/hornear.mjs` + `tools/estudio/hornear.js` | Abre el Estudio en Chrome sin ventana y guarda cada cambio de pantalla en `render/bake.json`, con una huella de lo que se horneó. |
 | 4. Armar y validar | `tools/armar_render.py`, `tools/validar.py`, `hyperframes check` | Arma `render/index.html` y corta si algo está mal (ver abajo). |
@@ -46,5 +48,6 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 ## Límites conocidos
 
 - `armar_render.py` usa `assets/cv_color_tapado.png` fijo: sirve para videos con CV; otros videos necesitan ajustarlo.
-- Si se corren los cortes de nuevo, las palabras se recalculan desde cero; las correcciones a mano de subtítulos se pierden (queda la copia `.antes`).
+- Si cambias los cortes de un clip, sus subtítulos se recalculan y se pierden las correcciones a mano de ESE clip (queda la copia `.antes`).
+- Las muletillas se marcan por texto; los tiempos por palabra de Whisper pueden desviarse unas décimas: escucha antes de quitar.
 - El horneado necesita Google Chrome instalado (o la variable `CHROME` con la ruta del ejecutable).
