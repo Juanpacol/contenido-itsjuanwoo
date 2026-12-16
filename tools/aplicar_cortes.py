@@ -9,6 +9,13 @@ FPS = 30; snap = lambda t: round(t * FPS) / FPS
 os.makedirs(f"{base}/assets/clips-cortados", exist_ok=True)
 newclips, words, acc = [], [], 0.0
 for c in D["clips"]:
+    neg = float(E["clips"].get(c["id"], {}).get("solo_negro", 0))  # clip que se reemplaza por N s de negro con silencio (cierre sin grabación)
+    if neg:
+        out = f"{base}/assets/clips-cortados/{c['id']}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=black:s=1080x1920:r=30:d={neg}", "-f", "lavfi", "-i", f"anullsrc=r=44100:cl=stereo", "-t", str(neg),
+                        "-c:v", "libx264", "-crf", "17", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+        newclips.append({**c, "src": f"assets/proxy-cortado/{c['id']}.mp4", "start": round(acc, 3), "dur": round(neg, 3)}); acc += neg
+        continue
     rm = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar", []))
     rmw = sorted((snap(a), snap(b)) for a, b in E["clips"].get(c["id"], {}).get("quitar_datos", E["clips"].get(c["id"], {}).get("quitar", [])))
     dur = c["dur"]; keep = []; t = 0.0
