@@ -242,8 +242,8 @@ function frame(force){const t=G;
  else{if(lastCv){lastCv="";dim.style.opacity=0;$("#cur")?.remove()}}
  // cara: efectos
  const ci=clipAt(t),c=CLIPS[ci],p=(t-c.start)/c.dur;
- v.style.transform=sp&&w?(sb?"translateY(-150px)":"translateY(-190px)"):"";$("#inner").style.transform=sp&&w?"":st.face.includes("push-in")&&!w?`scale(${1+0.12*Math.min(1,(t-c.start)/4)})`:"";
- $("#vig").style.opacity=st.face.includes("vignette")?1:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
+ v.style.transform=sp&&w?(sb?"translateY(-150px)":"translateY(-190px)"):"";$("#inner").style.transform=sp&&w?"":st.face.includes("push-in")&&!w?`scale(${(1+0.045*Math.min(1,(t-c.start)/7)).toFixed(4)})`:"";
+ $("#vig").style.opacity=st.face.includes("vignette")&&!w?.38:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
  // títulos
  let T=TITLES.find(x=>t>=x.a&&t<x.b);if(T&&!T.hook&&!T.cta&&st.title=="paso-serif"&&w&&!(sp&&!intro))T=null;const tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):"")+(T.cta&&st.cta=="cta-comentario"?ctaFase(T,t):""):"";
  if(tk!==lastTtl||force){if(T&&lastTA!==T.a&&playing){T.hook?sfx("impacto"):sfx("pop")}lastTA=T?T.a:null;if(T&&st.title=="nota"&&typing&&playing)sfx("teclado");lastTtl=tk;if(T&&T.cta&&st.cta=="cta-comentario"&&playing){const ph=ctaFase(T,G);if(ph>0&&ph%50>0&&ph<100&&ph!=lastPh)sfx("teclado");lastPh=ph}else lastPh=-1;$("#ttl").style.top=st.titleY*S+"px";$("#ttl").innerHTML=T?titleHTML(T):"";$("#visor").style.display=T&&T.cta&&st.cta=="cta-visor"?"block":"none";

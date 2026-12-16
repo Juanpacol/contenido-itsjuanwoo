@@ -126,6 +126,16 @@ for r in rec:
         ty = re.search(r"translateY\((-?[\d.]+)px\)", face.get("transform", ""))
         tw.append(f'tl.set("#face",{{y:{ty.group(1) if ty else 0}}},{t:.3f});')
         tw.append(f'tl.set("#face",{{filter:{json.dumps(face.get("filter", "none"))}}},{t:.3f});')
+    # empuje lento (scale en #inner) y viñeta leve, tal como los calcula el Estudio
+    isc = re.search(r"scale\(([\d.]+)\)", r["r"]["inner"])
+    isv = isc.group(1) if isc else "1"
+    if prev.get("isc") != isv:
+        prev["isc"] = isv
+        tw.append(f'tl.set("#inner",{{scale:{isv}}},{t:.3f});')
+    vg = str(r["r"].get("vig", "0") or "0")
+    if prev.get("vg") != vg:
+        prev["vg"] = vg
+        tw.append(f'tl.set("#vig",{{opacity:{vg}}},{t:.3f});')
     # cvi: base + tween de transform
     base = {k: v for k, v in cvi.items() if k not in ("transform", "transform-origin")}
     bsig = json.dumps(base)
@@ -196,6 +206,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
       <div id="cvw"><img id="cvi" src="assets/cv_color_tapado.png"></div>
     </div>
     <div id="dim" class="ov" style="opacity:0;z-index:3"></div>
+    <div id="vig" class="ov" style="opacity:0;z-index:3;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.8) 100%)"></div>
     {chr(10).join("    " + h for h in clips_html)}
   </div>
   {chr(10).join("  " + a for a in audio)}
