@@ -17,8 +17,12 @@ for c in D["clips"]:
         t = max(t, b)
     if t < dur: keep.append((t, dur))
     kd = sum(b - a for a, b in keep)
+    pad = float(E["clips"].get(c["id"], {}).get("congelar_final", 0))  # segundos de último cuadro congelado (tarjeta de cierre)
     fv = ";".join(f"[0:v]trim={a:.4f}:{b:.4f},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st={max(0,b-a-0.008):.4f}:d=0.008[a{i}]" for i, (a, b) in enumerate(keep))
-    cat = "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v][a]"
+    cat = "".join(f"[v{i}][a{i}]" for i in range(len(keep))) + f"concat=n={len(keep)}:v=1:a=1[v0][a0]"
+    if pad: cat += f";[v0]tpad=stop_mode=clone:stop_duration={pad}[v];[a0]apad=pad_dur={pad}[a]"
+    else: cat += ";[v0]null[v];[a0]anull[a]"
+    kd += pad
     out = f"{base}/assets/clips-cortados/{c['id']}.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{base}/assets/clips/{c['id']}.mov", "-filter_complex", fv + ";" + cat, "-map", "[v]", "-map", "[a]",
                     "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-g", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
