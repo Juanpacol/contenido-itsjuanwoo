@@ -1,0 +1,46 @@
+{
+ "descripcion": "Pantalla de papel: 'OKKK' en @sam.john.creates",
+ "referencia": {
+  "video": "referencias/samjohncreates.mp4",
+  "t": 0.5,
+  "caja": [
+   0,
+   0.11,
+   1,
+   0.82
+  ],
+  "color": "oscuro"
+ },
+ "nuestro": {
+  "color": "oscuro",
+  "caja": [
+   0,
+   0.1,
+   1,
+   0.88
+  ]
+ },
+ "estado": {
+  "trans": "corte-papel"
+ },
+ "tlf": {
+  "momentos": [
+   12.2
+  ],
+  "ppal": 2
+ },
+ "palabras": [
+  [
+   12.2,
+   13.0,
+   "okkk"
+  ],
+  [
+   12.5,
+   13.5,
+   "ayyy"
+  ]
+ ],
+ "t": 12.9,
+ "fondoNeutro": true
+}

@@ -1,0 +1,32 @@
+{
+ "descripcion": "Gancho que se apila: la palabra 'creative' en @thelondonfounder",
+ "referencia": {
+  "video": "referencias/thelondonfounder.mp4",
+  "t": 0.3,
+  "caja": [
+   0.15,
+   0.27,
+   0.85,
+   0.34
+  ],
+  "color": "azul"
+ },
+ "nuestro": {
+  "color": "rojo",
+  "color_marca": true
+ },
+ "estado": {
+  "title": "apilado",
+  "titleY": 528
+ },
+ "tlf": {},
+ "palabras": [
+  [
+   0.35,
+   2.0,
+   "creative"
+  ]
+ ],
+ "t": 1.2,
+ "fondoNeutro": true
+}

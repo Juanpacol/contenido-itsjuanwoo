@@ -1,0 +1,31 @@
+{
+ "descripcion": "Palabra gigante: 'workflows' en @sam.john.creates",
+ "referencia": {
+  "video": "referencias/samjohncreates.mp4",
+  "t": 11.9,
+  "caja": [
+   0.15,
+   0.41,
+   0.84,
+   0.58
+  ],
+  "color": "naranja"
+ },
+ "nuestro": {
+  "color": "rojo",
+  "color_marca": true
+ },
+ "estado": {
+  "sub": "palabra-gigante"
+ },
+ "tlf": {},
+ "palabras": [
+  [
+   8.0,
+   9.5,
+   "workflows"
+  ]
+ ],
+ "t": 8.5,
+ "fondoNeutro": true
+}

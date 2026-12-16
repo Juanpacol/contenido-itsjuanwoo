@@ -1,0 +1,25 @@
+# Ciclo de calidad de piezas
+
+Mide qué tan fiel es una pieza del Estudio frente al cuadro del reel del que salió, y ajusta un parámetro hasta que coincidan. No toca ninguna selección de video: todo se dibuja en una página temporal con el autoguardado apagado.
+
+## Comparar una pieza
+`python3 tools/calidad/comparar.py <caso> [--ajustar parametro:metrica] [--lado]`
+
+- Sin `--ajustar`: dibuja la pieza y muestra original, nuestra y diferencia en ancho, alto (relativo al ancho del cuadro) y posición. "ok" = dentro de ±5 %.
+- Con `--ajustar gtam:ancho`: repite hasta 5 veces cambiando `gtam` (de `TLF0` en `estudio.html`) hasta que el ancho coincida con ±3 %, e imprime el valor recomendado. Hay que pasarlo a mano al valor por defecto.
+- `--lado`: deja `referencias/comparacion_<caso>.png` con el original a la izquierda y nuestra pieza a la derecha.
+
+## Un caso (`tools/calidad/casos/<caso>.json`)
+- `referencia`: video, segundo, caja `[x0,y0,x1,y1]` (fracciones) y color de la tinta (`azul`, `oscuro`, `naranja`, `claro`).
+- `nuestro`: color de nuestra tinta (`rojo`, `oscuro`…) y, si hace falta, su `caja`. `color_marca: true` si el color se adaptó a la marca.
+- `estado`: cambios a la selección (solo en la página), `tlf`: ajustes de la pieza, `palabras`: texto de prueba `[[inicio, fin, "texto"]]`, `t`: segundo a dibujar.
+- `fondoNeutro: true` oculta el video y pone gris, para medir solo la pieza.
+
+## Qué fuente se parece
+`python3 tools/calidad/fuentes.py <video> <segundo> <texto> <x0,y0,x1,y1> <color>`
+Prueba todas las fuentes instaladas en este equipo y ordena por parecido de forma. Marca aparte las fuentes libres (las que sí podemos empaquetar con el video). Las del sistema de Apple no se copian al proyecto.
+
+## Límites
+- Compara forma, tamaño y color, no si se ve bien en tu video: eso lo decides tú sobre la imagen lado a lado.
+- La tipografía exacta del creador no se puede saber; se elige la libre más cercana.
+- No compara sonido ni movimiento todavía.

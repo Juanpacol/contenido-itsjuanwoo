@@ -24,6 +24,7 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 5. Agregarlo como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
 6. Escribir la receta en tools/estudio/recetas/index.json con el creador, el link, las piezas, las reglas y las medidas.
 7. Probarlo sobre un video real en el Estudio y mostrarle capturas a Juan Pablo.
+8. Antes de darlo por bueno: crear un caso en tools/calidad/casos/ y correr `python3 tools/calidad/comparar.py <caso> --lado` (y `fuentes.py` para la tipografía). Ajustar los valores por defecto hasta que ancho y alto queden dentro de ±5 % y mostrarle a Juan Pablo la imagen lado a lado. Guía: tools/calidad/README.md.
 
 ## Referentes analizados
 | Fecha | Referente | Qué se tomó | Dónde quedó en el Estudio |

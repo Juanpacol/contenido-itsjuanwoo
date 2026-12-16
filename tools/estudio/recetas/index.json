@@ -295,7 +295,8 @@
    "gancho": "0,1–3,9 s; cada palabra entra al decirla; arriba en y=528/1920 (27 %); letra ≈160 px de alto de cuerpo a 1080, interlineado 0,75, máx. ~11 letras por línea",
    "subtitulo": "una palabra; cuerpo ≈86 px a 1080; centro en y≈1250/1920 (65 %); dura lo que la palabra (mediana 0,23 s)",
    "pantalla_color": "palabra manuscrita al centro (y≈955/1920), alto ≈55 px, color #E7EDDF; cambia con cada palabra dicha",
-   "collage": "una imagen cada ~0,2–0,5 s (20,37 / 20,6 / 20,8 s; 22,33 / 22,6 / 22,77 s; 24,4 / 24,9 / 25,03 / 25,33 s), ancho ≈25 % del cuadro, entre y=200 y 900"
+   "collage": "una imagen cada ~0,2–0,5 s (20,37 / 20,6 / 20,8 s; 22,33 / 22,6 / 22,77 s; 24,4 / 24,9 / 25,03 / 25,33 s), ancho ≈25 % del cuadro, entre y=200 y 900",
+   "calidad": "Comparado con el cuadro del reel: gancho apilado, alto +3 % y ancho +8 % (Inter es más ancha que la fuente del reel, cuya forma más cercana en este equipo es Helvetica Neue Condensed Bold)"
   },
   "no_medido": "Los niveles absolutos (el audio se grabó a volumen 0,01). La tipografía exacta del bloque (se aproximó con Inter 800 muy apretada) y la manuscrita (se aproximó con Caveat). Los pops del collage quedan tapados por la música y no se sacaron: se usa la burbuja de allenvert. La música es 'Freedom' de Pharrell Williams, comercial: no entra al catálogo. El meme 'upsi' no es efecto del Estudio todavía: necesita memes reales.",
   "ficha": {
@@ -364,9 +365,10 @@
    "palabra_gigante": "0,5 a 0,9 s por palabra; ancho ≈63 % del cuadro (workflows); sombra suave",
    "pantalla_papel": "1 a 2 s; dos líneas punteadas a 6 % arriba y abajo",
    "cortes_con_sonido": "62 % a menos de 100 ms",
-   "sonidos_sacados": "whoosh grave a 1,70 s; subida corta a 2,45 s; golpe seco a 12,21 s; whoosh a 27,72 s"
+   "sonidos_sacados": "whoosh grave a 1,70 s; subida corta a 2,45 s; golpe seco a 12,21 s; whoosh a 27,72 s",
+   "calidad": "Comparado con el cuadro del reel (tools/calidad): palabra gigante, ancho 0,6 % de diferencia tras ajustar el tamaño a 43 px (alto 10 % menor porque la fuente del reel es más condensada); pantalla de papel: ancho +0,8 %, alto +4 %, dos palabras apiladas y puntos como el original"
   },
-  "no_medido": "Niveles absolutos (el audio se grabó a volumen 0,01). Las tipografías exactas: la grotesca negra y gruesa se aproximó con Inter 900 y la cursiva '& taste' con Instrument Serif. No se abrieron los reels de referencia que el video muestra en pantalla (los enlaces salen demasiado pequeños para leerlos). Pendientes como piezas: caja de texto que se escribe con cursor, grabación de pantalla con zoom, cuadrícula final con todas las animaciones, círculo con el presentador y relojes animados.",
+  "no_medido": "Niveles absolutos (el audio se grabó a volumen 0,01). Las tipografías exactas: la grotesca negra y gruesa se aproximó con Inter 900 y la cursiva '& taste' con Instrument Serif. No se abrieron los reels de referencia que el video muestra en pantalla (los enlaces salen demasiado pequeños para leerlos). Pendientes como piezas: caja de texto que se escribe con cursor, grabación de pantalla con zoom, cuadrícula final con todas las animaciones, círculo con el presentador y relojes animados. Tipografía: la forma más cercana en este equipo es Helvetica Neue (Bold para 'OKKK', Condensed Black para 'workflows'), probablemente la que usa el creador; es de Apple y no se empaqueta. La libre más cercana es Inter 800 (puntaje 0,71 frente a 0,75 en 'OKKK'; 0,58 frente a 0,70 en 'workflows').",
   "ficha": {
    "Tipografía": [
     "Palabra gigante: grotesca negra de peso 900, letras casi pegadas (≈ -5 %), minúscula, una por pantalla. Aproximada con Inter 900.",
