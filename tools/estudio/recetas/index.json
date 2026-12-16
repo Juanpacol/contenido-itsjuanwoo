@@ -199,7 +199,7 @@
     "campanita",
     "cristal"
    ],
-   "cta": "cta-comentario"
+   "cta": "cta-negro"
   },
   "sfxMap": {
    "whoosh": "earshot/pikacodes/swish-corte.wav",
@@ -245,6 +245,13 @@
     "La variedad de planos cada pocos segundos sin perder el hilo de la frase.",
     "La prueba en pantalla (captura arriba) mientras la persona explica.",
     "El título en dos tamaños hace que la palabra clave se lea primero."
+   ],
+   "Cierre (la parte que se sigue ampliando)": [
+    "Corte a negro y tarjeta de dos líneas: sans blanca gruesa ('Así es como') y serif cursiva amarilla ('optimizas tu CV'), letra por letra.",
+    "Sticker debajo, sobre el negro: entra con rebote, flota con una inclinación leve y suelta 4 chispas amarillas.",
+    "Sonido: campanita al entrar el texto y cristal al aparecer el sticker.",
+    "Sin etiqueta de usuario ni botón: el remate es el sticker. Los textos y la imagen se cambian en st.texts (negL1, negL2, negImg, stickerN).",
+    "Pendiente por probar: sticker animado real (GIF o webm), frase de invitación, 3 a 3,5 s de duración, y stickers de reacción dentro del video."
    ]
   }
  }
