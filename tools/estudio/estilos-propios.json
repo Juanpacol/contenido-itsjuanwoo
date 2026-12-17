@@ -1,1 +1,42 @@
-[]
+[
+ {
+  "id": "montserrat-y-caveat-rojo",
+  "nombre": "Montserrat y Caveat rojo",
+  "cat": "title",
+  "pieza": "dos-lineas",
+  "tlf": {
+   "fam1": "Montserrat",
+   "peso1": 900,
+   "esc1": 0.8,
+   "fam2": "Caveat",
+   "est2": "normal",
+   "peso2": 400,
+   "esc2": 1.2,
+   "col1": "#FFFFFF",
+   "col2": "#E11D2E"
+  },
+  "nota": "Elegido por Juan Pablo en el laboratorio (casilla 8)",
+  "origen": "laboratorio",
+  "creado": "2026-12-17"
+ },
+ {
+  "id": "archivo-e-inter-amarillo",
+  "nombre": "Archivo e Inter amarillo",
+  "cat": "title",
+  "pieza": "dos-lineas",
+  "tlf": {
+   "fam1": "Archivo Black",
+   "peso1": 400,
+   "esc1": 0.9,
+   "fam2": "Inter",
+   "est2": "italic",
+   "peso2": 800,
+   "esc2": 0.9,
+   "col1": "#FFFFFF",
+   "col2": "#FFE14D"
+  },
+  "nota": "Elegido por Juan Pablo en el laboratorio (casilla 7)",
+  "origen": "laboratorio",
+  "creado": "2026-12-17"
+ }
+]
