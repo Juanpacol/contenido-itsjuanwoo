@@ -35,7 +35,8 @@ function frame(force){const t=G;
  const lw=st.logos=="si"?WORDS.find(w=>t>=w[0]&&t<w[0]+1.6&&LOGO[clean(w[2]).toLowerCase()]):null,lk=lw?LOGO[clean(lw[2]).toLowerCase()]+lw[0]:"";
  if(lk!==lastLogo){lastLogo=lk;const L=$("#logo");L.style.top=(st.titleY*S+120)+"px";if(lw){const id=LOGO[clean(lw[2]).toLowerCase()];L.innerHTML=`<img src="assets/logos/${id}.svg" style="width:54px;height:54px;object-fit:contain;filter:${["aws","linkedin"].includes(id)?"none":"invert(1)"} drop-shadow(0 3px 8px #0008);animation:pop .3s both">`;if(playing)sfx("click")}else L.innerHTML=""}
  // recorte de la persona sobre el texto: solo cuando el título activo es "Texto detrás de ti" y hay un recorte generado para este momento
- const RW=T&&st.title=="texto-detras"?REC.find(r=>t>=r.a&&t<r.b):null,rk=RW?RW.id+Math.min(RW.n,Math.floor((t-RW.a)*RW.fps)+1):"";if(rk!==lastRec){lastRec=rk;$("#recorte").innerHTML=RW?`<img src="${RW.dir}/${String(Math.min(RW.n,Math.floor((t-RW.a)*RW.fps)+1)).padStart(4,"0")}.png">`:""}$("#recorte").style.transform=RW?$("#inner").style.transform:"";
+ const RW=T&&st.title=="texto-detras"?REC.find(r=>t>=r.a&&t<r.b):null,fr=RW?Math.min(RW.n,Math.floor((t-RW.a)*RW.fps)+1):0,te=T?t-T.a:99,sil=RW&&TL().tdest>0&&te>=.033&&te<.067,rk=RW?RW.id+fr+(sil?"s":""):"";
+ if(rk!==lastRec){lastRec=rk;const u=RW?`${RW.dir}/${String(fr).padStart(4,"0")}.png`:"";$("#recorte").innerHTML=!RW?"":sil?`<div style="width:100%;height:100%;background:${TL().tsil};-webkit-mask:url(${u}) center/cover no-repeat;mask:url(${u}) center/cover no-repeat;filter:drop-shadow(0 0 5px ${TL().trim}) drop-shadow(0 0 2px ${TL().trim})"></div>`:`<img src="${u}">`}$("#recorte").style.transform=RW?$("#inner").style.transform:"";
  $("#time").textContent=fmt(t)+" / "+fmt(TOTAL);drawPH(t)}
 const fmt=t=>Math.floor(t/60)+":"+(t%60).toFixed(1).padStart(4,"0");
 // ---------- línea de tiempo ----------

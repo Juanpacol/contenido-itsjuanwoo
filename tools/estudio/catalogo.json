@@ -36,7 +36,13 @@
   "dvel": 10,
   "desl": 0,
   "linea": 0,
-  "dcol": "#E0E0E0"
+  "dcol": "#E0E0E0",
+  "tdest": 0,
+  "tf1": "#FDB100",
+  "tf2": "#F2F501",
+  "ttx": "#FB7300",
+  "tsil": "#42017D",
+  "trim": "#C601CD"
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -608,6 +614,39 @@
        "dcol",
        "Color",
        "color"
+      ],
+      [
+       "tdest",
+       "Destello térmico al empezar (0 = no, 1 = sí)",
+       0,
+       1,
+       1,
+       ""
+      ],
+      [
+       "tf1",
+       "Pantalla 1 del destello",
+       "color"
+      ],
+      [
+       "tf2",
+       "Pantalla 2 del destello",
+       "color"
+      ],
+      [
+       "ttx",
+       "Texto en el destello",
+       "color"
+      ],
+      [
+       "tsil",
+       "Persona en el destello",
+       "color"
+      ],
+      [
+       "trim",
+       "Borde de la persona",
+       "color"
       ]
      ],
      "original": {
@@ -618,7 +657,8 @@
        "canc": 0.54,
        "desl": 80,
        "linea": 1,
-       "dcol": "#E0E0E0"
+       "dcol": "#E0E0E0",
+       "tdest": 1
       }
      }
     }

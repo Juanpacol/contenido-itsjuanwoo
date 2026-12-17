@@ -145,13 +145,28 @@
    "ancho_relativo": 0.536,
    "alto_relativo_al_ancho": 0.097
   },
-  "implementado": "pieza Títulos > 'Texto detrás de ti' (tamaño, color, letras que se repiten, deslizamiento, línea punteada) y capa de recorte de la persona (tools/recorte.py) para que pase detrás",
+  "implementado": "pieza Títulos > 'Texto detrás de ti': tamaño, color, letras repetidas, deslizamiento, línea punteada, destello térmico de 2 cuadros (ámbar y amarillo, texto naranja) y silueta morada con borde magenta si hay recorte (tools/recorte.py)",
   "no_implementado": [
-   "destello térmico amarillo/morado de 2 cuadros (el efecto de falsa color sobre la persona)",
    "marco de visor con mira durante el destello",
    "la tipografía exacta: el reel usa una grotesca más condensada; aproximada con escala vertical",
-   "la curva exacta del deslizamiento (no medí con measure curve)"
+   "la curva exacta del deslizamiento (no medí con measure curve)",
+   "el destello térmico naranja posterior que lleva al tramo 5 (silueta naranja con brillo)"
   ],
-  "limite_del_recorte": "modelo u2net: bordes limpios en pelo y gafas, pequeño halo cerca de la oreja; no prueba con manos moviéndose rápido ni varias personas"
+  "limite_del_recorte": "modelo u2net: bordes limpios en pelo y gafas, pequeño halo cerca de la oreja; no prueba con manos moviéndose rápido ni varias personas",
+  "destello_termico": {
+   "fuente": "cuadros 128 y 129 del reel (4,27 y 4,30 s), colores medidos del cuadro",
+   "cuadro_1": {
+    "fondo": "#FDB100 (ámbar plano)",
+    "texto": "THIS naranja #FB7300",
+    "extra": "marco de visor blanco con mira y texto pequeño"
+   },
+   "cuadro_2": {
+    "fondo": "#F2F501 (amarillo plano)",
+    "persona": "morado #42017D con borde magenta #C601CD (no es un mapa de color por luz: sigue la silueta de la persona)",
+    "texto": "THIS naranja #FB7300"
+   },
+   "duracion": "2 cuadros (0,067 s)",
+   "despues": "THIS blanco normal sobre la escena y una S nueva cada ~0,1 s"
+  }
  }
 }

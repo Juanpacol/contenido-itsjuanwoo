@@ -94,7 +94,7 @@ for key, cls in (("cap", "cap"), ("ttl", "ttl"), ("logo", "logo"), ("tarj", "tar
         if not v or not v[0].strip() or b - a < 0.02 or "data-ph" in v[0]:  # marcadores de captura pendiente no entran al render
             continue
         n += 1
-        html_v = v[0].replace("src=\"recortes/", "src=\"assets/recortes/")  # el Estudio las pide como recortes/…; en el render viven en assets/recortes/
+        html_v = v[0].replace("src=\"recortes/", "src=\"assets/recortes/").replace("url(recortes/", "url(assets/recortes/")  # el Estudio las pide como recortes/…; en el render viven en assets/recortes/
         clips_html.append(f'<div id="s{n}" class="clip {cls}" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="{ {"cap": 5, "ttl": 6, "logo": 7, "tarj": 4, "rec": 8}[key] }" style="{v[1]}">{html_v}</div>')
 
 # ---------- estado del CV (instantáneo + tween de la hoja) ----------
