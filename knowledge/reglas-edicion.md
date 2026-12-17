@@ -1,0 +1,27 @@
+# Reglas de edición
+
+Las reglas que un video debe cumplir, separadas por cómo se comprueban. La lista con sus umbrales vive en `tools/estudio/reglas-edicion.json`; para cambiar un umbral se edita ese archivo, no el código.
+
+## Comprobar un video
+`python3 tools/calidad/reglas.py <slug>` (solo lee: no modifica, no hornea, no renderiza). Con `--json` entrega el resultado para otras herramientas.
+
+Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **manual** (lo revisa una persona).
+
+## Reglas que se comprueban solas
+- **Muletillas en todo el video:** no más de 1 cada 18 palabras (punto de partida, oratoria.md).
+- **Muletillas en el gancho y el cierre:** no más de 1 cada 40 palabras (meta, oratoria.md).
+- **Tartamudeos y palabras repetidas:** una palabra dos veces seguida, o 3 palabras repetidas en menos de 6 s (no-negociables.md #4). Son candidatos: a veces la repetición es intencional.
+- **Texto gancho:** el título de gancho existe, tiene texto y un estilo elegido (no-negociables.md).
+- **Zona segura de Instagram:** subtítulos y títulos entre el 9 % y el 74 % del alto del cuadro y sin encimarse. Es el mismo cálculo del aviso "fuera de zona" del Estudio.
+
+## Reglas que solo informan
+- **Cadencia de cortes:** objetivo de uno cada 1 a 2 s en tomas de cara. No es fallo, porque los clips de pantalla del CV no se cortan así.
+- **Ritmo de habla:** palabras por minuto de cada clip. No hay un rango aprobado todavía: cuando Juan Pablo lo defina, pasa a regla con umbral.
+
+## Reglas que revisa una persona
+Cara y contenido alternan a pantalla completa sin PiP · solo contenido real · nunca cortar una frase a la mitad · se mantiene el audio original · universidad, logo y profesores ocultos · el gancho se lee grande y claro · subtítulos de una o dos palabras en caja oscura (**posible regla desactualizada**: se eligió el estilo sobrio tech-bold; confirmar).
+
+## Cómo crece esta lista
+1. Cada corrección manual que Juan Pablo hace en un video se anota en `knowledge/correcciones.md` con su motivo.
+2. Cuando el mismo motivo aparece 3 veces, se convierte en regla (`auto` si se puede medir, `manual` si depende del ojo) en `reglas-edicion.json`.
+3. Una regla nueva `auto` lleva su umbral y su origen (de qué archivo o corrección sale).

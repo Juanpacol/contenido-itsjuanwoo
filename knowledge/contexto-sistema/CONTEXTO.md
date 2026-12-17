@@ -1,0 +1,34 @@
+# CONTEXTO (leer primero) — sistema de edición itsjuanwoo
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = `ciclo-calidad` = 2ae256b (unión directa hecha el 2026-12-17, subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+
+## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
+1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
+2. Toda pieza nueva guarda su miniatura (tools/estudio/miniaturas/<cat>-<id>.jpg) o declara "sin_miniatura": "motivo" en catalogo.json. `validar` avisa si falta.
+3. Subtítulos nuevos: correr `node tools/calidad/parpadeo.mjs <puerto>` → 0 escrituras idénticas.
+4. Si `validar` pide hornear por cambios de código del Estudio: dejarlo y avisar en una línea.
+5. Respaldar videos/cv-v2/estudio-seleccion.json antes de abrir el Estudio y comprobar que sigue igual. (Su pestaña de Safari a veces guarda cambios que él mismo hace: eso es suyo, no mío.)
+6. Usuario publica; no comento en Instagram por él; sin contraseñas/captchas; no inventar cifras; ocultar universidad/profesores.
+7. Respuestas en español normal, con "Mi límite" honesto y una pregunta final en párrafo aparte.
+
+## Estado de cv-v2 (video que está editando)
+- Selección actual (elegida por él en Safari): título=crece, sub=caption-clip-wipe, trans=empuje-abajo. No tocar.
+- MP4 entregados intactos: cv-v2_FINAL.mp4 y cv-v2_FINAL_musica.mp4 (15–16 dic).
+- `validar cv-v2` pide hornear (código del Estudio cambió). Dejado así a propósito.
+- Servidor del Estudio: `cd videos/cv-v2 && python3 server.py 4323` (lo levanté yo; pid en scratchpad/srv2.pid). Safari: http://127.0.0.1:4323/estudio.html
+
+## Plan acordado (distribución, una fase por sesión, rama propia, solo catálogo/herramientas)
+- Fase 0: unir `ciclo-calidad` a `main`: HECHA (2026-12-17, fast-forward de 21 commits, sin conflictos).
+- Fase 1: reglas de edición comprobables: HECHA en rama `fase1-reglas-edicion` (pendiente de unir a main). Archivos: knowledge/reglas-edicion.md, knowledge/correcciones.md, tools/estudio/reglas-edicion.json, tools/calidad/reglas.py (solo lee). Umbrales tomados de knowledge/ (oratoria.md, no-negociables.md) y de checkZone del Estudio.
+- Fase 2: medir tiempos de cada etapa de tools/video.sh (instrumentar; datos solo cuando él pida render real).
+- Fase 3: superposición contra el reel en tools/calidad/comparar.py (mezcla 50 % + mapa de diferencias).
+- Fase 4: laboratorio de variantes (tools/laboratorio/, tools/estudio/estilos-propios.json); empezar con títulos.
+- Fase 5: plantillas de estructura y disparadores por palabra (tools/estudio/plantillas/).
+Fuentes del plan: curso de Saraev (id 5C_l4yBFeq8, leído por transcripción), reel DzV8EyqJu, curso de Cooperson (damQlMUf3Y8, solo resumen). Jad M.H: sin encontrar, falta enlace.
+
+## Pendientes del catálogo (referente @sam.john.creates)
+Glitch RGB ("directly/on your/timeline"), píldora "Invideo" de 7 estilos, marco de visor con mira, destello térmico naranja posterior. Segunda pasada cuadro a cuadro del reel @thelondonfounder sin hacer. Meme "upsi" necesita memes reales.
+
+## Límites conocidos
+- Camino de render con recorte de persona (tools/recorte.py → bake `rec` → armar_render.py) escrito pero NO probado de punta a punta (pedido: no renderizar su video).
+- Sonidos: no los oigo; identificación por medidas es débil (solo `golpe-grave` 0,87 convincente).
+- Tipografías exactas de los reels: aproximadas.

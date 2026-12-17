@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Comprueba las reglas de edición (tools/estudio/reglas-edicion.json) sobre un video. SOLO LEE: no modifica ni hornea nada.
+
+Uso: python3 tools/calidad/reglas.py <slug> [--json]
+Lee videos/<slug>/estudio-data-cortado.json (palabras y clips), estudio-seleccion.json (estilos y posiciones) y cortes.json.
+Estados: ok · AVISO (incumple un umbral) · info (solo informa) · manual (lo revisa una persona).
+"""
+import json, os, re, sys, unicodedata
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+S = 0.3  # escala del Estudio: 1080 px del video = 324 px de vista previa
+
+def norm(t):
+    t = unicodedata.normalize("NFD", t.lower())
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in t if unicodedata.category(c) != "Mn"))
+
+SIMPLES = {"realmente", "pues", "simplemente", "normalmente", "entonces", "osea", "digamos", "etcetera"}
+SECUENCIAS = [("como", "que"), ("la", "verdad"), ("por", "asi", "decirlo"), ("por", "asi", "decir"), ("ese", "tipo", "de", "cosas")]
+
+def muletillas(palabras):
+    """palabras: lista de [ini, fin, texto]. Devuelve lista de (t, texto) de cada muletilla encontrada."""
+    toks = [(w[0], norm(w[2])) for w in palabras if norm(w[2])]
+    hallazgos, usados = [], set()
+    for k in range(len(toks)):
+        for seq in SECUENCIAS:
+            if k not in usados and tuple(t for _, t in toks[k:k + len(seq)]) == seq:
+                hallazgos.append((toks[k][0], " ".join(seq))); usados.update(range(k, k + len(seq)))
+    for k, (t0, t) in enumerate(toks):
+        if k not in usados and t in SIMPLES: hallazgos.append((t0, t))
+    return sorted(hallazgos), len(toks)
+
+def estado(ok): return "ok" if ok else "AVISO"
+
+def main():
+    slug = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
+    V = os.path.join(RAIZ, "videos", slug)
+    reg = {r["id"]: r for r in json.load(open(os.path.join(RAIZ, "tools/estudio/reglas-edicion.json")))["reglas"]}
+    datos = json.load(open(os.path.join(V, "estudio-data-cortado.json")))
+    sel = json.load(open(os.path.join(V, "estudio-seleccion.json")))
+    cortes = json.load(open(os.path.join(V, "cortes.json"))) if os.path.exists(os.path.join(V, "cortes.json")) else {"clips": {}}
+    P, clips = datos["words"], datos["clips"]
+    en = lambda c: [w for w in P if c["start"] <= w[0] < c["start"] + c["dur"]]
+    out = []
+
+    # muletillas
+    h, n = muletillas(P); u = reg["muletillas-general"]["umbral"]["max_proporcion"]
+    prop = len(h) / max(n, 1)
+    out.append(("muletillas-general", estado(prop <= u), f"{len(h)} en {n} palabras = 1 cada {round(n / max(len(h), 1))} palabras (máximo permitido: 1 cada {round(1 / u)})", [f"{t:.1f}s «{x}»" for t, x in h][:12]))
+    u2 = reg["muletillas-gancho-cierre"]["umbral"]["max_proporcion"]; det, ok2 = [], True
+    for nombre, c in (("gancho", clips[0]), ("cierre", clips[-1])):
+        hh, nn = muletillas(en(c)); p = len(hh) / max(nn, 1); ok2 &= p <= u2
+        det.append(f"{nombre} ({c['id']}): " + (f"{len(hh)} en {nn} palabras" + (f" = 1 cada {round(nn / len(hh))}" if hh else "") if nn else "sin palabras transcritas"))
+    out.append(("muletillas-gancho-cierre", estado(ok2), "; ".join(det) + f" (máximo: 1 cada {round(1 / u2)})", []))
+
+    # palabras repetidas
+    toks = [(w[0], norm(w[2])) for w in P if norm(w[2])]; rep = []
+    for k in range(1, len(toks)):
+        if toks[k][1] == toks[k - 1][1] and len(toks[k][1]) > 1: rep.append(f"{toks[k][0]:.1f}s «{toks[k][1]}» dos veces seguidas")
+    v = reg["palabras-repetidas"]["umbral"]
+    saltar = -1
+    for k in range(len(toks) - 5):
+        if k <= saltar: continue
+        a = tuple(t for _, t in toks[k:k + 3])
+        for j in range(k + 3, len(toks) - 2):
+            if toks[j][0] - toks[k][0] > v["ventana_s"]: break
+            if tuple(t for _, t in toks[j:j + 3]) == a and len(" ".join(a)) > 8: rep.append(f"{toks[k][0]:.1f}s secuencia repetida «{' '.join(a)}»"); saltar = k + 2; break
+    out.append(("palabras-repetidas", estado(not rep), f"{len(rep)} candidatos a revisar", rep[:10]))
+
+    # texto gancho
+    tx = sel.get("texts", {}) or {}; ok = bool((tx.get("hookM") or "").strip()) and bool(sel.get("title"))
+    gancho = f"{(tx.get('hookM') or '').strip()} {(tx.get('hookA') or '').strip()}".strip()
+    out.append(("texto-gancho", estado(ok), f"texto «{gancho}», estilo de título: {sel.get('title')}", []))
+
+    # zona segura (mismo cálculo que checkZone del Estudio)
+    z = reg["zona-segura"]["umbral"]; top, bot = 576 * z["arriba"], 576 * z["abajo"]
+    st_sub = sel.get("sub"); subY = sel.get("subY", 1210); titleY = sel.get("titleY", 528)
+    capY = (160 if st_sub == "arco" else 260 if st_sub == "cine" else subY) * S; av = []
+    if capY < top: av.append("subtítulos arriba, bajo la barra de Reels")
+    if capY + 46 > bot: av.append("subtítulos bajan hasta el nombre de usuario y la descripción")
+    if titleY * S < top: av.append("títulos tocan la barra superior")
+    if titleY * S + 110 > bot: av.append("títulos bajan demasiado")
+    if abs(capY - titleY * S) < z["separacion_px"]: av.append("títulos y subtítulos muy cerca: se pueden encimar")
+    out.append(("zona-segura", estado(not av), f"subtítulos en y={subY}px, títulos en y={titleY}px" + (": " + "; ".join(av) if av else ""), []))
+
+    # cadencia de cortes (info)
+    det = []
+    for c in clips:
+        q = ((cortes.get("clips", {}).get(c["id"], {}) or {}).get("quitar", []))
+        piezas = len(q) + 1; det.append(f"{c['id']}: {len(q)} cortes en {c['dur']:.0f} s = uno cada {c['dur'] / piezas:.1f} s")
+    out.append(("cadencia-cortes", "info", "objetivo 1 a 2 s en tomas de cara", det))
+    # ritmo (info)
+    det = [f"{c['id']}: {len(en(c)) / (c['dur'] / 60):.0f} pal/min" for c in clips if c["dur"] > 5]
+    out.append(("ritmo-palabras", "info", f"total {len(P) / (datos['total'] / 60):.0f} pal/min", det))
+
+    if "--json" in sys.argv:
+        print(json.dumps([{"id": i, "estado": e, "detalle": d, "casos": c} for i, e, d, c in out], ensure_ascii=False, indent=1)); return
+    print(f"Reglas de edición — {slug} (solo lectura)\n")
+    for i, e, d, c in out:
+        print(f"[{e:6}] {reg[i]['nombre']}\n         {d}")
+        for x in c: print("           ·", x)
+    man = [r for r in reg.values() if r["tipo"] == "manual"]
+    print("\nPara revisar tú (no se pueden comprobar con datos):")
+    for r in man: print(" ☐", r["nombre"] + (f"  ← {r['nota']}" if r.get("nota") else ""))
+    print("\nSi algo se corrige a mano, anótalo en knowledge/correcciones.md.")
+
+main()

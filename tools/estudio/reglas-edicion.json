@@ -1,0 +1,124 @@
+{
+ "_nota": "Reglas de edición. 'auto' las comprueba tools/calidad/reglas.py; 'info' solo informa; 'manual' las revisa una persona. Los umbrales vienen de knowledge/; cambiar un umbral aquí, no en el código.",
+ "reglas": [
+  {
+   "id": "muletillas-general",
+   "nombre": "Muletillas en todo el video",
+   "tipo": "auto",
+   "origen": "knowledge/oratoria.md (punto de partida: 1 cada 18 palabras)",
+   "umbral": {
+    "max_proporcion": 0.0556,
+    "texto": "no más de 1 cada 18 palabras"
+   },
+   "nota": "Cuenta las de tools/muletillas.py: realmente, pues, simplemente, normalmente, entonces, osea, como que, digamos, la verdad, por así decirlo, ese tipo de cosas, etcétera. Es la medida de partida; la meta está abajo."
+  },
+  {
+   "id": "muletillas-gancho-cierre",
+   "nombre": "Muletillas en el gancho y el cierre",
+   "tipo": "auto",
+   "origen": "knowledge/oratoria.md (meta: 1 cada 40 palabras)",
+   "umbral": {
+    "max_proporcion": 0.025,
+    "texto": "no más de 1 cada 40 palabras en el primer y el último clip"
+   }
+  },
+  {
+   "id": "palabras-repetidas",
+   "nombre": "Tartamudeos y palabras repetidas",
+   "tipo": "auto",
+   "origen": "knowledge/no-negociables.md #4",
+   "umbral": {
+    "ventana_s": 6,
+    "n_minimo": 3,
+    "texto": "misma palabra dos veces seguidas, o una secuencia de 3 palabras repetida en menos de 6 s"
+   },
+   "nota": "Son candidatos a revisar: a veces la repetición es intencional."
+  },
+  {
+   "id": "texto-gancho",
+   "nombre": "Texto gancho en los primeros segundos",
+   "tipo": "auto",
+   "origen": "knowledge/no-negociables.md (importantes)",
+   "umbral": {
+    "texto": "el título de gancho existe, tiene texto y un estilo de título elegido"
+   }
+  },
+  {
+   "id": "zona-segura",
+   "nombre": "Zona segura de Instagram",
+   "tipo": "auto",
+   "origen": "tools/estudio/cuadro.js checkZone (9 % arriba, 74 % abajo del cuadro)",
+   "umbral": {
+    "arriba": 0.09,
+    "abajo": 0.74,
+    "separacion_px": 70,
+    "texto": "subtítulos y títulos dentro de la zona y sin encimarse"
+   }
+  },
+  {
+   "id": "cadencia-cortes",
+   "nombre": "Cadencia de cortes",
+   "tipo": "info",
+   "origen": "knowledge/no-negociables.md (importantes: cortes cada 1 a 2 s)",
+   "umbral": {
+    "objetivo_s": [
+     1,
+     2
+    ],
+    "texto": "se informa el promedio por clip; no es fallo porque los clips de pantalla del CV no se cortan así"
+   }
+  },
+  {
+   "id": "ritmo-palabras",
+   "nombre": "Ritmo de habla",
+   "tipo": "info",
+   "origen": "sin umbral en la base de conocimiento",
+   "umbral": {
+    "texto": "se informan las palabras por minuto de cada clip; no hay rango aprobado todavía"
+   }
+  },
+  {
+   "id": "cara-contenido-sin-pip",
+   "nombre": "Cara y contenido alternan a pantalla completa, sin PiP",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md #2"
+  },
+  {
+   "id": "solo-contenido-real",
+   "nombre": "Solo contenido real (capturas y grabaciones, nada inventado)",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md #1"
+  },
+  {
+   "id": "frases-completas",
+   "nombre": "Nunca cortar una frase a la mitad",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md #4"
+  },
+  {
+   "id": "audio-original",
+   "nombre": "Se mantiene el audio original",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md #5"
+  },
+  {
+   "id": "universidad-oculta",
+   "nombre": "Universidad, logo y profesores ocultos",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md #6"
+  },
+  {
+   "id": "gancho-legible",
+   "nombre": "El gancho se lee grande y claro",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md (importantes)"
+  },
+  {
+   "id": "subtitulos-1-2-palabras",
+   "nombre": "Subtítulos de una o dos palabras en caja oscura",
+   "tipo": "manual",
+   "origen": "knowledge/no-negociables.md (importantes)",
+   "nota": "Posible regla desactualizada: elegiste el estilo sobrio tech-bold (3 palabras) y rechazaste el dinámico. Confirmar si se mantiene."
+  }
+ ]
+}

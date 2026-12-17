@@ -1,0 +1,38 @@
+# CIFRAS CLAVE (medidas reales de esta sesión; no inventar otras)
+
+## Reel @sam.john.creates (referencias/samjohncreates.mp4)
+- 49,4 s, 960x720, ~95 BPM. Cortes: 42 con `hyperframes measure events` (43 tramos); una medición manual anterior dio 55.
+- Pantallas de color con texto: 9 de 43 tramos (0,1,2,3,4,8,13,30,37) tras descartar 5 falsos (interfaz/cara: ≥9 líneas de tinta).
+- "the problem": fondo #FC6100, texto #333331, ancho 75 % (el automático da 83 %: usar el manual). "with": fondo #24251E, texto #E8E8E7.
+- Letras que crecen (tramo 0, 0–0,57 s): fondo crema #EEEDE7, texto #1D1D1C; destello 2 cuadros fondo #B6B412 + texto #FA7101; 1 cuadro texto azul #264877. Ancho final 0,892; nuestra pieza 0,894 (+0,2 %), alto +4,9 %.
+- Texto detrás del sujeto "THISSSSS" (≈4,27–5,0 s): color #E0E0E0, una S cada ~0,1 s, desliza ~0,2 del ancho en ~0,5 s. Ancho 0,536 / alto_w 0,097; nuestra pieza −0,6 % / −0,6 %.
+- Destello térmico (cuadros 128–129, 2 cuadros): ámbar #FDB100 → amarillo #F2F501; texto #FB7300; persona #42017D con borde #C601CD.
+
+## Calidad / rendimiento
+- Tolerancia del ciclo de calidad: ±5 % en ancho y alto.
+- Parpadeo de subtítulos: 38 escrituras por 37 palabras en 15 s; 18–30 de 38 eran idénticas (24 en caption-clip-wipe) → arreglo a75e7a5 → 0.
+- remove-background (u2net, CoreML): 60 cuadros en 4,7 s ≈ 78 ms/cuadro; tarea completa recorte.py de 2 s ≈ 13 s. Modelo ~176 MB ya en ~/.u2net/.
+- Miniaturas: 53 imágenes ≈ 428 KB; 27 piezas marcadas "sin_miniatura" a propósito.
+- Horneado cv-v2: 132,38 s de video; 299–344 cambios de estado según selección (863 con título crece sin cambiar de código).
+
+## Reel de referencia DzV8EyqJu (referencias/ref-DzV8EyqJu.mp4)
+- 39,4 s, 720x1280, 22 MB webm grabado, toma única (0 cortes), 153 palabras ≈ 234 pal/min.
+- Estructura: gancho+rejilla de avatares 0–5 s; 1/3 ≈5–18 s; 2/3 ≈19–27 s; 3/3 ≈27–39 s. Tiempos ±0,7 s (hoja a 1,5 cuadros/s).
+
+## Curso Saraev (5C_l4yBFeq8)
+- 56:50. Capítulos: 1:58 cuatro clases; 7:22 pasos; 13:38 recrear un estilo; 23:44 iteración y gusto; 30:54 automatizar; 36:20 cómputo; 46:01 dinero; 54:30 publicar.
+- Cifras que él dice (sin verificar): 30 M de vistas en 30 días; 20–50 centavos por short en la nube; benchmark 45,8 s → 68,6 s de la edición.
+- Transcripción local: referencias/curso-saraev-transcripcion.txt (442 fragmentos, ~79 600 caracteres, subtítulos automáticos con errores).
+## Curso Cooperson (damQlMUf3Y8): 1:19; capítulos del creador: 21:15 setup, 29:11 rough cut, 33:08 audio (limitador −6 dB), 40:05 gráficos, 54:26 guardar como skill, 55:16 SFX, 1:01:45 revisiones.
+
+## Commits clave (rama ciclo-calidad)
+84e0c70 modular+catálogo en datos · a41541d analizar_reel/pantallas/sonidos · 60d3340 miniaturas · 0b09c05 miniaturas CV/Cierre · 9cb4910/de94846 pestaña Sonido · e8b23ed guarda de tiempo · a75e7a5 anti-parpadeo (arreglo real) · b46750c prueba parpadeo · cbf621e/d064fbb letras que crecen · 0f42e5f texto detrás + recorte · 302ca84 regla del flujo · d6206b2 regla de miniaturas · ad815b8 destello térmico · 2ae256b grabar_referencia.
+
+## Fase 1 — resultado del comprobador sobre cv-v2 (solo lectura, 2026-12-17)
+- Muletillas: 9 en 326 palabras = 1 cada 36 (límite de partida 1 cada 18: ok). Gancho: 0 en 31 palabras (ok). Cierre: sin palabras transcritas (3 s).
+- Palabras repetidas: 3 candidatos («se ve muy» 24,4 s; «en la parte» 71,1 s; «que tipo de» 89,0 s).
+- Zona segura: AVISO real, subtítulos en y=1300 px (capY 390 + 46 > 426,2 = 74 % de 576). Coincide con el "⚠ 1 fuera de zona" del Estudio, que antes no se explicaba.
+- Cadencia de cortes: gancho 1 cada 4,1 s; formato-canva 9,2 s; recorrido-cv 13,4 s (objetivo 1–2 s, informativo).
+- Ritmo: 148 pal/min en total (153 / 157 / 150 por clip). Referencia del reel DzV8EyqJu: 234 pal/min.
+- Umbrales: muletillas 1/18 (general) y 1/40 (gancho y cierre); zona 9 %–74 % del alto; separación mínima título–subtítulo 70 px de vista previa.
+
