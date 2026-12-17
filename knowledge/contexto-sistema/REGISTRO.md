@@ -30,3 +30,4 @@
 
 2026-12-17 · revisiones-tiempo unida a main (3b242ce). Leída por transcripción pública (sin descargar) la de Jad M.H «Ronin Editor» (9Vp5TUE1v5s); resumen y 8 ideas comparadas en CONTEXTO. No se instaló la app. Rama investigacion-jad (solo documentación).
 2026-12-17 · Con su OK: unidas a main investigacion-jad, agy-guia-comandos (con corrección de la fila de la suite) y agy-indice-knowledge. Orca: repo registrado; agy 1.5.32 instalado; orquestación probada con worker-start (Orca despertó solo al terminar). Contrato en knowledge/orquestacion.md.
+2026-12-17 · Etapa 1 (barra de edición) en rama barra-edicion: tools/estudio/linea.js (arrastrar, imán a palabra con Alt para quitarlo, etiqueta tiempo/clip/palabra, zoom con tope 15 000 px, fotograma , .). Hecha por Claude (no delegada: toca el núcleo del Estudio). Suite 18/18; huella cv-v2 sin cambio. No probada en Safari; asume 30 fps. Pendiente: cortes sobre la barra y deshacer cortes (etapa 1B).

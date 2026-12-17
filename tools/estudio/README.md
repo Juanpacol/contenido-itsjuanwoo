@@ -107,6 +107,13 @@ Categoría `recurso` del catálogo, pestaña Efectos → "Recursos recomendados"
 ## Mis recetas (el preset de tu gusto)
 Cuando un video queda como te gusta, guardas su **estilo** (piezas elegidas y sus ajustes; no los textos ni las palabras) para que el siguiente parta de ahí: `python3 tools/receta_propia.py guardar <slug> "<nombre>" ["nota"]`. Solo lee la selección del video; no cambia ni hornea nada. Se guardan en `tools/estudio/recetas-propias.json` y aparecen en **Recetas → Mis recetas**: «Aplicar todo» o por grupos (subtítulos, títulos, transiciones, efectos, sonidos, cierre, ajustes finos). Solo se aplican al pulsar; nunca tocan los textos de tu video. También: `listar`, `borrar <id>` y `validar` (la suite lo comprueba). Si una receta usa una pieza que ya no existe en el catálogo, `validar` lo dice.
 
+## Barra de edición (línea de tiempo)
+- **Arrastra** sobre la barra para recorrer el video (antes solo había clic). El cursor se **pega al inicio de la palabra más cercana** (a menos de 8 px); mantén **Alt** para no pegarse.
+- Al pasar el mouse sale una etiqueta con el **tiempo, el clip y la palabra** (⌖ = pegado a una palabra).
+- **Zoom:** botones － ＋ y «Ver todo», o **Ctrl + rueda** sobre la barra; la vista sigue al cursor al reproducir.
+- **Un fotograma:** botones ‹ 1f / 1f › o teclas **,** y **.** (se asumen 30 fps).
+El zoom máximo se limita para que el canvas no pase de ~15 000 px (límite de Safari). Vive en `tools/estudio/linea.js`, cargado desde `cortes.js` y fuera de la huella: no pide rehornear.
+
 ## Arrastrar y soltar archivos al Estudio
 Arrastra archivos sobre la página (o pulsa **＋ Subir** arriba, o pega una captura con Ctrl+V) y aparecen tres zonas; el destino lo eliges tú, nunca se adivina:
 - **Toma de este video** (.mov .mp4 .m4v, hasta 3 GB): se copia a `assets/clips/`, se transcribe con el Whisper local y se agrega a la línea de tiempo (`tools/ingestar_toma.py`); al terminar sale un botón «Recargar para ver la toma». Una a la vez.

@@ -190,6 +190,23 @@ def main():
         if srv2: srv2.terminate()
         time.sleep(0.3); shutil.rmtree(d2, ignore_errors=True)
         for f in glob.glob("referencias/zz-suite-*"): os.remove(f)
+    # 2h) barra de edición: imán a palabras, arrastre, etiqueta, zoom y fotograma con eventos simulados en Chrome
+    srv3, d3 = None, "videos/zz-suite-linea"
+    try:
+        import shutil
+        shutil.rmtree(d3, ignore_errors=True); os.makedirs(d3)
+        for n, o in (("server.py", "../../tools/estudio/server.py"), ("estudio.html", "../../tools/estudio/estudio.html")): os.symlink(o, f"{d3}/{n}")
+        with tempfile.TemporaryDirectory() as td:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=10:size=320x568:rate=30", "-f", "lavfi", "-i", "sine=frequency=440:duration=10", "-c:v", "libx264", "-c:a", "aac", "-shortest", f"{td}/l.mp4"], check=True)
+            subprocess.run([sys.executable, "tools/ingestar_toma.py", d3, f"{td}/l.mp4", "--nombre", "prueba", "--sin-transcribir"], capture_output=True, text=True, check=True)
+        dd = json.load(open(f"{d3}/estudio-data.json")); dd["words"] = [[2.0, 2.4, "hola"], [2.5, 2.9, "mundo"], [6.0, 6.5, "adiós"]]; json.dump(dd, open(f"{d3}/estudio-data.json", "w"))
+        pl = puerto_libre(); srv3 = subprocess.Popen([sys.executable, "server.py", str(pl)], cwd=d3, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
+        r = subprocess.run(["node", "tools/calidad/linea.mjs", str(pl)], capture_output=True, text=True, timeout=120)
+        registrar("barra de edición: imán a palabras, arrastre, etiqueta, zoom y fotograma", r.returncode == 0, (r.stdout or r.stderr)[-170:] if r.returncode else "")
+    except Exception as e: registrar("barra de edición", False, str(e)[:110])
+    finally:
+        if srv3: srv3.terminate()
+        time.sleep(0.3); shutil.rmtree(d3, ignore_errors=True)
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):

@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const MODULOS = (root) => {
   const dir = join(root, "tools/estudio");
-  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".js") && !["panel.js", "cortes.js", "hornear.js", "subir.js"].includes(f)).sort().map((f) => `tools/estudio/${f}`) : [];
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".js") && !["panel.js", "cortes.js", "hornear.js", "subir.js", "linea.js"].includes(f)).sort().map((f) => `tools/estudio/${f}`) : [];
 };
 
 export const ENTRADAS = (slug, root = process.cwd()) => [
