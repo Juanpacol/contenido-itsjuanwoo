@@ -75,6 +75,40 @@ def main():
         solo_lee = (hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "") == h0
         registrar("propuesta de cortes: tartamudeo, toma repetida, texto normal, lo ya cortado y solo-lectura", all([tart, toma, normal, ya, solo_lee]), "" if all([tart, toma, normal, ya, solo_lee]) else f"tartamudeo {tart}, toma {toma}, normal {normal}, ya-cortado {ya}, solo-lee {solo_lee}")
     except Exception as e: registrar("propuesta de cortes", False, str(e)[:100])
+    # 2d) medidor de audio: cifras correctas con señales de nivel conocido y propuesta sin tocar el audio
+    try:
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("am", "tools/audio_medir.py"); am = importlib.util.module_from_spec(sp); sp.loader.exec_module(am)
+        with tempfile.TemporaryDirectory() as td:
+            def gen(nombre, *args):
+                subprocess.run(["ffmpeg", "-v", "error", "-y", *args, "-c:a", "pcm_s16le", f"{td}/{nombre}.wav"], check=True)
+            gen("fuerte", "-f", "lavfi", "-i", "sine=frequency=1000:duration=6", "-af", "volume=12.06dB")
+            gen("bajo", "-f", "lavfi", "-i", "sine=frequency=1000:duration=6", "-af", "volume=-20dB")
+            gen("recorte", "-f", "lavfi", "-i", "sine=frequency=1000:duration=6", "-af", "volume=30dB")
+            gen("ruido", "-f", "lavfi", "-i", "anoisesrc=d=6:c=white:a=0.004")
+            gen("voz", "-f", "lavfi", "-i", "sine=frequency=800:duration=6", "-f", "lavfi", "-i", "anoisesrc=d=6:c=white:a=0.004", "-filter_complex", "[0]volume=-2dB,volume='if(lt(mod(t,1),0.5),1,0)':eval=frame[v];[v][1]amix=inputs=2:normalize=0")
+            gen("silencio", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "3")
+            M = {n: am.medir(f"{td}/{n}.wav") for n in ("fuerte", "bajo", "recorte", "ruido", "voz", "silencio")}; C = am.CFG0
+            av = lambda n: " ".join(am.veredicto(M[n], C))
+            checks = {"sonoridad de un tono a −6 dB ≈ −9,1 LUFS y pico −6": abs(M["fuerte"]["lufs"] + 9.07) < 0.5 and abs(M["fuerte"]["pico_real_dbtp"] + 6.0) < 0.4 and "muy fuerte" in av("fuerte"),
+                      "tono bajo: −41 LUFS, aviso y ganancia ≈ +25 dB": abs(M["bajo"]["lufs"] + 41.1) < 0.5 and "muy bajo" in av("bajo") and abs(am.propuesta(M["bajo"], C)["ganancia_db"] - 25.1) < 0.7,
+                      "señal recortada se marca": "recorte" in av("recorte"),
+                      "piso de ruido de la mezcla ≈ el del ruido solo (±3 dB) y relación ≥ 25 dB": M["voz"]["ruido_dbfs"] is not None and abs(M["voz"]["ruido_dbfs"] - M["ruido"]["voz_dbfs"]) <= 3 and M["voz"]["relacion_db"] >= 25,
+                      "señal continua no inventa un ruido de fondo": M["fuerte"]["ruido_dbfs"] is None,
+                      "un clip en silencio total no rompe el medidor y se avisa": bool(M["silencio"].get("silencio")) and "silencio" in av("silencio")}
+            malos = [k for k, v in checks.items() if not v]
+            registrar("medidor de audio: sonoridad, pico, recorte y ruido con señales de nivel conocido", not malos, "; ".join(malos)[:150])
+        if os.path.isdir("videos/prueba-sistema/assets/clips-cortados") or os.path.isdir("videos/prueba-sistema/assets/clips"):
+            import hashlib
+            fs = am.clips_de("prueba-sistema"); h0 = [hashlib.sha256(open(f, "rb").read()).hexdigest() for f in fs]
+            subprocess.run(["rm", "-rf", "videos/prueba-sistema/audio-pulido"])
+            rc, out = ejecutar([sys.executable, "tools/audio_medir.py", "prueba-sistema", "--json"]); sin_copia = not os.path.exists("videos/prueba-sistema/audio-pulido")
+            rc2, out2 = ejecutar([sys.executable, "tools/audio_medir.py", "prueba-sistema", "--copia-prueba", "--json"])
+            wavs = glob.glob("videos/prueba-sistema/audio-pulido/*.wav"); lu = am.medir(wavs[0])["lufs"] if wavs else None
+            h1 = [hashlib.sha256(open(f, "rb").read()).hexdigest() for f in fs]
+            ok2 = rc == 0 and rc2 == 0 and sin_copia and wavs and lu is not None and abs(lu + 16.0) < 3.0 and h0 == h1
+            registrar("audio: medir no escribe nada, la copia de prueba llega a ≈ −16 LUFS y el clip original queda intacto", bool(ok2), "" if ok2 else f"copia={bool(wavs)}, LUFS copia={lu}, clip intacto={h0 == h1}")
+    except Exception as e: registrar("medidor de audio", False, str(e)[:110])
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):
