@@ -42,7 +42,16 @@
   "tf2": "#F2F501",
   "ttx": "#FB7300",
   "tsil": "#42017D",
-  "trim": "#C601CD"
+  "trim": "#C601CD",
+  "fam1": "Inter",
+  "peso1": 600,
+  "esc1": 1,
+  "col1": "#ffffff",
+  "fam2": "Instrument Serif",
+  "est2": "italic",
+  "peso2": 400,
+  "esc2": 1,
+  "col2": "var(--kw)"
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",

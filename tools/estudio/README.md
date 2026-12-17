@@ -93,3 +93,10 @@ Pieza `Títulos > Texto detrás de ti`. Para que el texto pase detrás de tu cue
 ## Tiempos de cada etapa del video
 `./tools/video.sh` mide solo cuánto tarda cada etapa (cortes, sincronizar, hornear, armar y validar, render) y lo guarda en `videos/<slug>/render/tiempos.json` (últimas 50 corridas, con la razón entre el tiempo total y la duración del video). No cambia nada del video y nunca lo hace fallar. Para leer lo acumulado: `python3 tools/tiempos.py <slug> resumen` (mediana, mínimo y máximo por etapa). Las mediciones se acumulan cuando se renderiza de verdad; no hay que correr nada extra.
 
+
+## Laboratorio de variantes (Mis estilos)
+Para elegir un estilo propio en vez de copiar el de un referente: generar muchas variantes de una pieza y escoger. Todo local y sin tocar ningún video.
+1. `node tools/laboratorio/variantes.mjs <puerto> dos-lineas --n 12` dibuja la pieza con combinaciones de tipografías × paletas (las de `tools/laboratorio/ejes.json`, solo tipografías de `assets/fonts` y colores de la marca). La casilla 0 es siempre el original.
+2. `python3 tools/laboratorio/hoja.py dos-lineas` arma la hoja numerada `referencias/laboratorio/title-dos-lineas/hoja.png`.
+3. `python3 tools/laboratorio/elegir.py dos-lineas <número> "<nombre>"` la guarda en `tools/estudio/estilos-propios.json`. En Títulos aparece como botón **★ nombre** junto a los ajustes de la pieza, con **Volver al original**. Solo se aplica al video cuando se pulsa.
+Para que otra pieza entre al laboratorio: que lea sus tipografías y colores de `TL()` (valores en `catalogo.json`, vacío = aspecto actual), y agregar su entrada en `ejes.json`. Hoy solo `dos-lineas` está conectada. `node tools/calidad/evaluar.mjs <puerto> <archivo.js>` evalúa una prueba dentro del Estudio sin tocar selecciones.

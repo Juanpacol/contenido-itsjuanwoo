@@ -47,3 +47,9 @@
 - Hallazgo: las capturas heredaban la selección guardada del video (con trans=corte-color salía una pantalla roja entera). Arreglado partiendo de DEF.
 - Fallo intermitente conocido: la página del Estudio a veces carga lenta y la captura falla; comparar.py reintenta 3 veces.
 
+## Fase 4 — laboratorio (primer tramo)
+- Aspecto por defecto de dos-lineas tras parametrizarla: diferencia 0,0 por píxel contra la miniatura anterior (360x218).
+- 56 combinaciones = 14 pares de tipografías × 4 paletas; salto 11 (coprimo con 56) reparte 11 variantes + el original = 12 casillas. Con salto 7 repetiría (56 es múltiplo de 7): la comprobación del propio script lo detectó.
+- Prueba de punta a punta (elegir → botón ★ → aplica → Volver al original): tlf aplicado con 9 claves, tlf final {} ; entrada de prueba borrada; selección de cv-v2 idéntica.
+- Tipografías disponibles: Inter, Instrument Serif (normal e itálica), Archivo Black, Yellowtail, Caveat, Montserrat Black, JetBrains Mono (todas con @font-face en Estudio y render).
+

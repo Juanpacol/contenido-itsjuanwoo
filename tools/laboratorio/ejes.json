@@ -1,0 +1,33 @@
+{
+ "_nota": "Ejes de variación del laboratorio. Cada pieza lista las combinaciones que se pueden probar. Solo tipografías que ya tenemos en assets/fonts y colores de la marca. Un 'par' y una 'paleta' son conjuntos de valores del Estudio (los mismos nombres que usa la pieza en tools/estudio/catalogo.json).",
+ "dos-lineas": {
+  "cat": "title",
+  "momento": {"segundo": 14.07, "nota": "texto ya escrito del título 2 (T.a 12,47 s + 1,6 s)"},
+  "recorte": [0.07, 0.34],
+  "textos": {"t2k": "", "t2m": "SIN FORMATO", "t2a": "Canva"},
+  "ejes": {
+   "pares": [
+    {"nombre": "Inter + Instrument Serif cursiva", "fam1": "Inter", "peso1": 600, "esc1": 1, "fam2": "Instrument Serif", "est2": "italic", "peso2": 400, "esc2": 1},
+    {"nombre": "Inter + Instrument Serif", "fam1": "Inter", "peso1": 600, "esc1": 1, "fam2": "Instrument Serif", "est2": "normal", "peso2": 400, "esc2": 1},
+    {"nombre": "Inter + Yellowtail", "fam1": "Inter", "peso1": 600, "esc1": 1, "fam2": "Yellowtail", "est2": "normal", "peso2": 400, "esc2": 1.05},
+    {"nombre": "Inter + Caveat", "fam1": "Inter", "peso1": 600, "esc1": 1, "fam2": "Caveat", "est2": "normal", "peso2": 400, "esc2": 1.2},
+    {"nombre": "Inter + Inter cursiva", "fam1": "Inter", "peso1": 600, "esc1": 1, "fam2": "Inter", "est2": "italic", "peso2": 800, "esc2": 0.9},
+    {"nombre": "Montserrat + Instrument Serif cursiva", "fam1": "Montserrat", "peso1": 900, "esc1": 0.8, "fam2": "Instrument Serif", "est2": "italic", "peso2": 400, "esc2": 1},
+    {"nombre": "Montserrat + Yellowtail", "fam1": "Montserrat", "peso1": 900, "esc1": 0.8, "fam2": "Yellowtail", "est2": "normal", "peso2": 400, "esc2": 1.05},
+    {"nombre": "Montserrat + Caveat", "fam1": "Montserrat", "peso1": 900, "esc1": 0.8, "fam2": "Caveat", "est2": "normal", "peso2": 400, "esc2": 1.2},
+    {"nombre": "Archivo Black + Instrument Serif cursiva", "fam1": "Archivo Black", "peso1": 400, "esc1": 0.9, "fam2": "Instrument Serif", "est2": "italic", "peso2": 400, "esc2": 1},
+    {"nombre": "Archivo Black + Yellowtail", "fam1": "Archivo Black", "peso1": 400, "esc1": 0.9, "fam2": "Yellowtail", "est2": "normal", "peso2": 400, "esc2": 1.05},
+    {"nombre": "Archivo Black + Inter cursiva", "fam1": "Archivo Black", "peso1": 400, "esc1": 0.9, "fam2": "Inter", "est2": "italic", "peso2": 800, "esc2": 0.9},
+    {"nombre": "JetBrains Mono + Instrument Serif cursiva", "fam1": "JetBrains Mono", "peso1": 700, "esc1": 0.85, "fam2": "Instrument Serif", "est2": "italic", "peso2": 400, "esc2": 1},
+    {"nombre": "JetBrains Mono + Yellowtail", "fam1": "JetBrains Mono", "peso1": 700, "esc1": 0.85, "fam2": "Yellowtail", "est2": "normal", "peso2": 400, "esc2": 1.05},
+    {"nombre": "JetBrains Mono + Caveat", "fam1": "JetBrains Mono", "peso1": 700, "esc1": 0.85, "fam2": "Caveat", "est2": "normal", "peso2": 400, "esc2": 1.2}
+   ],
+   "paletas": [
+    {"nombre": "blanco + amarillo", "col1": "#FFFFFF", "col2": "#FFE14D"},
+    {"nombre": "blanco + rojo", "col1": "#FFFFFF", "col2": "#E11D2E"},
+    {"nombre": "amarillo + blanco", "col1": "#FFE14D", "col2": "#FFFFFF"},
+    {"nombre": "blanco + blanco", "col1": "#FFFFFF", "col2": "#FFFFFF"}
+   ]
+  }
+ }
+}
