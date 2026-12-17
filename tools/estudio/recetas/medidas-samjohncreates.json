@@ -127,5 +127,31 @@
    "el destello final a los 0,567 s que lleva al siguiente tramo",
    "alineación: el reel pone cada línea pegada al margen izquierdo y nosotros las centramos"
   ]
+ },
+ "texto_detras_del_sujeto": {
+  "fuente": "tramo 4–5 (4,27–5,0 s) cuadro a cuadro a 30 fps, ampliado a mano para ver el solape con el cuello",
+  "texto": "THISSSSS (THIS y la S se repite)",
+  "color": "#E0E0E0",
+  "sombra": "gris suave + sombra difusa",
+  "fuente_letra": "grotesca negra y cursiva (aprox. Inter 900 cursiva con escala vertical 1,13)",
+  "secuencia": {
+   "destello_termico": "0,17 s (2 cuadros): fondo amarillo/naranja, persona en falsa color morado, 'THIS' naranja con marco de visor",
+   "letras": "una S nueva cada ~0,1 s (3 cuadros)",
+   "movimiento": "toda la palabra se desliza a la izquierda ~0,2 del ancho en ~0,5 s",
+   "linea": "punteada blanca cruzando el 74 % de la altura del texto, de borde a borde",
+   "despues": "destello térmico naranja que lleva al tramo 5 (silueta naranja)"
+  },
+  "medidas": {
+   "ancho_relativo": 0.536,
+   "alto_relativo_al_ancho": 0.097
+  },
+  "implementado": "pieza Títulos > 'Texto detrás de ti' (tamaño, color, letras que se repiten, deslizamiento, línea punteada) y capa de recorte de la persona (tools/recorte.py) para que pase detrás",
+  "no_implementado": [
+   "destello térmico amarillo/morado de 2 cuadros (el efecto de falsa color sobre la persona)",
+   "marco de visor con mira durante el destello",
+   "la tipografía exacta: el reel usa una grotesca más condensada; aproximada con escala vertical",
+   "la curva exacta del deslizamiento (no medí con measure curve)"
+  ],
+  "limite_del_recorte": "modelo u2net: bordes limpios en pelo y gafas, pequeño halo cerca de la oreja; no prueba con manos moviéndose rápido ni varias personas"
  }
 }

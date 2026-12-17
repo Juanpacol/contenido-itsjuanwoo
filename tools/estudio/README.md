@@ -84,3 +84,8 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 ## Miniaturas de las opciones
 `node tools/calidad/miniaturas.mjs <puerto> [title sub trans cv cta]` (con `videos/<slug>/server.py <puerto>` corriendo) dibuja cada pieza sobre gris neutro y guarda `tools/estudio/miniaturas/<categoria>-<id>.jpg`. El panel las muestra solo si existen (`onerror` las quita). Las transiciones que no son de pantalla completa no tienen cuadro fijo y no llevan miniatura. Regenerar al cambiar una pieza. Ni las miniaturas ni su CSS (vive en `panel.js`) cuentan en la huella del horneado.
 Sin miniatura a propósito: Sobre ti (push-in, viñeta, vibración), tarjetas, stickers y las transiciones de movimiento; una imagen fija no los distingue.
+
+## Texto detrás de ti (recorte de la persona)
+Pieza `Títulos > Texto detrás de ti`. Para que el texto pase detrás de tu cuerpo hace falta un recorte del tramo:
+`python3 tools/recorte.py <slug> --desde 21.0 --hasta 23.0` (segundos de la línea de tiempo del Estudio, dentro de un solo clip). Usa `hyperframes remove-background` con el modelo local u2net; deja `videos/<slug>/recortes/<id>/NNNN.png` y `recortes/index.json`. Después, hornear de nuevo (el índice cuenta en la huella). El Estudio dibuja el recorte encima del título solo cuando el título activo es "Texto detrás de ti"; el horneado lo guarda como capa `rec` y `armar_render.py` lo copia a `assets/recortes/`. Sin recorte, el texto se ve por delante.
+

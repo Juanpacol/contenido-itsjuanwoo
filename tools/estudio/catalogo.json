@@ -32,7 +32,11 @@
   "dfondo": "#B6B412",
   "dtexto": "#FA7101",
   "dazul": "#264877",
-  "estira": 0
+  "estira": 0,
+  "dvel": 10,
+  "desl": 0,
+  "linea": 0,
+  "dcol": "#E0E0E0"
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -551,6 +555,73 @@
     "nombre": "Prisma",
     "desc": "Franjas rojo/azul.",
     "extra": 0
+   },
+   {
+    "id": "texto-detras",
+    "nombre": "Texto detrás de ti",
+    "desc": "Palabra grande en cursiva gruesa gris claro con sombra: una letra nueva cada 0,1 s, la última se repite (THISSSS) y se desliza a la izquierda. Con un recorte tuyo (tools/recorte.py) pasa detrás de tu cuerpo. (de @sam.john.creates)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Texto detrás de ti",
+     "controles": [
+      [
+       "dvel",
+       "Velocidad",
+       4,
+       24,
+       1,
+       " letras/s"
+      ],
+      [
+       "estira",
+       "Letras finales repetidas",
+       0,
+       10,
+       1,
+       ""
+      ],
+      [
+       "canc",
+       "Ancho que llena",
+       0.3,
+       1,
+       0.01,
+       ""
+      ],
+      [
+       "desl",
+       "Deslizamiento a la izquierda",
+       0,
+       300,
+       5,
+       "px"
+      ],
+      [
+       "linea",
+       "Línea punteada (0 = no, 1 = sí)",
+       0,
+       1,
+       1,
+       ""
+      ],
+      [
+       "dcol",
+       "Color",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Como @sam.john.creates",
+      "valores": {
+       "dvel": 10,
+       "estira": 4,
+       "canc": 0.54,
+       "desl": 80,
+       "linea": 1,
+       "dcol": "#E0E0E0"
+      }
+     }
+    }
    }
   ],
   "trans": [

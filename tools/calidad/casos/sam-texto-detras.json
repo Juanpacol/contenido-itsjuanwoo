@@ -1,0 +1,37 @@
+{
+ "descripcion": "Texto detrás de ti: 'THISSSSS' en @sam.john.creates (sin recorte: mide tamaño y color) (sin la línea punteada, que también es clara y ensancharía la caja)",
+ "referencia": {
+  "video": "referencias/samjohncreates.mp4",
+  "t": 4.7,
+  "caja": [
+   0.24,
+   0.4,
+   0.8,
+   0.57
+  ],
+  "color": "claro"
+ },
+ "nuestro": {
+  "color": "claro"
+ },
+ "estado": {
+  "title": "texto-detras",
+  "stk": "ninguno"
+ },
+ "texts": {
+  "t2k": "",
+  "t2m": "THIS",
+  "t2a": ""
+ },
+ "tlf": {
+  "dvel": 10,
+  "estira": 4,
+  "canc": 0.54,
+  "desl": 80,
+  "linea": 0,
+  "dcol": "#E0E0E0"
+ },
+ "palabras": [],
+ "t": 13.6,
+ "fondoNeutro": true
+}

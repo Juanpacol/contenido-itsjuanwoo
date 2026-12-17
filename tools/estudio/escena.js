@@ -36,3 +36,5 @@ function rebuild(){applyPal();
  TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
  MARKS=[...new Set([0,...CLIPS.map(c=>c.start),...TITLES.map(t=>t.a),...CVW.map(w=>w.a)])].sort((a,b)=>a-b);
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
+// recortes de persona (tools/recorte.py): ventanas con PNG transparentes para que el texto pase detrás; si no hay carpeta, no pasa nada
+let REC=[],lastRec="";fetch("recortes/index.json").then(r=>r.ok?r.json():[]).then(x=>{REC=x;REC.forEach(w=>{w.img=[];for(let k=1;k<=w.n;k++){const im=new Image();im.src=`${w.dir}/${String(k).padStart(4,"0")}.png`;w.img.push(im)}})}).catch(()=>{});
