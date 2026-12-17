@@ -36,3 +36,8 @@
 - Ritmo: 148 pal/min en total (153 / 157 / 150 por clip). Referencia del reel DzV8EyqJu: 234 pal/min.
 - Umbrales: muletillas 1/18 (general) y 1/40 (gancho y cierre); zona 9 %–74 % del alto; separación mínima título–subtítulo 70 px de vista previa.
 
+## Fase 2 — medición de tiempos
+- Sin cifras reales todavía: video.sh aún no ha corrido con el medidor (cv-v2 no se hornea sin su orden). Primera línea real: la próxima vez que pida render.
+- Prueba de juguete (carpeta temporal): 3 corridas (con render, sin render, con fallo) → se guardan las 3; el fallo conserva código 1; sin procesos colgados.
+- Se guardan las últimas 50 corridas; razón = tiempo total / duración del video (cv-v2 dura 132,38 s).
+

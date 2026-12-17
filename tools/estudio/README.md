@@ -90,3 +90,6 @@ Sin miniatura a propósito: Sobre ti (push-in, viñeta, vibración), tarjetas, s
 Pieza `Títulos > Texto detrás de ti`. Para que el texto pase detrás de tu cuerpo hace falta un recorte del tramo:
 `python3 tools/recorte.py <slug> --desde 21.0 --hasta 23.0` (segundos de la línea de tiempo del Estudio, dentro de un solo clip). Usa `hyperframes remove-background` con el modelo local u2net; deja `videos/<slug>/recortes/<id>/NNNN.png` y `recortes/index.json`. Después, hornear de nuevo (el índice cuenta en la huella). El Estudio dibuja el recorte encima del título solo cuando el título activo es "Texto detrás de ti"; el horneado lo guarda como capa `rec` y `armar_render.py` lo copia a `assets/recortes/`. Sin recorte, el texto se ve por delante.
 
+## Tiempos de cada etapa del video
+`./tools/video.sh` mide solo cuánto tarda cada etapa (cortes, sincronizar, hornear, armar y validar, render) y lo guarda en `videos/<slug>/render/tiempos.json` (últimas 50 corridas, con la razón entre el tiempo total y la duración del video). No cambia nada del video y nunca lo hace fallar. Para leer lo acumulado: `python3 tools/tiempos.py <slug> resumen` (mediana, mínimo y máximo por etapa). Las mediciones se acumulan cuando se renderiza de verdad; no hay que correr nada extra.
+

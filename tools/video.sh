@@ -23,7 +23,16 @@ done
 B="videos/$slug"
 [ -d "$B" ] || { echo "No existe $B"; exit 1; }
 
+# Medición de tiempos por etapa (tools/tiempos.py): nunca hace fallar el video. Resumen acumulado: python3 tools/tiempos.py <slug> resumen
+python3 tools/tiempos.py "$slug" inicio "$SIN_RENDER"
+marca() { python3 tools/tiempos.py "$slug" etapa "$*"; }
+SRV=""
+trap 'rc=$?; [ -n "$SRV" ] && kill $SRV 2>/dev/null; python3 tools/tiempos.py "$slug" fin $rc' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
 echo "== 1/5 Cortes"
+marca cortes
 D="$B/estudio-data-cortado.json"
 if [ -f "$B/cortes.json" ] && { [ ! -f "$D" ] || [ "$B/cortes.json" -nt "$D" ] || [ "$B/estudio-data.json" -nt "$D" ]; }; then
   [ -f "$D" ] && cp "$D" "$D.antes" && echo "Copia de las palabras anteriores en $D.antes"
@@ -39,18 +48,20 @@ else
 fi
 
 echo "== 2/5 Sincronizar clips"
+marca sincronizar
 python3 tools/sincronizar.py "$slug"
 
 echo "== 3/5 Hornear"
+marca hornear
 PORT=$(python3 -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
 python3 "$B/server.py" "$PORT" >/dev/null 2>&1 &
 SRV=$!
-trap 'kill $SRV 2>/dev/null' EXIT INT TERM
 i=0; until curl -s -o /dev/null "http://127.0.0.1:$PORT/estudio.html"; do i=$((i+1)); [ $i -gt 50 ] && { echo "El servidor no arrancó."; exit 1; }; sleep 0.1; done
 node tools/hornear.mjs "$slug" "$PORT"
-kill $SRV 2>/dev/null; wait $SRV 2>/dev/null || true; trap - EXIT INT TERM
+kill $SRV 2>/dev/null; wait $SRV 2>/dev/null || true; SRV=""
 
 echo "== 4/5 Armar y validar"
+marca armar y validar
 python3 tools/armar_render.py "$slug" | tail -1
 python3 tools/validar.py "$slug"
 CHK=$(cd "$B/render" && npx --yes hyperframes check 2>&1 | grep -E "[0-9]+ error\(s\)" | tail -1)
@@ -60,6 +71,7 @@ case "$CHK" in *" 0 error(s)"*|"0 error(s)"*) ;; *) echo "hyperframes check enco
 [ "$SIN_RENDER" = 1 ] && { echo "Listo sin render (--sin-render)."; exit 0; }
 
 echo "== 5/5 Render"
+marca render
 mkdir -p "$B/render/renders"
 if [ -z "$OUT" ]; then
   n=1; while ls "$B/render/renders/${slug}_borrador$n".mp4 >/dev/null 2>&1; do n=$((n+1)); done

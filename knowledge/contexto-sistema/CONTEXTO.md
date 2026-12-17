@@ -1,5 +1,5 @@
 # CONTEXTO (leer primero) — sistema de edición itsjuanwoo
-Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = `ciclo-calidad` = 2ae256b (unión directa hecha el 2026-12-17, subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = 5ea46b5 (Fase 0 y Fase 1 unidas, subida a origin; antes 2ae256b). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
 
 ## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
 1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
@@ -19,7 +19,7 @@ Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = `ciclo-calidad` 
 ## Plan acordado (distribución, una fase por sesión, rama propia, solo catálogo/herramientas)
 - Fase 0: unir `ciclo-calidad` a `main`: HECHA (2026-12-17, fast-forward de 21 commits, sin conflictos).
 - Fase 1: reglas de edición comprobables: HECHA en rama `fase1-reglas-edicion` (pendiente de unir a main). Archivos: knowledge/reglas-edicion.md, knowledge/correcciones.md, tools/estudio/reglas-edicion.json, tools/calidad/reglas.py (solo lee). Umbrales tomados de knowledge/ (oratoria.md, no-negociables.md) y de checkZone del Estudio.
-- Fase 2: medir tiempos de cada etapa de tools/video.sh (instrumentar; datos solo cuando él pida render real).
+- Fase 2: medir tiempos de cada etapa de tools/video.sh: HECHA en rama `fase2-tiempos` (pendiente de unir a main). tools/tiempos.py + 14 líneas en video.sh; datos en videos/<slug>/render/tiempos.json (se acumulan solos cuando él pida render real). NO probado de punta a punta (hornear su video está vetado); probado con un guion de juguete que copia el patrón de trampas.
 - Fase 3: superposición contra el reel en tools/calidad/comparar.py (mezcla 50 % + mapa de diferencias).
 - Fase 4: laboratorio de variantes (tools/laboratorio/, tools/estudio/estilos-propios.json); empezar con títulos.
 - Fase 5: plantillas de estructura y disparadores por palabra (tools/estudio/plantillas/).
