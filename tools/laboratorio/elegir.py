@@ -15,7 +15,7 @@ def main():
     datos = json.load(open(os.path.join(base, "variantes.json")))
     v = next((x for x in datos["variantes"] if x["id"] == num), None)
     if not v: sys.exit(f"No existe la variante {num}.")
-    if not v["tlf"]: sys.exit("La variante 0 es el original: no hay nada que guardar.")
+    if num == 0: sys.exit("La variante 0 es el original: no hay nada que guardar.")
     if any(("'" in str(x) or '"' in str(x)) for x in v["tlf"].values()): sys.exit("Un valor trae comillas y rompería el botón del Estudio.")
     ident = re.sub(r"[^a-z0-9]+", "-", "".join(c for c in unicodedata.normalize("NFD", nombre.lower()) if unicodedata.category(c) != "Mn")).strip("-")
     p = os.path.join(RAIZ, "tools/estudio/estilos-propios.json")

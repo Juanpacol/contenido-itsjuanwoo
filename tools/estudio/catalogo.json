@@ -51,7 +51,11 @@
   "est2": "italic",
   "peso2": 400,
   "esc2": 1,
-  "col2": "var(--kw)"
+  "col2": "var(--kw)",
+  "famT": "Inter",
+  "pesoT": 0,
+  "estT": "",
+  "escT": 1
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",

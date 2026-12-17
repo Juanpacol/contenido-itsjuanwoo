@@ -18,11 +18,12 @@ if (!port || !E) { console.error("Uso: node tools/laboratorio/variantes.mjs <pue
 // combinaciones: todas las parejas par × paleta, repartidas con un salto fijo
 const todas = []; for (const pa of E.ejes.paletas) for (const par of E.ejes.pares) todas.push({ par, pa });
 const gcd = (a, b) => b ? gcd(b, a % b) : a; if (gcd(PASO, todas.length) !== 1) { console.error(`--paso ${PASO} no es coprimo con ${todas.length} combinaciones: repetiría variantes. Prueba otro (ej. 11, 13, 17).`); process.exit(1) }
-const elegidas = [{ id: 0, nombre: "Original (sin cambios)", tlf: {} }];
+const BASE = E.base || {};  // valores que se fijan en todas las casillas para que la comparación sea justa (ej. texto ya escrito)
+const elegidas = [{ id: 0, nombre: "Original (sin cambios)", tlf: {...BASE} }];
 for (let i = 0; elegidas.length < N && i < todas.length; i++) {
   const { par, pa } = todas[(i * PASO) % todas.length];
   const { nombre: np, ...vp } = par, { nombre: nc, ...vc } = pa;
-  elegidas.push({ id: elegidas.length, nombre: `${np} · ${nc}`, tlf: { ...vp, ...vc } });
+  elegidas.push({ id: elegidas.length, nombre: `${np} · ${nc}`, tlf: { ...BASE, ...vp, ...vc } });
 }
 const OUT = join(RAIZ, "referencias/laboratorio", `${E.cat}-${pieza}`); rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 const espera = ms => new Promise(r => setTimeout(r, ms));
