@@ -46,7 +46,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/estado": return self._json(json.dumps(estado()).encode())
         if self.path == "/api/render": return self._json(json.dumps(estado_render()).encode())
-        if self.path.startswith("/_estudio/") and "/" not in self.path[10:]:  # archivos del Estudio compartidos (tools/estudio)
+        if self.path.startswith("/_estudio/") and ("/" not in self.path[10:] or (self.path[10:].startswith("miniaturas/") and "/" not in self.path[21:] and ".." not in self.path)):  # archivos del Estudio compartidos (tools/estudio) y sus miniaturas
             p = os.path.join(AQUI, self.path[10:].split("?")[0])
             if not os.path.isfile(p): return self.send_error(404)
             self.send_response(200); self.send_header("Content-Type", self.guess_type(p)); self.end_headers()
