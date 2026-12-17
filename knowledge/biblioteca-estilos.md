@@ -2,6 +2,14 @@
 
 Todo lo que el Estudio ofrece (tools/estudio/estudio.html) y de dónde salió. Cada vez que Juan Pablo comparte un video que le gusta, el analista de referentes saca las técnicas y las agrega aquí y al Estudio, para usarlas en cualquier video.
 
+## Regla del flujo de referentes (no se negocia)
+Cuando Juan Pablo comparte un reel, el trabajo es **mirar la referencia, copiar el efecto y dejarlo en el catálogo**. Nada más.
+- **Sí:** ver el reel, medir el efecto, crear la pieza y la receta en el catálogo, compararla con la referencia (lado a lado, fondo neutro) y mostrarle esa comparación.
+- **No, salvo que lo pida con esas palabras:** aplicar nada al video que está editando, hornear, renderizar, recortar o procesar clips de su video, probar la pieza sobre su video, ni ofrecer "probar el render" o "probarlo en tu video". Tampoco proponer eso como siguiente paso.
+- Las pruebas se hacen en una página temporal sobre gris neutro (`tools/calidad/capturar.mjs`, `comparar.py`) o con los clips del propio reel, que son locales y no están en git. Si una prueba necesita un clip de su video, se dice y se pregunta antes.
+- Si el código del Estudio cambia y `validar` pide hornear, se deja así y se le avisa en una línea. No se hornea por cuenta propia.
+- Al cerrar cada referente se dice qué quedó en el catálogo, qué no se pudo copiar y qué no se tocó del video.
+
 ## Recetas
 Cada creador nuevo se guarda como receta en tools/estudio/recetas/index.json. Una receta tiene las piezas (las opciones del Estudio que usa), las reglas (su forma de editar: ritmo de cortes, cuándo entra cada cosa), las medidas tomadas del video y lo que no se pudo medir. En la pestaña Recetas se aplica completa o pieza por pieza.
 
@@ -23,7 +31,7 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 4. Medir la forma de editar: cortes (diferencia entre cuadros cada 0,2 s), duración de cada toma, cuándo entra cada texto o tarjeta.
 5. Agregarlo como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
 6. Escribir la receta en tools/estudio/recetas/index.json con el creador, el link, las piezas, las reglas y las medidas.
-7. Probarlo sobre un video real en el Estudio y mostrarle capturas a Juan Pablo.
+7. Mostrarle capturas de la pieza en el Estudio (vista previa sobre gris neutro o página temporal). No se prueba sobre su video: ver la regla del flujo arriba.
 8. Antes de darlo por bueno: crear un caso en tools/calidad/casos/ y correr `python3 tools/calidad/comparar.py <caso> --lado` (y `fuentes.py` para la tipografía). Ajustar los valores por defecto hasta que ancho y alto queden dentro de ±5 % y mostrarle a Juan Pablo la imagen lado a lado. Guía: tools/calidad/README.md.
 9. Si el estilo es un subtítulo, correr `node tools/calidad/parpadeo.mjs <puerto>` (servidor de un video corriendo): debe dar 0 escrituras idénticas en todos los estilos. Un estilo que reescribe el mismo HTML reinicia sus animaciones y parpadea en cada palabra.
 
