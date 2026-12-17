@@ -2,7 +2,8 @@
 # en estudio-seleccion.json y las preferencias generales (favoritos y ocultos) en
 # tools/estudio/preferencias.json, que comparten todos los videos.
 # También: los cortes (cortes.json), el render con tools/video.sh y el estado de cada paso.
-import glob, http.server, json, os, subprocess, sys
+import glob, http.server, json, os, re, subprocess, sys, unicodedata, uuid
+from urllib.parse import urlparse, parse_qs
 AQUI = os.path.dirname(os.path.realpath(__file__))  # tools/estudio
 PREFS = os.path.join(AQUI, "preferencias.json")
 SONIDOS = os.path.join(AQUI, "sonidos-estado.json")  # veredicto por sonido: {archivo: "aprobado"|"descartado"}; no entra en la huella
@@ -40,6 +41,43 @@ def estado():
     ult = mp4s[-1] if mp4s else ""
     render = "ok" if ult and horneado == "ok" and mtime(ult) >= mtime("render/bake.json") else ("sin" if not ult else "viejo")
     return {"cortes": cortes, "estilo": sel.get("saved", ""), "horneado": horneado, "render": render, "ultimo": ult, "renderizando": estado_render()["corriendo"]}
+# ---------- subir archivos al Estudio (arrastrar y soltar) ----------
+MB = 1024 * 1024
+VIDEO, IMAGEN = {".mov", ".mp4", ".m4v"}, {".png", ".jpg", ".jpeg", ".webp"}
+DESTINOS = {"toma": (3072 * MB, VIDEO), "referencia": (3072 * MB, VIDEO), "recurso": (25 * MB, IMAGEN)}  # tope de tamaño y extensiones permitidas
+INGESTA, LOG_INGESTA = None, "render/ingesta.log"
+
+
+def nombre_limpio(n):
+    base, ext = os.path.splitext(os.path.basename(n))
+    base = unicodedata.normalize("NFD", base.lower()); base = "".join(c for c in base if unicodedata.category(c) != "Mn")
+    return (re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:60] or "archivo"), ext.lower()
+
+
+def libre(carpeta, base, ext):
+    """Nombre que no pisa nada: base.ext, base-2.ext, ..."""
+    i, n = 1, f"{base}{ext}"
+    while os.path.exists(os.path.join(carpeta, n)):
+        i += 1; n = f"{base}-{i}{ext}"
+    return n
+
+
+def es_imagen_real(f):  # no se confía en la extensión: se miran los primeros bytes
+    c = open(f, "rb").read(12)
+    return c.startswith(b"\x89PNG\r\n\x1a\n") or c.startswith(b"\xff\xd8\xff") or (c[:4] == b"RIFF" and c[8:12] == b"WEBP")
+
+
+def es_video_real(f):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", f], capture_output=True, text=True)
+    return "video" in r.stdout
+
+
+def estado_ingesta():
+    corriendo = INGESTA is not None and INGESTA.poll() is None
+    cola = open(LOG_INGESTA, encoding="utf-8", errors="replace").read().splitlines()[-6:] if os.path.exists(LOG_INGESTA) else []
+    return {"corriendo": corriendo, "codigo": None if corriendo or INGESTA is None else INGESTA.returncode, "cola": cola}
+
+
 class H(http.server.SimpleHTTPRequestHandler):
     def _json(self, data):
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
@@ -47,6 +85,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/estado": return self._json(json.dumps(estado()).encode())
         if self.path == "/api/render": return self._json(json.dumps(estado_render()).encode())
+        if self.path == "/api/subida": return self._json(json.dumps(estado_ingesta()).encode())
         if self.path.startswith("/_estudio/") and ("/" not in self.path[10:] or (self.path[10:].startswith("miniaturas/") and "/" not in self.path[21:] and ".." not in self.path)):  # archivos del Estudio compartidos (tools/estudio) y sus miniaturas
             p = os.path.join(AQUI, self.path[10:].split("?")[0])
             if not os.path.isfile(p): return self.send_error(404)
@@ -81,8 +120,45 @@ class H(http.server.SimpleHTTPRequestHandler):
                     left -= len(chunk)
             return
         return super().do_GET()
+    def _subir(self):
+        """POST /api/subir?destino=toma|recurso|referencia&nombre=archivo.ext — cuerpo = el archivo en bruto, escrito a disco por trozos."""
+        global INGESTA
+        if self.headers.get("Origin") not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"): return self.send_error(403)
+        q = parse_qs(urlparse(self.path).query); destino = (q.get("destino") or [""])[0]
+        if destino not in DESTINOS: return self.send_error(400, "destino")
+        tope, exts = DESTINOS[destino]; base, ext = nombre_limpio((q.get("nombre") or ["archivo"])[0])
+        if ext not in exts: return self.send_error(415, "extension")
+        try: n = int(self.headers.get("Content-Length", "-1"))
+        except ValueError: n = -1
+        if n <= 0: return self.send_error(411)
+        if n > tope: return self.send_error(413, "tamano")
+        if destino == "toma" and INGESTA is not None and INGESTA.poll() is None: return self.send_error(409, "ocupado")
+        os.makedirs(".subidas", exist_ok=True); tmp = os.path.join(".subidas", uuid.uuid4().hex + ext)
+        try:
+            with open(tmp, "wb") as f:
+                left = n
+                while left > 0:
+                    b = self.rfile.read(min(1 * MB, left))
+                    if not b: raise ConnectionError("subida cortada")
+                    f.write(b); left -= len(b)
+            ok = es_imagen_real(tmp) if destino == "recurso" else es_video_real(tmp)
+            if not ok: return self.send_error(415, "contenido")
+            if destino == "toma":
+                os.makedirs("render", exist_ok=True)
+                final = os.path.join(".subidas", base + ext); os.replace(tmp, final); tmp = None
+                INGESTA = subprocess.Popen([sys.executable, "tools/ingestar_toma.py", SLUG, os.path.abspath(final), "--nombre", base, "--mover"], cwd=RAIZ, stdout=open(LOG_INGESTA, "w"), stderr=subprocess.STDOUT, start_new_session=True)
+                return self._json(b'{"ok":true,"ingesta":true}')
+            carpeta = os.path.abspath("assets/recursos") if destino == "recurso" else os.path.join(RAIZ, "referencias")
+            os.makedirs(carpeta, exist_ok=True); nombre = libre(carpeta, base, ext); os.replace(tmp, os.path.join(carpeta, nombre)); tmp = None
+            return self._json(json.dumps({"ok": True, "archivo": nombre, "carpeta": "assets/recursos" if destino == "recurso" else "referencias"}).encode())
+        except (ConnectionError, OSError):
+            return self.send_error(400, "subida")
+        finally:
+            if tmp and os.path.exists(tmp): os.remove(tmp)
+
     def do_POST(self):
         global PROC
+        if self.path.startswith("/api/subir"): return self._subir()
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         datos = json.loads(body)  # valida
         mio = self.headers.get("Origin") in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")

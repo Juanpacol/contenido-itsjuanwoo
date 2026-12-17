@@ -107,6 +107,13 @@ Categoría `recurso` del catálogo, pestaña Efectos → "Recursos recomendados"
 ## Mis recetas (el preset de tu gusto)
 Cuando un video queda como te gusta, guardas su **estilo** (piezas elegidas y sus ajustes; no los textos ni las palabras) para que el siguiente parta de ahí: `python3 tools/receta_propia.py guardar <slug> "<nombre>" ["nota"]`. Solo lee la selección del video; no cambia ni hornea nada. Se guardan en `tools/estudio/recetas-propias.json` y aparecen en **Recetas → Mis recetas**: «Aplicar todo» o por grupos (subtítulos, títulos, transiciones, efectos, sonidos, cierre, ajustes finos). Solo se aplican al pulsar; nunca tocan los textos de tu video. También: `listar`, `borrar <id>` y `validar` (la suite lo comprueba). Si una receta usa una pieza que ya no existe en el catálogo, `validar` lo dice.
 
+## Arrastrar y soltar archivos al Estudio
+Arrastra archivos sobre la página (o pulsa **＋ Subir** arriba, o pega una captura con Ctrl+V) y aparecen tres zonas; el destino lo eliges tú, nunca se adivina:
+- **Toma de este video** (.mov .mp4 .m4v, hasta 3 GB): se copia a `assets/clips/`, se transcribe con el Whisper local y se agrega a la línea de tiempo (`tools/ingestar_toma.py`); al terminar sale un botón «Recargar para ver la toma». Una a la vez.
+- **Recurso (imagen)** (.png .jpg .webp, hasta 25 MB): va a `assets/recursos/`. Pegar una captura con Ctrl+V la guarda aquí como `captura-<fecha>.png`. Ojo: queda guardada, pero **enlazarla a una tarjeta** sigue siendo con `recursos.json` / las marcas del guion.
+- **Referencia para el catálogo** (video, hasta 3 GB): solo a `referencias/` (fuera de git). No se aplica a tu video ni se procesa: regla del flujo de referentes.
+El servidor escribe a disco por trozos (nunca el archivo entero en memoria), acepta solo desde la propia página del Estudio, mira el contenido real (no la extensión), limpia el nombre (no puede salirse de la carpeta), no sobrescribe (agrega `-2`) y rechaza lo que pase del tope. Cargar `subir.js` desde `cortes.js` y excluirlo de la huella hace que esta función **no pida rehornear** tus videos.
+
 ## Meter una toma nueva a un proyecto
 `python3 tools/ingestar_toma.py <slug> <archivo.mov|mp4|m4v> [--nombre texto] [--idioma es] [--modelo small|medium] [--sin-transcribir]` copia el video a `assets/clips/NN-nombre.mov`, crea su proxy, lo transcribe con el Whisper local (modelos `small`/`medium`, ya instalados; no descarga nada) y lo agrega a `estudio-data.json` con los tiempos corridos al final del proyecto. No sobrescribe ni cambia las tomas existentes, rechaza lo que no es video y, si algo falla a medias, borra lo que copió. Límite: con audio sin voz (música o tono) Whisper puede inventar palabras; revisa los subtítulos de esa toma.
 

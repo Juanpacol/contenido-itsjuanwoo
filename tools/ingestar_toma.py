@@ -2,8 +2,9 @@
 """Convierte un video suelto en una TOMA de un proyecto: copia a assets/clips/, crea el proxy del Estudio, transcribe con el Whisper local y lo agrega a estudio-data.json.
 No borra ni cambia las tomas que ya existen; si algo falla a medias, deja el proyecto como estaba.
 
-Uso: python3 tools/ingestar_toma.py <slug o carpeta> <archivo.mov|mp4|m4v> [--nombre texto] [--idioma es] [--modelo small] [--sin-transcribir] [--json]
+Uso: python3 tools/ingestar_toma.py <slug o carpeta> <archivo.mov|mp4|m4v> [--nombre texto] [--idioma es] [--modelo small] [--sin-transcribir] [--mover] [--json]
   --nombre   parte legible del id (por defecto, el nombre del archivo). El id queda «NN-nombre» con NN = siguiente número libre.
+  --mover    borra el archivo original al terminar bien (lo usa el Estudio con lo que subes, para no duplicar cientos de MB)
   --modelo   modelo Whisper multilingüe que ya está en tu máquina (small o medium); no descarga nada.
 Salida (--json): {"id","dur","palabras","start"} para que el Estudio sepa qué se agregó."""
 import json, os, re, shutil, subprocess, sys, tempfile, unicodedata
@@ -23,7 +24,7 @@ def sondear(f):
     except Exception: return None
     return {"dur": float(d["format"]["duration"]), "video": any(s["codec_type"] == "video" for s in d["streams"]), "audio": any(s["codec_type"] == "audio" for s in d["streams"])} if d.get("format", {}).get("duration") else None
 
-def ingestar(proy, archivo, nombre=None, idioma="es", modelo="small", transcribir=True):
+def ingestar(proy, archivo, nombre=None, idioma="es", modelo="small", transcribir=True, mover=False):
     if not os.path.isfile(archivo): raise SystemExit(f"No existe el archivo: {archivo}")
     if os.path.splitext(archivo)[1].lower() not in EXT: raise SystemExit(f"Extensión no permitida (solo {', '.join(sorted(EXT))}).")
     info = sondear(archivo)
@@ -56,6 +57,7 @@ def ingestar(proy, archivo, nombre=None, idioma="es", modelo="small", transcribi
         datos["words"] += [[round(a + ini, 3), round(b + ini, 3), t] for a, b, t in palabras if a < dur]
         datos["total"] = round(ini + dur, 3)
         tmp = fdata + ".tmp"; json.dump(datos, open(tmp, "w"), ensure_ascii=False); os.replace(tmp, fdata)
+        if mover: os.remove(archivo)
         return {"id": cid, "dur": dur, "palabras": len(palabras), "start": ini}
     except BaseException:
         for h in hechos:
@@ -67,7 +69,7 @@ def main():
     if len(a) < 2 or a[0].startswith("-"): sys.exit(__doc__)
     val = lambda k, d=None: a[a.index(k) + 1] if k in a else d
     proy = a[0] if os.path.isdir(a[0]) else os.path.join(RAIZ, "videos", a[0])
-    r = ingestar(proy, a[1], val("--nombre"), val("--idioma", "es"), val("--modelo", "small"), "--sin-transcribir" not in a)
+    r = ingestar(proy, a[1], val("--nombre"), val("--idioma", "es"), val("--modelo", "small"), "--sin-transcribir" not in a, "--mover" in a)
     print(json.dumps(r, ensure_ascii=False)) if "--json" in a else print(f"Toma agregada: {r['id']} · {r['dur']:.1f} s · {r['palabras']} palabras · empieza en {r['start']:.1f} s del proyecto")
 
 if __name__ == "__main__":

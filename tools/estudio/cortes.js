@@ -110,3 +110,5 @@ async function cargarEstado() {
   ].join("");
 }
 cargarEstado();
+// Subir archivos (arrastrar/pegar): se carga desde aquí para no tocar estudio.html, que entra en la huella del horneado.
+{ const s = document.createElement("script"); s.src = "/_estudio/subir.js"; document.body.appendChild(s); }

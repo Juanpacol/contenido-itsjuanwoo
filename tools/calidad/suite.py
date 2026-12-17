@@ -147,6 +147,49 @@ def main():
             malos_ = [k for k, v in c.items() if not v]
             registrar("ingestar toma: ids, tiempos corridos, rechazos y limpieza si falla", not malos_, "; ".join(malos_)[:160])
     except Exception as e: registrar("ingestar toma", False, str(e)[:110])
+    # 2g) subir archivos al Estudio: protecciones del servidor, las tres rutas y la zona de soltar en Chrome
+    srv2, d2 = None, "videos/zz-suite-subida"
+    try:
+        import urllib.request, urllib.error, shutil
+        shutil.rmtree(d2, ignore_errors=True); os.makedirs(d2)
+        for n, o in (("server.py", "../../tools/estudio/server.py"), ("estudio.html", "../../tools/estudio/estudio.html")): os.symlink(o, f"{d2}/{n}")
+        open(f"{d2}/estudio-data.json", "w").write('{"clips":[],"words":[],"total":0}')
+        pt = puerto_libre(); srv2 = subprocess.Popen([sys.executable, "server.py", str(pt)], cwd=d2, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
+        B = f"http://127.0.0.1:{pt}"
+        def post(q, data, h="si", cl=None):
+            r = urllib.request.Request(f"{B}/api/subir?{q}", data=data, method="POST", headers={"Origin": B} if h == "si" else ({"Origin": h} if h else {}))
+            if cl: r.add_header("Content-Length", str(cl))
+            try:
+                with urllib.request.urlopen(r, timeout=60) as x: return x.status, x.read().decode()
+            except urllib.error.HTTPError as e: return e.code, ""
+        png = subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=red:s=64x64", "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=2:size=320x568:rate=25", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", "-c:v", "libx264", "-c:a", "aac", "-shortest", f"{d2}/v.mp4"], check=True)
+        vid = open(f"{d2}/v.mp4", "rb").read()
+        a1, a2 = post("destino=recurso&nombre=Mi%20Captura.png", png), post("destino=recurso&nombre=Mi%20Captura.png", png)
+        raiz = sorted(os.listdir(f"{d2}/assets/recursos"))
+        trav = post("destino=recurso&nombre=..%2F..%2Fescapa.png", png)
+        ref = post("destino=referencia&nombre=ZZ-suite-ref.mp4", vid); t1 = post("destino=toma&nombre=Primera.mp4", vid); t2 = post("destino=toma&nombre=Segunda.mp4", vid)
+        for _ in range(60):
+            e = json.load(urllib.request.urlopen(B + "/api/subida"))
+            if not e["corriendo"]: break
+            time.sleep(0.5)
+        dd = json.load(open(f"{d2}/estudio-data.json")) if os.path.exists(f"{d2}/estudio-data.json") else {}
+        ui = subprocess.run(["node", "tools/calidad/subir.mjs", str(pt)], capture_output=True, text=True, timeout=120)
+        c = {"imagen real se guarda y la repetida no pisa": a1[0] == 200 and a2[0] == 200 and raiz[:2] == ["mi-captura-2.png", "mi-captura.png"],
+             "texto disfrazado de .png, extensión y destino inválidos se rechazan": post("destino=recurso&nombre=f.png", b"no soy imagen")[0] == 415 and post("destino=recurso&nombre=a.exe", png)[0] == 415 and post("destino=../x&nombre=a.png", png)[0] == 400,
+             "sin Origin o con Origin ajeno: 403": post("destino=recurso&nombre=a.png", png, h=None)[0] == 403 and post("destino=recurso&nombre=a.png", png, h="http://evil.example")[0] == 403,
+             "tamaño por encima del tope: 413": post("destino=recurso&nombre=g.png", b"x", cl=26 * 1024 * 1024)[0] == 413,
+             "el nombre con ../ no sale de la carpeta": trav[0] == 200 and not os.path.exists("videos/escapa.png") and not os.path.exists(f"{d2}/escapa.png"),
+             "referencia va a referencias/": ref[0] == 200 and os.path.exists("referencias/zz-suite-ref.mp4"),
+             "toma: se transcribe sola, una a la vez, y no deja copias en .subidas": t1[0] == 200 and t2[0] == 409 and e.get("codigo") == 0 and len(dd.get("clips", [])) == 1 and not os.listdir(f"{d2}/.subidas"),
+             "zona de soltar en Chrome (aparece, guarda, rechaza falsos)": ui.returncode == 0}
+        malos = [k for k, v in c.items() if not v]
+        registrar("subir archivos: protecciones, tres destinos y zona de soltar", not malos, "; ".join(malos)[:170])
+    except Exception as e: registrar("subir archivos", False, str(e)[:110])
+    finally:
+        if srv2: srv2.terminate()
+        time.sleep(0.3); shutil.rmtree(d2, ignore_errors=True)
+        for f in glob.glob("referencias/zz-suite-*"): os.remove(f)
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):
