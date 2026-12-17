@@ -29,3 +29,4 @@
 2026-12-17 · Etapa 2 pasos B y C en rama arrastrar-contenido: endpoint /api/subir + subir.js + prueba en Chrome + suite. Huella de cv-v2 sin cambio.
 
 2026-12-17 · revisiones-tiempo unida a main (3b242ce). Leída por transcripción pública (sin descargar) la de Jad M.H «Ronin Editor» (9Vp5TUE1v5s); resumen y 8 ideas comparadas en CONTEXTO. No se instaló la app. Rama investigacion-jad (solo documentación).
+2026-12-17 · Con su OK: unidas a main investigacion-jad, agy-guia-comandos (con corrección de la fila de la suite) y agy-indice-knowledge. Orca: repo registrado; agy 1.5.32 instalado; orquestación probada con worker-start (Orca despertó solo al terminar). Contrato en knowledge/orquestacion.md.
