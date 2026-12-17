@@ -21,6 +21,11 @@ Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **man
 ## Reglas que revisa una persona
 Cara y contenido alternan a pantalla completa sin PiP · solo contenido real · nunca cortar una frase a la mitad · se mantiene el audio original · universidad, logo y profesores ocultos · el gancho se lee grande y claro · subtítulos de una o dos palabras en caja oscura (**posible regla desactualizada**: se eligió el estilo sobrio tech-bold; confirmar).
 
+## Al terminar un video (el ciclo que hace robusto el sistema)
+1. Pasa `python3 tools/calidad/reglas.py <slug>` y revisa a mano la lista «para revisar tú».
+2. Anota cada corrección que hiciste en `knowledge/correcciones.md`, con su motivo.
+3. Si el video quedó como te gusta: `python3 tools/receta_propia.py guardar <slug> "<nombre>"` guarda su estilo como tu receta (Recetas → Mis recetas). Así el siguiente video parte de tu gusto y necesita menos rondas de revisión.
+
 ## Cómo crece esta lista
 1. Cada corrección manual que Juan Pablo hace en un video se anota en `knowledge/correcciones.md` con su motivo.
 2. Cuando el mismo motivo aparece 3 veces, se convierte en regla (`auto` si se puede medir, `manual` si depende del ojo) en `reglas-edicion.json`.

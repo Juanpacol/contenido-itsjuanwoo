@@ -9,6 +9,8 @@ const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,
 // Catálogo y valores por defecto de las piezas: viven en catalogo.json (se lee una vez, de forma síncrona, antes de todo lo demás)
 const CAT=(()=>{const x=new XMLHttpRequest();x.open("GET","/_estudio/catalogo.json",false);x.send();return JSON.parse(x.responseText)})();
 // Mis estilos: variantes que Juan Pablo eligió en el laboratorio (tools/laboratorio). Opcional; si no hay archivo, no pasa nada.
+// Mis recetas: estilos completos de videos terminados (tools/receta_propia.py). Opcional; si no hay archivo, no pasa nada.
+const RP=(()=>{try{const x=new XMLHttpRequest();x.open("GET","/_estudio/recetas-propias.json",false);x.send();return x.status==200?JSON.parse(x.responseText):[]}catch(e){return[]}})();
 const EP=(()=>{try{const x=new XMLHttpRequest();x.open("GET","/_estudio/estilos-propios.json",false);x.send();return x.status==200?JSON.parse(x.responseText):[]}catch(e){return[]}})();
 const TLF0=CAT.valores;
 const pieza=(c,id)=>(CAT.piezas[c]||[]).find(p=>p.id==id);
