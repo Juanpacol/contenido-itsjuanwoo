@@ -10,6 +10,8 @@ Safety: never solve captchas, never type passwords, confirm before anything publ
 
 Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/estudio/nuevo.sh <slug> lo enlaza a videos/<slug>). Cada referente nuevo se agrega ahí. Para sacar el MP4 usa siempre ./tools/video.sh <slug> (cortes, sincronización, horneado sin ventana, validación y render); no hornear ni copiar clips a mano. Guía: tools/estudio/README.md.
 
+Salud del sistema: `python3 tools/calidad/suite.py` (~2 min) debe dar "TODO EN ORDEN" antes de unir cualquier cambio a main; `./tools/calidad/prueba_sistema.sh` hace la prueba de punta a punta en un proyecto aparte.
+
 Reglas de edición: knowledge/reglas-edicion.md; `python3 tools/calidad/reglas.py <slug>` las comprueba (solo lee). Las correcciones manuales se anotan en knowledge/correcciones.md.
 
 Flujo de referentes: cuando Juan Pablo comparte un reel, solo se mira la referencia, se copia el efecto y se deja en el catálogo del Estudio (pieza + receta), comparándolo con la referencia y guardando su imagen de vista previa (miniatura) para identificarla. No se aplica al video que está editando, no se hornea, no se renderiza, no se procesan clips de su video y no se ofrece nada de eso, salvo que lo pida. Regla completa en knowledge/biblioteca-estilos.md ("Regla del flujo de referentes").

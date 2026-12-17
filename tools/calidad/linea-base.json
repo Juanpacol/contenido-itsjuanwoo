@@ -1,0 +1,30 @@
+{
+ "sam-letras-crecen": {
+  "ancho": 0.2,
+  "alto_w": 4.9
+ },
+ "sam-letras-destello": {
+  "ancho": 0.8,
+  "alto_w": 1.9
+ },
+ "sam-palabra-gigante": {
+  "ancho": 0.7,
+  "alto_w": -10.3
+ },
+ "sam-pantalla-papel": {
+  "ancho": 0.8,
+  "alto_w": 4.0
+ },
+ "sam-texto-detras": {
+  "ancho": -0.6,
+  "alto_w": -0.6
+ },
+ "sam-the-problem": {
+  "ancho": 0.1,
+  "alto_w": -15.8
+ },
+ "tlf-gancho-apilado": {
+  "ancho": 8.1,
+  "alto_w": 3.4
+ }
+}

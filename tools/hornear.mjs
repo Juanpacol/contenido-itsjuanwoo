@@ -65,13 +65,15 @@ try {
   };
 
   await cdp("Page.enable");
-  await cdp("Page.navigate", { url: `http://127.0.0.1:${port}/estudio.html?cortado=1` });
   let listo = false;
-  for (let i = 0; i < 150 && !listo; i++) {
-    await espera(200);
-    listo = await evalJS("typeof TOTAL!=='undefined'&&TOTAL>0&&typeof CLIPS!=='undefined'&&CLIPS.length>0&&typeof frame==='function'").catch(() => false);
+  for (let intento = 0; intento < 3 && !listo; intento++) {  // si la página carga a medias se vuelve a abrir (hasta 3 veces)
+    await cdp("Page.navigate", { url: `http://127.0.0.1:${port}/estudio.html?cortado=1` });
+    for (let i = 0; i < 100 && !listo; i++) {
+      await espera(200);
+      listo = await evalJS("typeof TOTAL!=='undefined'&&TOTAL>0&&typeof CLIPS!=='undefined'&&CLIPS.length>0&&typeof frame==='function'").catch(() => false);
+    }
   }
-  if (!listo) throw new Error("El Estudio no terminó de cargar los datos del video en 30 s.");
+  if (!listo) throw new Error("El Estudio no terminó de cargar los datos del video (3 intentos de 20 s).");
   await evalJS("document.fonts.ready.then(()=>true)");
   await espera(500);
 

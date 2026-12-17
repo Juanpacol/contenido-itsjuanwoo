@@ -120,4 +120,9 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
     def log_message(self, *a): pass
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 4323
-http.server.ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+class Servidor(http.server.ThreadingHTTPServer):
+    # La cola de conexiones pendientes de Python es de 5: al cargar el Estudio el navegador pide decenas de archivos a la vez y,
+    # si se llena, algunas conexiones se rechazan al azar (medido: 11 a 94 de 120 peticiones simultáneas fallaban) y la página cargaba a medias.
+    request_queue_size = 256
+    daemon_threads = True
+Servidor(("127.0.0.1", port), H).serve_forever()

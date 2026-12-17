@@ -36,7 +36,11 @@ def main():
     V = os.path.join(RAIZ, "videos", slug)
     reg = {r["id"]: r for r in json.load(open(os.path.join(RAIZ, "tools/estudio/reglas-edicion.json")))["reglas"]}
     datos = json.load(open(os.path.join(V, "estudio-data-cortado.json")))
-    sel = json.load(open(os.path.join(V, "estudio-seleccion.json")))
+    # valores por defecto del Estudio (DEF de tools/estudio/nucleo.js) para un video que aún no tiene selección guardada
+    DEF = {"sub": "tech-bold", "subY": 1150, "title": "kicker-serif", "titleY": 300, "texts": {"hookM": "TU HOJA DE VIDA", "hookA": "para conseguir entrevistas"}}
+    f_sel = os.path.join(V, "estudio-seleccion.json")
+    sel = {**DEF, **(json.load(open(f_sel)) if os.path.exists(f_sel) else {})}
+    sin_seleccion = not os.path.exists(f_sel)
     cortes = json.load(open(os.path.join(V, "cortes.json"))) if os.path.exists(os.path.join(V, "cortes.json")) else {"clips": {}}
     P, clips = datos["words"], datos["clips"]
     en = lambda c: [w for w in P if c["start"] <= w[0] < c["start"] + c["dur"]]
@@ -95,6 +99,7 @@ def main():
     if "--json" in sys.argv:
         print(json.dumps([{"id": i, "estado": e, "detalle": d, "casos": c} for i, e, d, c in out], ensure_ascii=False, indent=1)); return
     print(f"Reglas de edición — {slug} (solo lectura)\n")
+    if sin_seleccion: print("(este video aún no tiene selección guardada: se usan los valores por defecto del Estudio)\n")
     for i, e, d, c in out:
         print(f"[{e:6}] {reg[i]['nombre']}\n         {d}")
         for x in c: print("           ·", x)

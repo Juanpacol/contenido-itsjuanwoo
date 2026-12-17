@@ -30,3 +30,8 @@ Prueba todas las fuentes instaladas en este equipo y ordena por parecido de form
 
 ## Las pruebas parten de un estado limpio
 `capturar.mjs`, `miniaturas.mjs` y `parpadeo.mjs` empiezan siempre del estado por defecto del Estudio (`DEF`), no de la selección guardada del video: así el resultado no cambia según lo que estés probando en tu video. `comparar.py` reintenta hasta 3 veces si la página del Estudio carga lenta.
+
+## Suite de salud del sistema
+`python3 tools/calidad/suite.py` (~2 min, solo cómputo local, no toca ningún video tuyo) corre todo junto y sale con código 1 si algo falla: sintaxis de todo, JSON del catálogo, resolver las marcas del reel, la prueba de punta a punta (`prueba_sistema.sh`: `video.sh` con render en un proyecto aparte), `validar`, el comprobador de reglas, la carga del servidor bajo ráfaga, el anti-parpadeo de los estilos y los casos de calidad contra su línea base (`linea-base.json`: falla si ancho o alto se mueven más de 2 puntos). `--rapida` salta la prueba de punta a punta y los casos. `--actualizar-base` guarda las cifras actuales como línea base: solo después de verificar a mano que están bien. **Correrla antes de unir cualquier cambio a `main`.**
+Verificado que detecta: se sabotea a propósito el alto de "Texto detrás de ti" y falla con «alto_w −0,6 % → +14,7 %»; se vuelve al servidor sin el arreglo de la cola de conexiones y falla con 157 de 400 peticiones.
+

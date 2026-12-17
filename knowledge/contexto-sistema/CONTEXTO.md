@@ -47,3 +47,8 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - Suposiciones de 4 clips restantes: ARREGLADAS en rama clips-sin-suposiciones (CL(i) en nucleo.js; 8 reemplazos en escena/cuadro/salida + 3 de TITLES[1].a): botones de previsualización sin errores en videos de 1 clip y tiempos idénticos en cv-v2. UNIDA a main con su OK (ef6772f).
 - PENDIENTE (no arreglado): 13 advertencias de hyperframes (nested_structure_needs_subcomposition y line_unread en subtítulos de 2 palabras); TikTok borde derecho.
 - Primeras mediciones reales de tiempos (Fase 2): 14,03 s de video → cortes 0–5,2 s, sincronizar 0,1–0,5, hornear 1,2–1,6, armar y validar 6,4–7,0, render 9,0–10,4, total 17,3–22,0 s (1,23–1,57 × la duración).
+
+## Suite de salud (rama suite-calidad, pendiente de unir)
+- tools/calidad/suite.py: 9 comprobaciones (~2 min); línea base de 7 casos en tools/calidad/linea-base.json. Verificada con 2 sabotajes (alto de texto-detras → falla; servidor sin arreglo → falla).
+- Hallazgos arreglados: (1) CAUSA RAÍZ de los fallos intermitentes de carga del Estudio ("no terminó de cargar", "st is not defined", "forEach undefined"): la cola de conexiones del servidor era de 5; con ráfagas fallaban 11–94 de 120 peticiones. server.py ahora usa request_queue_size 256 (0 fallos con 400); (2) reglas.py se rompía en videos sin selección guardada (ahora usa DEF); (3) hornear.mjs reintenta la carga hasta 3 veces.
+- Cifras: ráfaga antes 11–94 de 120 fallos; después 0 de 400. Suite en limpio ≈100–125 s.
