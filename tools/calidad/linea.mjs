@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Prueba de la barra de edición (línea de tiempo) del Estudio con eventos simulados en Chrome sin ventana.
-// Uso: node tools/calidad/linea.mjs <puerto>   (con el server.py de un proyecto temporal que tenga una toma y palabras en 2.0-2.4 s y 6.0-6.5 s)
+// Uso: node tools/calidad/linea.mjs <puerto>   (con el server.py de un proyecto temporal que tenga DOS tomas de 10 s (la segunda empieza en 10 s) y palabras en 2.0-2.4, 2.5-2.9 y 6.0-6.5 s)
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os"; import { join } from "node:path";
@@ -32,10 +32,22 @@ try {
     out.canvasNoRoto=cv.width>=cv.clientWidth&&cv.width<=32000; document.querySelector('#zTodo').click(); await w(150); out.zoomTodo=cv.clientWidth/a0;
     seek(3.0); await w(300); const g0=G; document.dispatchEvent(new KeyboardEvent('keydown',{key:'.',bubbles:true})); await w(200); out.fotoAdelante=+(G-g0).toFixed(4);
     document.dispatchEvent(new KeyboardEvent('keydown',{key:',',bubbles:true})); await w(200); out.fotoAtras=+(G-g0).toFixed(4);
+    // ---- cortes sobre la barra
+    const sh={shiftKey:true}, id1=CLIPS[0].id, cuts=()=>JSON.stringify(CUT[id1]||[]), arrastrar=async(a,b)=>{ptr('pointerdown',a,sh);await w(40);ptr('pointermove',(a+b)/2,sh);await w(60);ptr('pointermove',b,sh);await w(60);out._sel=document.querySelector('#tlsel').style.display;ptr('pointerup',b,sh);await w(80)};
+    await arrastrar(2.1,2.6); out.corteAjustado=cuts(); out.seleccionVisible=out._sel=='block';
+    out.botonesTrasCorte=[document.querySelector('#cDes').disabled,document.querySelector('#cRe').disabled,document.querySelector('#cGua').style.display!='none'];
+    document.querySelector('#cDes').click(); await w(80); out.tasDeshacer=cuts(); out.rehacerHabilitado=!document.querySelector('#cRe').disabled;
+    document.querySelector('#cRe').click(); await w(80); out.trasRehacer=cuts();
+    await arrastrar(2.2,2.3); out.devolver=cuts();
+    await arrastrar(9.0,11.0); out.entreClips=cuts(); out.clip2SinCorte=!(CUT[CLIPS[1]?.id]||[]).length;
+    await arrastrar(5.0,5.03); out.demasiadoCorto=cuts();
+    document.querySelector('#cGua').click(); await w(500); out.guardado=await fetch('/cortes.json?'+Date.now()).then(r=>r.json()).then(j=>JSON.stringify(j.clips[id1].quitar)).catch(e=>'ERR'); out.botonGuardarOculto=document.querySelector('#cGua').style.display=='none';
     return JSON.stringify(out)})().catch(e=>JSON.stringify({error:e.message}))`));
   console.log(JSON.stringify(R));
   const f = 1 / 30, ok = !R.error && R.estructura && Math.abs(R.imanSnapA - R.palabraInicio) < 0.005 && Math.abs(R.sinIman - R.sinImanEsperado) < 0.05 && Math.abs(R.arrastreFinal - 7.7) < 0.15
     && R.etiquetaVisible && R.etiqueta.includes("⌖") && R.zoom1 > 1.4 && R.zoom2 > 2 && R.zoomInfo.startsWith("zoom") && R.canvasNoRoto && Math.abs(R.zoomTodo - 1) < 0.01
-    && Math.abs(R.fotoAdelante - f) < 0.012 && Math.abs(R.fotoAtras) < 0.012;
+    && Math.abs(R.fotoAdelante - f) < 0.012 && Math.abs(R.fotoAtras) < 0.012
+    && R.corteAjustado == '[[2,2.9]]' && R.seleccionVisible && R.botonesTrasCorte.join() == 'false,true,true' && R.tasDeshacer == '[]' && R.rehacerHabilitado && R.trasRehacer == '[[2,2.9]]'
+    && R.devolver == '[]' && R.entreClips == '[[9,10]]' && R.clip2SinCorte && R.demasiadoCorto == '[[9,10]]' && R.guardado == '[[9,10]]' && R.botonGuardarOculto;
   await fin(ok ? 0 : 1);
 } catch (e) { console.error(String(e).slice(0, 300)); await fin(1) }

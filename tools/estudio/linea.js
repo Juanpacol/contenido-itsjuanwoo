@@ -2,15 +2,17 @@
 //  · Arrastrar para recorrer (antes solo había clic) · el cursor se pega al inicio de la palabra más cercana (Alt = sin imán)
 //  · Etiqueta con el tiempo, el clip y la palabra bajo el cursor · Zoom (botones o Ctrl+rueda) con recorrido horizontal y seguimiento al reproducir
 //  · Un fotograma atrás/adelante: botones y teclas «,» y «.» (se asume 30 fps)
+//  · Cortes sobre la barra: Shift + arrastrar marca un tramo (ajustado a bordes de palabra) y lo quita o lo devuelve; deshacer/rehacer y guardar en la propia barra
 (function () {
   const FPS = 30, ZMAX = 16, SNAP_PX = 8;
   const tlw = $("#tlw"); if (!tlw || !cv) return;
   let Z = 1;
   const fmt1 = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0");
-  const css = document.createElement("style"); css.textContent = "#tls{overflow-x:auto;overflow-y:hidden;border-radius:8px;scrollbar-width:thin;scrollbar-color:#3a3a42 #111114}#tls::-webkit-scrollbar{height:8px}#tls::-webkit-scrollbar-track{background:#111114}#tls::-webkit-scrollbar-thumb{background:#3a3a42;border-radius:4px}#tl{touch-action:none;cursor:crosshair}#tlz{display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:11px;color:#999}#tlz .btn{padding:2px 9px}#tltip{position:fixed;z-index:9999;background:#000d;color:#fff;font:11px system-ui;padding:3px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap}"; document.head.appendChild(css);
+  const css = document.createElement("style"); css.textContent = "#tls{position:relative;overflow-x:auto;overflow-y:hidden;border-radius:8px;scrollbar-width:thin;scrollbar-color:#3a3a42 #111114}#tls::-webkit-scrollbar{height:8px}#tls::-webkit-scrollbar-track{background:#111114}#tls::-webkit-scrollbar-thumb{background:#3a3a42;border-radius:4px}#tl{touch-action:none;cursor:crosshair}#tlz{display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:11px;color:#999}#tlz .btn{padding:2px 9px}#tlsel{position:absolute;top:0;bottom:0;background:rgba(255,200,61,.28);border:1px solid #ffc83d;pointer-events:none;display:none}#tltip{position:fixed;z-index:9999;background:#000d;color:#fff;font:11px system-ui;padding:3px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap}"; document.head.appendChild(css);
   const sc = document.createElement("div"); sc.id = "tls"; cv.parentNode.insertBefore(sc, cv); sc.appendChild(cv);
-  const zb = document.createElement("div"); zb.id = "tlz"; zb.innerHTML = '<button class="btn" id="zMenos" title="Alejar">－</button><button class="btn" id="zMas" title="Acercar">＋</button><button class="btn" id="zTodo" title="Ver todo el video">Ver todo</button><span id="zInfo"></span><span style="margin-left:auto">Arrastra para recorrer · Alt: sin imán · Ctrl+rueda: zoom · «,» «.»: un fotograma</span>';
+  const zb = document.createElement("div"); zb.id = "tlz"; zb.innerHTML = '<button class="btn" id="zMenos" title="Alejar">－</button><button class="btn" id="zMas" title="Acercar">＋</button><button class="btn" id="zTodo" title="Ver todo el video">Ver todo</button><span id="zInfo"></span><button class="btn" id="cDes" title="Deshacer corte" disabled>↶ Cortes</button><button class="btn" id="cRe" title="Rehacer corte" disabled>↷ Cortes</button><button class="btn p" id="cGua" style="display:none">Guardar cortes</button><span style="margin-left:auto;text-align:right">Arrastra: recorrer · <b>Shift + arrastra: cortar</b> · Alt: sin imán · Ctrl+rueda: zoom · «,» «.»: fotograma</span>';
   tlw.insertBefore(zb, sc);
+  const sel = document.createElement("div"); sel.id = "tlsel"; sc.appendChild(sel);
   const tip = document.createElement("div"); tip.id = "tltip"; document.body.appendChild(tip);
 
   const tAt = e => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(TOTAL, (e.clientX - r.left) / r.width * TOTAL)) };
@@ -26,12 +28,29 @@
     tip.textContent = fmt1(t) + " · " + (c ? c.id : "") + (pw ? " · «" + pw[2] + "»" : "") + (w ? " ⌖" : "");
     tip.style.display = "block"; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + "px"; tip.style.top = (cv.getBoundingClientRect().top + 3) + "px";   // sobre la fila de nombres de clip, sin tapar palabras ni el texto de ayuda
   }
-  let arrastrando = false, ultimo = 0;
+  let arrastrando = false, ultimo = 0, corte = null;
   const ir = (e, forzar) => { const s = imantar(tAt(e), e); etiqueta(e, s.t, s.w); const ahora = performance.now(); if (arrastrando && (forzar || ahora - ultimo > 40)) { ultimo = ahora; seek(s.t) } };
+  const pintarSel = (t0, t1) => { const w = cv.clientWidth, a = Math.min(t0, t1) / TOTAL * w, b = Math.max(t0, t1) / TOTAL * w; sel.style.left = a + "px"; sel.style.width = Math.max(2, b - a) + "px"; sel.style.display = "block" };
+  // Tramo a cortar en un solo clip: desde el borde de la palabra donde empieza hasta el borde de la palabra donde termina (dentro de una pausa se respeta la posición).
+  function rangoCorte(t0, t1) {
+    const lo0 = Math.min(t0, t1), hi0 = Math.max(t0, t1), c = CLIPS[clipAt(lo0)]; if (!c || NEGRO[c.id]) return null;
+    const lo = lo0 - c.start, hi = Math.min(hi0, c.start + c.dur) - c.start, ps = piezas(c); let a = lo, b = hi;
+    const pa = ps.find(p => lo >= p.a && lo <= p.b), pb = ps.find(p => hi >= p.a && hi <= p.b);
+    if (pa) a = pa.pausa ? Math.max(lo, pa.a) : pa.a; if (pb) b = pb.pausa ? Math.min(hi, pb.b) : pb.b;
+    return b - a >= 0.1 ? { id: c.id, a: +a.toFixed(3), b: +b.toFixed(3) } : null;
+  }
   cv.onclick = null;
-  cv.addEventListener("pointerdown", e => { arrastrando = true; cv.setPointerCapture(e.pointerId); ir(e, true) });
-  cv.addEventListener("pointermove", e => ir(e, false));
-  cv.addEventListener("pointerup", e => { ir(e, true); arrastrando = false; cv.releasePointerCapture?.(e.pointerId) });
+  cv.addEventListener("pointerdown", e => {
+    cv.setPointerCapture(e.pointerId);
+    if (e.shiftKey) { if (CORTADO) { tip.textContent = "Abre el Estudio sin cortar para editar cortes"; tip.style.display = "block"; return } corte = { t0: tAt(e), t1: tAt(e) }; pintarSel(corte.t0, corte.t1); return }
+    arrastrando = true; ir(e, true)
+  });
+  cv.addEventListener("pointermove", e => { if (corte) { corte.t1 = tAt(e); pintarSel(corte.t0, corte.t1); const r = rangoCorte(corte.t0, corte.t1); tip.textContent = r ? "✂ " + seg(r.b - r.a) + " · " + fmt1(r.a) + "–" + fmt1(r.b) + " del clip" : "Tramo muy corto"; tip.style.display = "block"; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + "px"; tip.style.top = (cv.getBoundingClientRect().top + 3) + "px"; return } ir(e, false) });
+  cv.addEventListener("pointerup", e => {
+    cv.releasePointerCapture?.(e.pointerId);
+    if (corte) { const r = rangoCorte(corte.t0, corte.t1); corte = null; sel.style.display = "none"; tip.style.display = "none"; if (r) alternar(r.id, r.a, r.b); return }
+    ir(e, true); arrastrando = false
+  });
   cv.addEventListener("pointerleave", () => { if (!arrastrando) tip.style.display = "none" });
 
   function zoom(nz, ancla) {   // ancla = fracción 0..1 del video que debe quedarse bajo el mismo punto de la pantalla
@@ -53,5 +72,15 @@
   const b1 = $("#b1"), pp = $("#pp");
   if (b1 && pp) { const a = document.createElement("button"), b = document.createElement("button"); a.className = b.className = "btn"; a.id = "fm"; b.id = "fp"; a.textContent = "‹ 1f"; b.textContent = "1f ›"; a.title = "Un fotograma atrás (,)"; b.title = "Un fotograma adelante (.)"; pp.before(a); pp.after(b); a.onclick = () => paso(-1); b.onclick = () => paso(1) }
   document.addEventListener("keydown", e => { if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return; if (e.key == ",") paso(-1); if (e.key == ".") paso(1) });
+  // historial de cortes (deshacer/rehacer) y botón de guardar en la barra
+  let H = null, Hi = 0;
+  const hoy = () => JSON.stringify(CUT), sucio = () => !CORTADO && hoy() != CUT_OK;
+  function refrescar() { const d = $("#cDes"), r = $("#cRe"), g = $("#cGua"); if (!d) return; d.disabled = !(H && Hi > 0); r.disabled = !(H && Hi < H.length - 1); g.style.display = sucio() ? "" : "none"; d.style.display = r.style.display = CORTADO ? "none" : "" }
+  const _cc = cortesCambio; cortesCambio = function () { if (!H) { H = [CUT_OK || "{}"]; Hi = 0 } _cc(); if (hoy() != H[Hi]) { H = H.slice(0, Hi + 1); H.push(hoy()); Hi = H.length - 1 } refrescar() };
+  const ir_a = n => { if (!H || n < 0 || n >= H.length) return; Hi = n; CUT = JSON.parse(H[Hi]); _cc(); refrescar() };
+  $("#cDes").onclick = () => ir_a(Hi - 1); $("#cRe").onclick = () => ir_a(Hi + 1);
+  $("#cGua").onclick = async () => { const ok = await guardarCortes(); if (!ok) { $("#cGua").textContent = "No se pudo guardar"; return } $("#cGua").textContent = "Guardar cortes"; refrescar() };
+  const _rp = renderPanel; renderPanel = function () { _rp(); refrescar() };
+  refrescar();
   window.addEventListener("resize", () => { drawTL() });
 })();

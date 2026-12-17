@@ -198,11 +198,11 @@ def main():
         for n, o in (("server.py", "../../tools/estudio/server.py"), ("estudio.html", "../../tools/estudio/estudio.html")): os.symlink(o, f"{d3}/{n}")
         with tempfile.TemporaryDirectory() as td:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=10:size=320x568:rate=30", "-f", "lavfi", "-i", "sine=frequency=440:duration=10", "-c:v", "libx264", "-c:a", "aac", "-shortest", f"{td}/l.mp4"], check=True)
-            subprocess.run([sys.executable, "tools/ingestar_toma.py", d3, f"{td}/l.mp4", "--nombre", "prueba", "--sin-transcribir"], capture_output=True, text=True, check=True)
+            for nom in ("prueba", "segunda"): subprocess.run([sys.executable, "tools/ingestar_toma.py", d3, f"{td}/l.mp4", "--nombre", nom, "--sin-transcribir"], capture_output=True, text=True, check=True)
         dd = json.load(open(f"{d3}/estudio-data.json")); dd["words"] = [[2.0, 2.4, "hola"], [2.5, 2.9, "mundo"], [6.0, 6.5, "adiós"]]; json.dump(dd, open(f"{d3}/estudio-data.json", "w"))
         pl = puerto_libre(); srv3 = subprocess.Popen([sys.executable, "server.py", str(pl)], cwd=d3, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
         r = subprocess.run(["node", "tools/calidad/linea.mjs", str(pl)], capture_output=True, text=True, timeout=120)
-        registrar("barra de edición: imán a palabras, arrastre, etiqueta, zoom y fotograma", r.returncode == 0, (r.stdout or r.stderr)[-170:] if r.returncode else "")
+        registrar("barra de edición: imán, arrastre, etiqueta, zoom, fotograma y cortes (ajuste a palabras, devolver, deshacer, guardar)", r.returncode == 0, (r.stdout or r.stderr)[-170:] if r.returncode else "")
     except Exception as e: registrar("barra de edición", False, str(e)[:110])
     finally:
         if srv3: srv3.terminate()

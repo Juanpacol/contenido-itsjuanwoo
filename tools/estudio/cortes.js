@@ -49,6 +49,14 @@ function cortesHTML() {
   return h;
 }
 
+// Guarda los cortes en cortes.json (lo usan el botón de la pestaña Cortes y el de la barra). Devuelve true si se guardó.
+async function guardarCortes() {
+  const body = {}; for (const c of CLIPS) if (!NEGRO[c.id]) body[c.id] = CUT[c.id] || [];
+  const r = await fetch("/api/cortes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+  if (!r || !r.ok) return false;
+  CUT_OK = JSON.stringify(CUT); renderPanel(); cargarEstado(); return true;
+}
+
 function bindCortes(P) {
   P.querySelectorAll("[data-cw]").forEach(e => e.onclick = ev => {
     const [id, a, b] = e.dataset.cw.split("|"), c = CLIPS.find(x => x.id == id);
@@ -59,12 +67,7 @@ function bindCortes(P) {
   P.querySelectorAll("[data-cx]").forEach(e => e.onclick = () => { const [id, i] = e.dataset.cx.split("|"); CUT[id].splice(+i, 1); cortesCambio() });
   P.querySelectorAll("[data-cv]").forEach(e => e.onclick = () => { const [id, i] = e.dataset.cv.split("|"), c = CLIPS.find(x => x.id == id); seek(Math.max(c.start, c.start + CUT[id][+i][0] - 1.5)); play() });
   const pz = P.querySelector("#cPausas"); if (pz) pz.onclick = () => { for (const c of CLIPS) if (!NEGRO[c.id]) for (const p of piezas(c)) if (p.pausa && p.d > 0.8 && !enCorte(c.id, p.a, p.b)) CUT[c.id] = unir([...(CUT[c.id] || []), [p.a, p.b]]); cortesCambio() };
-  const gd = P.querySelector("#cGuardar"); if (gd) gd.onclick = async () => {
-    const body = {}; for (const c of CLIPS) if (!NEGRO[c.id]) body[c.id] = CUT[c.id] || [];
-    const r = await fetch("/api/cortes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
-    if (!r || !r.ok) { gd.textContent = "No se pudo guardar"; return }
-    CUT_OK = JSON.stringify(CUT); renderPanel(); cargarEstado();
-  };
+  const gd = P.querySelector("#cGuardar"); if (gd) gd.onclick = async () => { if (!await guardarCortes()) gd.textContent = "No se pudo guardar" };
 }
 
 // vista previa: salta los tramos quitados mientras se reproduce (solo sin ?cortado)

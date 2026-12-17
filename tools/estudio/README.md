@@ -112,6 +112,7 @@ Cuando un video queda como te gusta, guardas su **estilo** (piezas elegidas y su
 - Al pasar el mouse sale una etiqueta con el **tiempo, el clip y la palabra** (⌖ = pegado a una palabra).
 - **Zoom:** botones － ＋ y «Ver todo», o **Ctrl + rueda** sobre la barra; la vista sigue al cursor al reproducir.
 - **Un fotograma:** botones ‹ 1f / 1f › o teclas **,** y **.** (se asumen 30 fps).
+- **Cortar sobre la barra:** **Shift + arrastrar** marca un tramo (se ve en amarillo con su duración). Al soltar, el inicio y el final se **ajustan a los bordes de palabra** (dentro de una pausa se respeta tu posición) y el tramo se quita; si ya estaba cortado, **se devuelve**. Solo dentro de un clip (no cruza al siguiente). **↶ Cortes / ↷ Cortes** deshacen y rehacen, y **Guardar cortes** aparece en la barra cuando hay cambios sin guardar (igual que en la pestaña Cortes). Solo en el Estudio sin cortar; en `?cortado` avisa.
 El zoom máximo se limita para que el canvas no pase de ~15 000 px (límite de Safari). Vive en `tools/estudio/linea.js`, cargado desde `cortes.js` y fuera de la huella: no pide rehornear.
 
 ## Arrastrar y soltar archivos al Estudio
