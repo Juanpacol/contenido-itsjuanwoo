@@ -1,4 +1,10 @@
 // miniaturas de las opciones (el CSS vive aquí y no en estudio.html para no cambiar la huella del horneado)
+// Autoguardado que NO escribe si el contenido es idéntico al archivo (así abrir o tocar el Estudio no cambia la hora "saved" ni la huella del horneado).
+// Redefine autosave() de nucleo.js; vive aquí porque nucleo.js cuenta en la huella.
+function autosave(){clearTimeout(_as);_as=setTimeout(async()=>{try{const j=await fetch("/estudio-seleccion.json").then(r=>r.ok?r.json():null).catch(()=>null);if(j&&j.saved&&SAVEDTS&&j.saved!==SAVEDTS){avisoViejo();return}
+ const est=o=>JSON.stringify(o,(k,v)=>v&&typeof v=="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).filter(x=>!(v===o&&["saved","auto","summary"].includes(x))).sort().map(x=>[x,v[x]])):v);
+ if(j&&est(j)===est(st))return;
+ const ts=new Date().toISOString();const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...st,saved:ts,auto:true})});if(r.ok)SAVEDTS=ts}catch(e){}},700)}
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:".c .mini{float:left;width:132px;max-height:120px;object-fit:cover;border-radius:6px;margin:0 10px 4px 0;background:#808080}"}));
 // ---------- panel ----------
 const TABS=[["cortes","Cortes"],["recetas","Recetas"],["estilo","Estilo"],["titulos","Títulos"],["trans","Transiciones"],["efectos","Efectos"],["color","Color"],["sonido","Sonido"],["final","Final"]];let tab="recetas";
