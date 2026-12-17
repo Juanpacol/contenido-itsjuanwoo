@@ -5,7 +5,7 @@ function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return
 const LOGO={claude:"claude",anthropic:"anthropic",aws:"aws",amazon:"aws",google:"googlecloud",cloud:"googlecloud",linkedin:"linkedin",github:"github",docker:"docker",python:"python",fastapi:"fastapi",rust:"rust",react:"react",vercel:"vercel",postgresql:"postgresql",langchain:"langchain",ollama:"ollama",typescript:"typescript",figma:"figma",instagram:"instagram",tiktok:"tiktok"};
 fetch("tarjetas.json").then(r=>r.json()).then(x=>{TARJ=x;CARDKEY=""}).catch(()=>{});
 let RECETAS=[];fetch("recetas.json").then(r=>r.json()).then(x=>{RECETAS=x;renderPanel()}).catch(()=>{});
-function aplicarReceta(r,solo){const P_=r.piezas;const ks=solo?[solo]:Object.keys(P_);ks.forEach(k=>{if(P_[k]!==undefined)st[k]=structuredClone(P_[k])});if(ks.includes("sfx")&&r.sfxMap)st.sfxMap=structuredClone(r.sfxMap);st.receta=solo?st.receta:r.id;commit();lastCap=lastTtl=lastCv="";seek(solo=="cv"?(CVW[2]||CVW[0]).a:solo=="trans"?CLIPS[1].start-1.3:0.3);play()}
+function aplicarReceta(r,solo){const P_=r.piezas;const ks=solo?[solo]:Object.keys(P_);ks.forEach(k=>{if(P_[k]!==undefined)st[k]=structuredClone(P_[k])});if(ks.includes("sfx")&&r.sfxMap)st.sfxMap=structuredClone(r.sfxMap);st.receta=solo?st.receta:r.id;commit();lastCap=lastTtl=lastCv="";seek(solo=="cv"?(CVW[2]||CVW[0]).a:solo=="trans"?CL(1).start-1.3:0.3);play()}
 let PREF={ocultos:[],favoritos:[]},verOcultos=false;
 fetch("/api/prefs").then(r=>r.json()).then(p=>{PREF={ocultos:[],favoritos:[],...p};renderPanel()}).catch(()=>{});
 function savePrefs(){fetch("/api/prefs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(PREF)}).catch(()=>{})}
