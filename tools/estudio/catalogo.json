@@ -80,7 +80,12 @@
   "lbcolor": "#FFFFFF",
   "lbtam": 96,
   "lbfondo": "#000000",
-  "lbpal": 3
+  "lbpal": 3,
+  "escini": 3.4,
+  "escpaso": 0.7,
+  "escdur": 1.4,
+  "escf1": 0.78,
+  "escf2": 0.64
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -1168,6 +1173,68 @@
     "desc": "Vibración leve.",
     "extra": 0,
     "sin_miniatura": "es movimiento: una imagen fija no distingue las opciones"
+   },
+   {
+    "id": "encogimiento",
+    "nombre": "Encogimiento escalonado",
+    "desc": "Tu video se encoge en dos saltos secos dentro de un marco negro y vuelve a su tamaño. Funciona bien al final del gancho. (de @anyway.julia)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Encogimiento escalonado",
+     "controles": [
+      [
+       "escini",
+       "Segundo en que empieza",
+       0,
+       30,
+       0.1,
+       " s"
+      ],
+      [
+       "escpaso",
+       "Duración de cada salto",
+       0.2,
+       2,
+       0.05,
+       " s"
+      ],
+      [
+       "escdur",
+       "Cuánto dura el marco",
+       0.4,
+       6,
+       0.1,
+       " s"
+      ],
+      [
+       "escf1",
+       "Tamaño del primer salto",
+       0.3,
+       1,
+       0.01,
+       ""
+      ],
+      [
+       "escf2",
+       "Tamaño del segundo salto",
+       0.2,
+       1,
+       0.01,
+       ""
+      ]
+     ],
+     "original": {
+      "etiqueta": "Medidas del original",
+      "valores": {
+       "escini": 3.4,
+       "escpaso": 0.7,
+       "escdur": 1.4,
+       "escf1": 0.78,
+       "escf2": 0.64
+      }
+     }
+    },
+    "sin_miniatura": "es un movimiento por pasos: una imagen fija no lo distingue"
    }
   ],
   "cv": [

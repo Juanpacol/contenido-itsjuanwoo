@@ -17,6 +17,7 @@ COLOR = {  # máscaras de tinta por color
     "claro": lambda f: f.sum(2) > 640,
     "celeste": lambda f: (f[..., 2] > 200) & (f[..., 0] < 150) & (f[..., 1] > 140) & (f[..., 1] < 205) & (f[..., 2] - f[..., 0] > 70),
     "carbon": lambda f: f.sum(2) < 200,
+    "luminoso": lambda f: f.sum(2) >= 150,   # todo lo que NO es el marco negro: mide el tamaño de la ventana de video
 }
 
 

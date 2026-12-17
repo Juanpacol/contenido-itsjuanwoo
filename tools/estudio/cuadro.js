@@ -17,7 +17,7 @@ function frame(force){const t=G;
  else{if(lastCv){lastCv="";dim.style.opacity=0;$("#cur")?.remove()}}
  // cara: efectos
  const ci=clipAt(t),c=CLIPS[ci],p=(t-c.start)/c.dur;
- v.style.transform=sp&&w?(sb?"translateY(-150px)":"translateY(-190px)"):"";$("#inner").style.transform=sp&&w?"":st.face.includes("push-in")&&!w?`scale(${(1+0.045*Math.min(1,(t-c.start)/7)).toFixed(4)})`:"";
+ v.style.transform=sp&&w?(sb?"translateY(-150px)":"translateY(-190px)"):"";$("#inner").style.transform=sp&&w?"":st.face.includes("encogimiento")&&encogeF(t)<1?`scale(${encogeF(t)})`:st.face.includes("push-in")&&!w?`scale(${(1+0.045*Math.min(1,(t-c.start)/7)).toFixed(4)})`:"";
  $("#vig").style.opacity=st.face.includes("vignette")&&!w?.38:0;$("#inner").style.animation=st.face.includes("camera-shake")&&!w?"shake .35s infinite":"";
  // títulos
  let T=TITLES.find(x=>t>=x.a&&t<x.b);if(T&&!T.hook&&!T.cta&&st.title=="paso-serif"&&w&&!(sp&&!intro))T=null;if(ccAt(t)!=null)T=null;const tk=T?T.a+st.title+T.m+T.ac+T.k+(st.title=="nota"?Math.floor(t*22):"")+(st.title=="apilado"&&T.hook?WORDS.filter(w=>w[0]>=T.a-0.05&&w[0]<T.b&&w[0]<=t).length:"")+(st.title=="crece"?Math.floor((t-T.a)*TL().crv):"")+(T.cta&&st.cta=="cta-comentario"?ctaFase(T,t):""):"";

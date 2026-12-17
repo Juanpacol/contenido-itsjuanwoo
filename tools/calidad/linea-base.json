@@ -1,4 +1,12 @@
 {
+ "julia-encogimiento-1": {
+  "ancho": -0.1,
+  "alto_w": 0.0
+ },
+ "julia-encogimiento-2": {
+  "ancho": -0.1,
+  "alto_w": 0.0
+ },
  "julia-golpe-bn": {
   "ancho": -1.2,
   "alto_w": 24.3

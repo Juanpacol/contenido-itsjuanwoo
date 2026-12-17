@@ -1,0 +1,35 @@
+{
+ "descripcion": "Encogimiento escalonado, primer salto (ventana al 78 %) en @anyway.julia — se mide una franja baja (70 a 78 % de alto) donde no hay texto, para no contar los títulos que se salen de la ventana",
+ "referencia": {
+  "video": "referencias/ref-F2NiNx3RZ.mp4",
+  "t": 3.7,
+  "caja": [
+   0,
+   0.7,
+   1,
+   0.78
+  ],
+  "color": "luminoso"
+ },
+ "nuestro": {
+  "color": "luminoso",
+  "caja": [
+   0,
+   0.7,
+   1,
+   0.78
+  ]
+ },
+ "estado": {
+  "face": [
+   "encogimiento"
+  ]
+ },
+ "tlf": {},
+ "t": 3.9,
+ "neutro": true,
+ "texts": {
+  "hookM": "",
+  "hookA": ""
+ }
+}
