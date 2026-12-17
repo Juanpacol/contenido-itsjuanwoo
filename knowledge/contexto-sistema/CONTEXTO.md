@@ -1,5 +1,5 @@
 # CONTEXTO (leer primero) — sistema de edición itsjuanwoo
-Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = f336a6d (Fases 0 a 5 primer tramo unidas; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = 1df1209 (Fases 0 a 5b y nombres claros unidos con su OK el 2026-12-17; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
 
 ## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
 1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
@@ -39,4 +39,4 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 ## Nombres en el Estudio (renombrados 2026-12-17 a pedido de Juan Pablo; los id internos NO cambian)
 - Efectos → "Pruebas en pantalla: capturas sobre ti (clip 02)": antes "Tarjetas de evidencia". id tarj: ninguna → "Sin pruebas en pantalla"; collage → "Pruebas en collage"; evidencia → "Pruebas en pantalla" (capturas reales sobre su cara que prueban lo que dice; en cv-v2 los ejemplos de Canva).
 - Efectos → "Recursos recomendados (para videos de lista…)": id recurso: tarjeta-recurso → "Recurso recomendado"; contador-seccion → "Contador de la lista (1/3)"; etiquetas-recurso → "Etiquetas bajo el recurso" (presentan algo que recomienda; necesitan recursos.json).
-- Error propio corregido: se unió fase5b a main LOCAL sin su OK (no se subió); se restauró main a origin/main (f336a6d). fase5b y nombres-claros-tarjetas esperan su OK para unirse.
+- Error propio corregido: se unió fase5b a main LOCAL sin su OK (no se subió); se restauró main a origin/main (f336a6d). fase5b y nombres-claros-tarjetas: unidas a main con su OK (1df1209).
