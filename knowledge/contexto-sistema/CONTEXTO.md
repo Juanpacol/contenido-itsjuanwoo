@@ -59,3 +59,12 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - Combinaciones: 8 pares de tipografía × 4 paletas = 32; escala por tipografía (Caveat 1,35; Yellowtail 1,3; Instrument Serif 1,2; Montserrat 0,85; Archivo y JetBrains 0,9) para que las manuscritas se lean.
 - NO conectados: 15 estilos de subtítulo (actual, dinamico, una-palabra, entorno, arco, cine, caption-*). Los animados por tiempo no sirven en imagen fija.
 - Aún no ha elegido ninguna variante de subtítulo. Decisión 2026-12-17: dejar estos 5 como están por ahora (no conectar más, no elegir todavía). Ya está en main: el repo vuelve a vivir en main.
+
+## Curso Cooperson (damQlMUf3Y8) — leído por transcripción (2026-12-17), referencias/curso-cooperson-transcripcion.txt (620 fragmentos, ~88 000 letras, subtítulos automáticos)
+- Idea central: un "preset" por estilo que guarda el gusto (gráficos, subtítulos, sonidos, color, exportación). Crear preset nuevo = bajar un video de referencia, analizarlo CUADRO A CUADRO, un efecto a la vez, y guardarlo en carpeta presets/.
+- Regla clave: tras terminar cada video, "agarra todo lo aprendido en las revisiones y guárdalo en el preset" para que el siguiente salga bien a la primera (1–2 rondas de revisión como máximo).
+- Orquestador (edit video) que llama etapas: intake (transcripción con tiempos) → rough cut (quita errores/repeticiones con la transcripción) → pulido de audio (limitador −6 dB) → color (LUT) → gráficos → efectos de sonido (skill con protocolo de qué sonido a qué gráfico + carpeta SFX) → música → revisión humana → exportación (preset fijo).
+- Revisiones: notas dictadas ("más dinámico", "pon grabaciones de pantalla"); el límite no es la técnica sino el gusto.
+- Ya tenemos: recetas + Mis estilos + reglas + correcciones.md + video.sh como orquestador + sonidos por rol. Faltan: "receta propia desde un video terminado", pulido de audio, propuesta de cortes desde la transcripción, revisiones por marca de tiempo.
+- Pendiente de referencias: video de Jad M.H (falta enlace/nombre del canal); segunda pasada de @thelondonfounder; glitch RGB, píldora y marco de visor de sam.john.creates.
+- AVISO: el scratchpad perdió otra vez su carpeta contexto/ (limpieza automática); se restauró desde knowledge/contexto-sistema/. La copia del repositorio es la fuente de verdad.
