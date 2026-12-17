@@ -120,11 +120,12 @@
   "ancho_final": 0.892,
   "alto_relativo_al_ancho": 0.503,
   "letras_por_linea": 4,
-  "implementado": "tamaño, color, 2 líneas y destello verde-naranja-azul (pieza Letras que crecen, 'Como @sam.john.creates')",
+  "implementado": "tamaño, color, 2 líneas, destello verde-naranja-azul y estirado de las últimas letras (OK AY → OKKK AYYY) con distribución y tamaño fijos del texto final (pieza Letras que crecen, botón 'Como @sam.john.creates')",
   "no_implementado": [
-   "estirar las últimas letras de cada palabra con las dos líneas creciendo a la vez (hoy se escribe de izquierda a derecha)",
+   "el reel intercala los estirones con las letras (OKK / A antes de AY); nosotros escribimos todo y luego estiramos, así que llegamos al texto final un paso antes (~33 ms)",
    "fondo crema con línea punteada y marco de visor/mira durante el destello",
-   "el destello final a los 0,567 s que lleva al siguiente tramo"
+   "el destello final a los 0,567 s que lleva al siguiente tramo",
+   "alineación: el reel pone cada línea pegada al margen izquierdo y nosotros las centramos"
   ]
  }
 }

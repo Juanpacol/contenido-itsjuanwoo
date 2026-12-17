@@ -20,15 +20,16 @@
  },
  "texts": {
   "t2k": "",
-  "t2m": "OKKK",
-  "t2a": "AYYY"
+  "t2m": "OK",
+  "t2a": "AY"
  },
  "tlf": {
   "color": "#1D1D1B",
   "canc": 1,
   "lmax": 4,
   "gancho": 82,
-  "destello": 1
+  "destello": 1,
+  "estira": 2
  },
  "t": 13.3,
  "fondoNeutro": true,

@@ -31,7 +31,8 @@
   "destello": 0,
   "dfondo": "#B6B412",
   "dtexto": "#FA7101",
-  "dazul": "#264877"
+  "dazul": "#264877",
+  "estira": 0
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -377,6 +378,14 @@
        "px"
       ],
       [
+       "estira",
+       "Letras finales estiradas (0 = no)",
+       0,
+       6,
+       1,
+       ""
+      ],
+      [
        "color",
        "Color",
        "color"
@@ -413,7 +422,8 @@
        "lmax": 4,
        "gancho": 82,
        "color": "#1D1D1C",
-       "destello": 1
+       "destello": 1,
+       "estira": 2
       }
      }
     }
