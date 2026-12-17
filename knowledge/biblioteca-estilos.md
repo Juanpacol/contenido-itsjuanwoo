@@ -26,7 +26,7 @@ Cada receta lleva una ficha con estas 5 partes. Lo que no se pudo medir se dice.
 Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Títulos, Transiciones, Efectos, Sonido). Las piezas se marcan "de @creador" y los sonidos van en un grupo con su nombre dentro de la biblioteca de Sonido. La línea de tiempo del creador va como reglas dentro de su tarjeta de Recetas. Si algo no cabe en una pestaña existente, preguntar antes de crear otra.
 
 ## Cómo se agrega un referente
-1. Ver el video en el navegador sin iniciar sesión y sacar cuadros cada pocos segundos, con primeros planos donde haya texto o efectos.
+1. Ver el video en el navegador sin iniciar sesión y sacar cuadros cada pocos segundos, con primeros planos donde haya texto o efectos. Para grabarlo con su audio: `node tools/grabar_referencia.mjs <url> <nombre>` (queda en referencias/<nombre>.mp4, local y fuera de git).
 2. Anotar por categoría: subtítulos, títulos, transiciones, efectos sobre la cara, efectos sobre pantallas o documentos, color, stickers u overlays y sonido. Decir qué no se pudo medir (por ejemplo, el audio).
 3. Adaptarlo a la marca: tipografías de assets/fonts, colores con la paleta híbrida (gusto-visual.md). No copiar un diseño ajeno tal cual.
 4. Medir la forma de editar: cortes (diferencia entre cuadros cada 0,2 s), duración de cada toma, cuándo entra cada texto o tarjeta.
