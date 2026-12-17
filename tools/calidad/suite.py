@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Suite de salud del sistema: corre TODAS las comprobaciones automáticas y dice si algo se rompió. No toca ningún video tuyo.
-Uso: python3 tools/calidad/suite.py [--rapida] [--actualizar-base]
+Uso: python3 tools/calidad/suite.py [--rapida] [--sin-videos] [--actualizar-base]
+  --sin-videos        para espacios de trabajo sin la carpeta videos/ (agentes de apoyo): omite lo que necesita tus videos (notas con alcance, anti-parpadeo, casos de calidad); el resto corre igual
   --rapida            salta la prueba de punta a punta y los casos de calidad (solo sintaxis, anti-parpadeo, marcas y catálogo)
   --actualizar-base   guarda las cifras actuales de los casos como línea base (hacerlo solo cuando se verificó que están bien)
 Comprueba: sintaxis de todo · prueba del sistema de punta a punta (video.sh con render en un proyecto aparte) · validar del catálogo ·
@@ -10,7 +11,7 @@ import glob, json, os, re, socket, subprocess, sys, time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(RAIZ)
 BASE_F = "tools/calidad/linea-base.json"
-RAPIDA = "--rapida" in sys.argv; ACTUALIZAR = "--actualizar-base" in sys.argv
+RAPIDA = "--rapida" in sys.argv; ACTUALIZAR = "--actualizar-base" in sys.argv; SIN_VIDEOS = "--sin-videos" in sys.argv
 res = []
 try:  # macOS deja 256 archivos abiertos por proceso: la prueba de ráfaga abre cientos de conexiones y fallaría por el cliente, no por el servidor
     import resource
@@ -208,30 +209,32 @@ def main():
         if srv3: srv3.terminate()
         time.sleep(0.3); shutil.rmtree(d3, ignore_errors=True)
     # 2i) notas con alcance: guardar, listar, borrar, que reglas.py las muestre solo donde corresponde y que no toquen archivos reales
-    try:
-        import hashlib
-        with tempfile.TemporaryDirectory() as td:
-            env = {**os.environ, "NOTAS_ARCHIVO": f"{td}/n.json", "CORRECCIONES_ARCHIVO": f"{td}/c.md"}; open(f"{td}/c.md", "w").write("| Fecha | Video |\n|---|---|\n| 2026-01-01 | x | y | z | No |")
-            rv = lambda *x: subprocess.run([sys.executable, "tools/revisiones.py", "cv-v2", *x], capture_output=True, text=True, env=env)
-            rg = lambda v: subprocess.run([sys.executable, "tools/calidad/reglas.py", v, "--json"], capture_output=True, text=True, env=env)
-            reales = ["tools/estudio/notas.json", "knowledge/correcciones.md"]; h0 = [hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "" for f in reales]
-            solo = rv("0:12 el subtítulo tapa la cara"); sin_escribir = not os.path.exists(f"{td}/n.json")
-            p = rv("0:12 el subtítulo tapa la cara", "--guardar", "--alcance", "perfil"); v = rv("1:05 sobra una pausa", "--guardar", "--alcance", "video"); pz = rv("0:30 el subtítulo es muy grande", "--guardar", "--alcance", "pieza")
-            amb = rv("0:30 texto sin tema", "--guardar", "--alcance", "pieza"); L = json.load(open(f"{td}/n.json"))
-            casos = lambda v_: next((x["casos"] for x in json.loads(rg(v_).stdout) if x["id"] == "notas-guardadas"), [])
-            en_cv, en_otro = casos("cv-v2"), casos("prueba-sistema") if os.path.isdir("videos/prueba-sistema") else None
-            pid = [n["id"] for n in L if n["alcance"] == "perfil"][0]; bor = subprocess.run([sys.executable, "tools/revisiones.py", "--borrar", pid], capture_output=True, text=True, env=env)
-            c = {"sin --guardar no escribe nada": solo.returncode == 0 and sin_escribir,
-                 "guarda perfil, video y pieza (pieza = la activa en esa selección)": all(x.returncode == 0 for x in (p, v, pz)) and [n["alcance"] for n in L] == ["perfil", "video", "pieza"] and L[2]["pieza"] == "palabra-pastilla",
-                 "pieza ambigua se rechaza pidiendo --pieza": amb.returncode != 0 and "--pieza" in amb.stdout and len(L) == 3,
-                 "perfil agrega fila a correcciones.md": open(f"{td}/c.md").read().rstrip().endswith("se muestra en reglas.py |") and open(f"{td}/c.md").read().count("\n") >= 4,
-                 "reglas.py muestra las 3 en cv-v2": len(en_cv) == 3,
-                 "en otro video solo la de perfil": en_otro is None or len(en_otro) == 1,
-                 "borrar quita la nota y reglas.py ya no la muestra": bor.returncode == 0 and len(casos("cv-v2")) == 2,
-                 "no toca notas.json ni correcciones.md reales": h0 == [hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "" for f in reales]}
-            malos = [k for k, ok in c.items() if not ok]
-            registrar("notas con alcance: guardar, listar/borrar, reglas.py las aplica donde toca", not malos, "; ".join(malos)[:170])
-    except Exception as e: registrar("notas con alcance", False, str(e)[:110])
+    if SIN_VIDEOS: registrar("notas con alcance: guardar, listar/borrar, reglas.py las aplica donde toca", True, "omitida: --sin-videos")
+    else:
+        try:
+            import hashlib
+            with tempfile.TemporaryDirectory() as td:
+                env = {**os.environ, "NOTAS_ARCHIVO": f"{td}/n.json", "CORRECCIONES_ARCHIVO": f"{td}/c.md"}; open(f"{td}/c.md", "w").write("| Fecha | Video |\n|---|---|\n| 2026-01-01 | x | y | z | No |")
+                rv = lambda *x: subprocess.run([sys.executable, "tools/revisiones.py", "cv-v2", *x], capture_output=True, text=True, env=env)
+                rg = lambda v: subprocess.run([sys.executable, "tools/calidad/reglas.py", v, "--json"], capture_output=True, text=True, env=env)
+                reales = ["tools/estudio/notas.json", "knowledge/correcciones.md"]; h0 = [hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "" for f in reales]
+                solo = rv("0:12 el subtítulo tapa la cara"); sin_escribir = not os.path.exists(f"{td}/n.json")
+                p = rv("0:12 el subtítulo tapa la cara", "--guardar", "--alcance", "perfil"); v = rv("1:05 sobra una pausa", "--guardar", "--alcance", "video"); pz = rv("0:30 el subtítulo es muy grande", "--guardar", "--alcance", "pieza")
+                amb = rv("0:30 texto sin tema", "--guardar", "--alcance", "pieza"); L = json.load(open(f"{td}/n.json"))
+                casos = lambda v_: next((x["casos"] for x in json.loads(rg(v_).stdout) if x["id"] == "notas-guardadas"), [])
+                en_cv, en_otro = casos("cv-v2"), casos("prueba-sistema") if os.path.isdir("videos/prueba-sistema") else None
+                pid = [n["id"] for n in L if n["alcance"] == "perfil"][0]; bor = subprocess.run([sys.executable, "tools/revisiones.py", "--borrar", pid], capture_output=True, text=True, env=env)
+                c = {"sin --guardar no escribe nada": solo.returncode == 0 and sin_escribir,
+                     "guarda perfil, video y pieza (pieza = la activa en esa selección)": all(x.returncode == 0 for x in (p, v, pz)) and [n["alcance"] for n in L] == ["perfil", "video", "pieza"] and L[2]["pieza"] == "palabra-pastilla",
+                     "pieza ambigua se rechaza pidiendo --pieza": amb.returncode != 0 and "--pieza" in amb.stdout and len(L) == 3,
+                     "perfil agrega fila a correcciones.md": open(f"{td}/c.md").read().rstrip().endswith("se muestra en reglas.py |") and open(f"{td}/c.md").read().count("\n") >= 4,
+                     "reglas.py muestra las 3 en cv-v2": len(en_cv) == 3,
+                     "en otro video solo la de perfil": en_otro is None or len(en_otro) == 1,
+                     "borrar quita la nota y reglas.py ya no la muestra": bor.returncode == 0 and len(casos("cv-v2")) == 2,
+                     "no toca notas.json ni correcciones.md reales": h0 == [hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "" for f in reales]}
+                malos = [k for k, ok in c.items() if not ok]
+                registrar("notas con alcance: guardar, listar/borrar, reglas.py las aplica donde toca", not malos, "; ".join(malos)[:170])
+        except Exception as e: registrar("notas con alcance", False, str(e)[:110])
     # 2j) etapa 4: cambios visuales por minuto (cuenta exacta, sin contar recortes de borde) y sonoridad por plataforma
     try:
         sp = importlib.util.spec_from_file_location("rg", "tools/calidad/reglas.py"); rg = importlib.util.module_from_spec(sp); sp.loader.exec_module(rg)
@@ -267,25 +270,27 @@ def main():
             registrar("comprobador de reglas de edición corre sin romperse", "Traceback" not in out and "Reglas de edición" in out)
         else: registrar("prueba de punta a punta", True, "omitida: falta referencias/ref-DzV8EyqJu.mp4")
     # 5) servidor para las pruebas de página: anti-parpadeo
-    p = puerto_libre()
-    srv = subprocess.Popen([sys.executable, "server.py", str(p)], cwd="videos/cv-v2", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    try:
-        for _ in range(50):
-            try: socket.create_connection(("127.0.0.1", p), 0.2).close(); break
-            except OSError: time.sleep(0.1)
-        from concurrent.futures import ThreadPoolExecutor
-        import urllib.request
-        def pedir(i):
-            try: urllib.request.urlopen(f"http://127.0.0.1:{p}/_estudio/{['nucleo.js', 'escena.js', 'cuadro.js', 'panel.js', 'catalogo.json'][i % 5]}", timeout=15).read(); return None
-            except Exception as e: return str(getattr(e, "reason", e))[:50]
-        with ThreadPoolExecutor(max_workers=64) as ex: fallos = [x for x in ex.map(pedir, range(400)) if x]  # 64 conexiones a la vez: más que cualquier carga real del navegador
-        registrar("el servidor del Estudio aguanta 400 peticiones con 64 a la vez", not fallos, f"{len(fallos)} fallaron: {sorted(set(fallos))[:2]} (la cola de conexiones se llena y la página carga a medias)" if fallos else "")
-        rc, out = ejecutar(["node", "tools/calidad/parpadeo.mjs", str(p)], 400)
-        n = out.count("\nok ") + (1 if out.startswith("ok ") else 0)
-        registrar("anti-parpadeo de los estilos de subtítulo", rc == 0 and "Sin parpadeo" in out, "" if rc == 0 else out.strip().split("\n")[-1][:100])
-    finally: srv.kill()
+    if SIN_VIDEOS: registrar("anti-parpadeo de los estilos de subtítulo", True, "omitida: --sin-videos")
+    else:
+        p = puerto_libre()
+        srv = subprocess.Popen([sys.executable, "server.py", str(p)], cwd="videos/cv-v2", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(50):
+                try: socket.create_connection(("127.0.0.1", p), 0.2).close(); break
+                except OSError: time.sleep(0.1)
+            from concurrent.futures import ThreadPoolExecutor
+            import urllib.request
+            def pedir(i):
+                try: urllib.request.urlopen(f"http://127.0.0.1:{p}/_estudio/{['nucleo.js', 'escena.js', 'cuadro.js', 'panel.js', 'catalogo.json'][i % 5]}", timeout=15).read(); return None
+                except Exception as e: return str(getattr(e, "reason", e))[:50]
+            with ThreadPoolExecutor(max_workers=64) as ex: fallos = [x for x in ex.map(pedir, range(400)) if x]  # 64 conexiones a la vez: más que cualquier carga real del navegador
+            registrar("el servidor del Estudio aguanta 400 peticiones con 64 a la vez", not fallos, f"{len(fallos)} fallaron: {sorted(set(fallos))[:2]} (la cola de conexiones se llena y la página carga a medias)" if fallos else "")
+            rc, out = ejecutar(["node", "tools/calidad/parpadeo.mjs", str(p)], 400)
+            n = out.count("\nok ") + (1 if out.startswith("ok ") else 0)
+            registrar("anti-parpadeo de los estilos de subtítulo", rc == 0 and "Sin parpadeo" in out, "" if rc == 0 else out.strip().split("\n")[-1][:100])
+        finally: srv.kill()
     # 6) casos de calidad contra la línea base
-    if not RAPIDA:
+    if not RAPIDA and not SIN_VIDEOS:
         base = json.load(open(BASE_F)) if os.path.exists(BASE_F) else {}; nueva = {}; reg = []
         for f in sorted(glob.glob("tools/calidad/casos/*.json")):
             nombre = os.path.basename(f)[:-5]

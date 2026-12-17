@@ -9,6 +9,9 @@
 - Nada de `videos/`, `referencias/`, claves ni servicios externos para el trabajador.
 - Todo lo que entrega se verifica contra los archivos reales antes de unirlo. Ya se equivocó una vez (describió mal la suite).
 
+## Instrucciones para el trabajador
+`AGENTS.md` en la raíz (Antigravity lo lee solo; `CLAUDE.md` no). Es corto y solo trae lo que cambia para un trabajador; los datos del proyecto siguen en `CLAUDE.md`. Para verificarse sin tus videos: `python3 tools/calidad/suite.py --sin-videos --rapida`.
+
 ## Cómo se lanza
 `orca orchestration worker-start --spec "<tarea>" --worktree new-top-level --repo path:<repo> --name <nombre> --agent antigravity --model gemini-4-neon-low`
 
