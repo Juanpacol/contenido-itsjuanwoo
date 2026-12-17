@@ -7,7 +7,7 @@
   const tlw = $("#tlw"); if (!tlw || !cv) return;
   let Z = 1;
   const fmt1 = t => Math.floor(t / 60) + ":" + (t % 60).toFixed(1).padStart(4, "0");
-  const css = document.createElement("style"); css.textContent = "#tls{overflow-x:auto;overflow-y:hidden;border-radius:8px}#tl{touch-action:none;cursor:crosshair}#tlz{display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:11px;color:#999}#tlz .btn{padding:2px 9px}#tltip{position:fixed;z-index:9999;background:#000d;color:#fff;font:11px system-ui;padding:3px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap}"; document.head.appendChild(css);
+  const css = document.createElement("style"); css.textContent = "#tls{overflow-x:auto;overflow-y:hidden;border-radius:8px;scrollbar-width:thin;scrollbar-color:#3a3a42 #111114}#tls::-webkit-scrollbar{height:8px}#tls::-webkit-scrollbar-track{background:#111114}#tls::-webkit-scrollbar-thumb{background:#3a3a42;border-radius:4px}#tl{touch-action:none;cursor:crosshair}#tlz{display:flex;gap:6px;align-items:center;margin:0 0 6px;font-size:11px;color:#999}#tlz .btn{padding:2px 9px}#tltip{position:fixed;z-index:9999;background:#000d;color:#fff;font:11px system-ui;padding:3px 8px;border-radius:6px;pointer-events:none;display:none;white-space:nowrap}"; document.head.appendChild(css);
   const sc = document.createElement("div"); sc.id = "tls"; cv.parentNode.insertBefore(sc, cv); sc.appendChild(cv);
   const zb = document.createElement("div"); zb.id = "tlz"; zb.innerHTML = '<button class="btn" id="zMenos" title="Alejar">－</button><button class="btn" id="zMas" title="Acercar">＋</button><button class="btn" id="zTodo" title="Ver todo el video">Ver todo</button><span id="zInfo"></span><span style="margin-left:auto">Arrastra para recorrer · Alt: sin imán · Ctrl+rueda: zoom · «,» «.»: un fotograma</span>';
   tlw.insertBefore(zb, sc);
@@ -24,7 +24,7 @@
   function etiqueta(e, t, w) {
     const c = CLIPS.find(c => t >= c.start && t < c.start + c.dur) || CLIPS[CLIPS.length - 1], pw = w || palabraEn(t);
     tip.textContent = fmt1(t) + " · " + (c ? c.id : "") + (pw ? " · «" + pw[2] + "»" : "") + (w ? " ⌖" : "");
-    tip.style.display = "block"; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + "px"; tip.style.top = (cv.getBoundingClientRect().top - 26) + "px";
+    tip.style.display = "block"; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 12) + "px"; tip.style.top = (cv.getBoundingClientRect().top + 3) + "px";   // sobre la fila de nombres de clip, sin tapar palabras ni el texto de ayuda
   }
   let arrastrando = false, ultimo = 0;
   const ir = (e, forzar) => { const s = imantar(tAt(e), e); etiqueta(e, s.t, s.w); const ahora = performance.now(); if (arrastrando && (forzar || ahora - ultimo > 40)) { ultimo = ahora; seek(s.t) } };
