@@ -35,3 +35,8 @@ Glitch RGB ("directly/on your/timeline"), píldora "Invideo" de 7 estilos, marco
 
 ## Aviso sobre el scratchpad
 El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.mjs, backups de selección sel*.bak…) por una limpieza automática; solo sobrevivió contexto/. Por eso todo lo reutilizable vive en tools/ y la copia durable de estos archivos en knowledge/contexto-sistema/. Herramientas fijas que sustituyen a los scripts perdidos: tools/grabar_referencia.mjs, tools/calidad/evaluar.mjs.
+
+## Nombres en el Estudio (renombrados 2026-12-17 a pedido de Juan Pablo; los id internos NO cambian)
+- Efectos → "Pruebas en pantalla: capturas sobre ti (clip 02)": antes "Tarjetas de evidencia". id tarj: ninguna → "Sin pruebas en pantalla"; collage → "Pruebas en collage"; evidencia → "Pruebas en pantalla" (capturas reales sobre su cara que prueban lo que dice; en cv-v2 los ejemplos de Canva).
+- Efectos → "Recursos recomendados (para videos de lista…)": id recurso: tarjeta-recurso → "Recurso recomendado"; contador-seccion → "Contador de la lista (1/3)"; etiquetas-recurso → "Etiquetas bajo el recurso" (presentan algo que recomienda; necesitan recursos.json).
+- Error propio corregido: se unió fase5b a main LOCAL sin su OK (no se subió); se restauró main a origin/main (f336a6d). fase5b y nombres-claros-tarjetas esperan su OK para unirse.

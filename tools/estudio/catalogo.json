@@ -1171,13 +1171,13 @@
   "tarj": [
    {
     "id": "ninguna",
-    "nombre": "Sin tarjetas",
-    "desc": "No se muestran ejemplos.",
+    "nombre": "Sin pruebas en pantalla",
+    "desc": "No se muestran capturas sobre tu cara.",
     "sin_miniatura": "depende del momento y de la tarjeta: una imagen fija sale igual"
    },
    {
     "id": "collage",
-    "nombre": "Collage que se va llenando",
+    "nombre": "Pruebas en collage",
     "desc": "Las imágenes aparecen de golpe una por una, encimadas arriba de tu cabeza, y se van todas juntas en el siguiente corte. (de @thelondonfounder)",
     "extra": 1,
     "ajustes": {
@@ -1205,8 +1205,8 @@
    },
    {
     "id": "evidencia",
-    "nombre": "Tarjetas de evidencia",
-    "desc": "Ejemplos reales de formato Canva que van apareciendo en grupo mientras explicas. Corte seco, sin animación, con una burbuja suave. (de @allenvert · camino)",
+    "nombre": "Pruebas en pantalla",
+    "desc": "Capturas reales que aparecen sobre ti cuando dices una palabra clave, para probar lo que estás diciendo (en cv-v2, los ejemplos de Canva). Corte seco, sin animación.",
     "sin_miniatura": "depende del momento y de la tarjeta: una imagen fija sale igual"
    }
   ],
@@ -1272,10 +1272,10 @@
   "recurso": [
    {
     "id": "tarjeta-recurso",
-    "nombre": "Tarjeta de recurso",
-    "desc": "Tarjeta blanca con la captura real, el título, el canal y las vistas del recurso que recomiendas; entra con un fundido en su sección. Necesita recursos.json. (de un reel de 3 cursos)",
+    "nombre": "Recurso recomendado",
+    "desc": "Tarjeta con el título, el canal y las vistas de un curso, herramienta o video que recomiendas, con su captura real. Para videos de lista de recomendaciones. Necesita recursos.json. (de un reel de 3 cursos)",
     "ajustes": {
-     "titulo": "Tarjeta de recurso",
+     "titulo": "Recurso recomendado",
      "controles": [
       [
        "rcy",
@@ -1298,10 +1298,10 @@
    },
    {
     "id": "contador-seccion",
-    "nombre": "Contador de sección",
-    "desc": "Indicador 1/3, 2/3, 3/3 arriba de la tarjeta: dice en qué punto de la lista vas. Necesita recursos.json. (de un reel de 3 cursos)",
+    "nombre": "Contador de la lista (1/3)",
+    "desc": "Indicador 1/3, 2/3, 3/3 arriba del recurso: dice en qué punto de la lista vas. Necesita recursos.json. (de un reel de 3 cursos)",
     "ajustes": {
-     "titulo": "Contador de sección",
+     "titulo": "Contador de la lista (1/3)",
      "controles": [
       [
        "rcs",
@@ -1316,10 +1316,10 @@
    },
    {
     "id": "etiquetas-recurso",
-    "nombre": "Etiquetas",
-    "desc": "Rectángulos blancos con palabras clave que aparecen bajo la tarjeta, una tras otra, cuando las dices. Necesita recursos.json. (de un reel de 3 cursos)",
+    "nombre": "Etiquetas bajo el recurso",
+    "desc": "Rectángulos blancos con palabras clave que aparecen bajo el recurso, una tras otra, cuando las dices. Necesita recursos.json. (de un reel de 3 cursos)",
     "ajustes": {
-     "titulo": "Etiquetas",
+     "titulo": "Etiquetas bajo el recurso",
      "controles": [
       [
        "rts",
