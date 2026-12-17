@@ -12,6 +12,8 @@ Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/est
 
 Salud del sistema: `python3 tools/calidad/suite.py` (~2 min) debe dar "TODO EN ORDEN" antes de unir cualquier cambio a main; `./tools/calidad/prueba_sistema.sh` hace la prueba de punta a punta en un proyecto aparte.
 
+Revisiones: `python3 tools/revisiones.py <slug> "mm:ss nota"` ubica cada comentario del video final (clip, frase, piezas activas, área); solo lee.
+
 Audio: `python3 tools/audio_medir.py <slug>` mide sonoridad, pico, recorte y ruido y propone un ajuste; nunca cambia el audio (regla #5, mantener el audio original).
 
 Propuesta de cortes: `python3 tools/proponer_cortes.py <slug>` sugiere qué quitar desde la transcripción (solo propone, nunca escribe cortes.json).

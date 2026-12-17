@@ -1,5 +1,5 @@
 # CONTEXTO (leer primero) — sistema de edición itsjuanwoo
-Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = c6ffbbe (todo lo anterior + propuesta de cortes; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = c668a6f (todo lo anterior + medidor de audio; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
 
 ## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
 1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
@@ -83,9 +83,15 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - Suite: +1 comprobación (12/12, 60 s): tartamudeo 5,8→6,2; toma 10,0→14,0; texto normal sin propuestas; lo ya cortado no se repite; cortes.json intacto. Verificado con sabotaje (apagar ambas extensiones → falla "toma False").
 - Pendiente de la lista del curso de Cooperson: pulido de audio (limitador −6 dB, ruido), revisiones por marca de tiempo. Jad M.H sigue sin enlace.
 
-## Medidor de audio (rama audio-medir, pendiente de unir) — Fase 8
+## Medidor de audio (UNIDO a main, c668a6f) — Fase 8
 - tools/audio_medir.py <slug> [--json] [--copia-prueba] | --archivo ...: ffmpeg ebur128 + astats; NO cambia audio (regla #5). Mide LUFS, pico real, factor plano (recorte), piso de ruido (p10 de ventanas 0,1 s; None si no hay pausas: relación voz-ruido < 6 dB), voz (p90), relación; propone ganancia y cadena (highpass 80 Hz + volume + alimiter) solo como texto; --copia-prueba escribe videos/<slug>/audio-pulido/*.wav (no entra al render).
 - Umbrales iniciales NO medidos en sus videos (reglas-edicion.json → audio): pico ≤ −1 dBTP, LUFS −20…−12, objetivo −16, ruido ≤ −50 dBFS, relación ≥ 25 dB, limitador −3 dBFS. El limitador −6 dB del curso de Cooperson no se verificó.
 - Defectos encontrados por las pruebas y arreglados: (1) leía la PRIMERA línea del registro de ebur128 (−70 LUFS siempre) en vez del resumen final; (2) avisaba "ruido alto" en señales continuas (ahora no inventa fondo sin pausas); (3) se rompía con un clip en silencio digital (cv-v2 04-cierre).
 - Medidas reales de cv-v2 (solo lectura): 01-gancho −16,9 LUFS / pico −0,7 dBTP / fondo −42 dBFS / relación 27 dB; 02-formato-canva −16,8 / −0,6 / −41 / 26; 03-recorrido-cv −18,5 / −0,5 / −33 / 16 (voz poco sobre el ruido); 04-cierre: silencio total. Picos justo sobre el −1 dBTP inicial; sonoridad cerca del objetivo −16.
 - Suite: +2 comprobaciones (14/14, ~60 s); sabotaje (leer la primera coincidencia) detectado.
+
+## Revisiones por marca de tiempo (rama revisiones-tiempo, pendiente de unir) — Fase 9
+- tools/revisiones.py <slug> "mm:ss nota" [--archivo f.txt] [--json]: SOLO LEE. Tiempo del video FINAL (estudio-data-cortado.json) → clip, segundo dentro del clip, frase (±2 s), piezas activas (sub/title/trans/recurso de la selección), aviso si cae a <0,5 s del borde de un clip, y área del sistema por palabras clave (subtítulo, título, transición, recurso, audio, corte). Tema no reconocido: lo dice, no adivina.
+- Defectos encontrados al ensayar y arreglados: "subtítulo" activaba también el área de títulos (contiene "título"; ahora lookbehind) y "9:99" se aceptaba como 639 s (ahora rechaza segundos ≥ 60 en mm:ss).
+- Suite: +1 comprobación (15/15, ~61 s); sabotaje (quitar el lookbehind) detectado.
+- Con esto se cierran las 3 piezas del curso de Cooperson que estaban pendientes (cortes, audio, revisiones por tiempo). Quedan: Jad M.H sin enlace, 15 estilos de subtítulo sin conectar, probar en Safari, material propio con recursos reales.

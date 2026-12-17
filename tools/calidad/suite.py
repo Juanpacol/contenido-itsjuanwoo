@@ -109,6 +109,26 @@ def main():
             ok2 = rc == 0 and rc2 == 0 and sin_copia and wavs and lu is not None and abs(lu + 16.0) < 3.0 and h0 == h1
             registrar("audio: medir no escribe nada, la copia de prueba llega a ≈ −16 LUFS y el clip original queda intacto", bool(ok2), "" if ok2 else f"copia={bool(wavs)}, LUFS copia={lu}, clip intacto={h0 == h1}")
     except Exception as e: registrar("medidor de audio", False, str(e)[:110])
+    # 2e) revisiones por tiempo: ubica bien el clip y la frase, separa subtítulo de título, rechaza tiempos mal escritos y no escribe nada
+    try:
+        import hashlib
+        sp = importlib.util.spec_from_file_location("rv", "tools/revisiones.py"); rv = importlib.util.module_from_spec(sp); sp.loader.exec_module(rv)
+        datos = {"clips": [{"id": "a", "start": 0.0, "dur": 10.0}, {"id": "b", "start": 10.0, "dur": 10.0}], "total": 20.0,
+                 "words": [[1.0, 1.4, "hola"], [1.5, 1.9, "mundo"], [12.0, 12.4, "adiós"]]}
+        u = rv.ubicar(datos, {"sub": "x"}, 12.2); u2 = rv.ubicar(datos, {}, 25.0); u3 = rv.ubicar(datos, {}, 1.2)
+        areas = lambda n: [d for rx, d, _ in rv.AREAS if re.search(rx, n, re.I)]
+        try: rv.tiempo("9:99"); malo = False
+        except ValueError: malo = True
+        f = "videos/cv-v2/estudio-seleccion.json"; h0 = hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else ""
+        subprocess.run([sys.executable, "tools/revisiones.py", "cv-v2", "0:12 el subtítulo tapa la cara"], capture_output=True, text=True)
+        solo = (hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "") == h0
+        c = {"clip y tiempo local": u["clip"] == "b" and abs(u["t_en_clip"] - 2.2) < .01 and u["palabra"] == "adiós",
+             "fuera del video": "error" in u2, "frase cercana": "hola" in u3["frase"] and "mundo" in u3["frase"],
+             "subtítulo no cuenta como título": len(areas("el subtítulo tapa")) == 1 and "Subtítulos" in areas("el subtítulo tapa")[0],
+             "título sí": any("Títulos" in d for d in areas("el título es largo")), "9:99 rechazado": malo, "no escribe": solo}
+        malos = [k for k, v in c.items() if not v]
+        registrar("revisiones por tiempo: ubica clip y frase, separa subtítulo de título, rechaza tiempos mal escritos, solo lee", not malos, "; ".join(malos))
+    except Exception as e: registrar("revisiones por tiempo", False, str(e)[:110])
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):
