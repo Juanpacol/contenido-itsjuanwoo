@@ -1,0 +1,79 @@
+{
+ "receta": "samjohncreates-motion",
+ "fuente": "tools/calidad/pantallas.py + revision a ojo de las 14 candidatas (5 descartadas: interfaz de editor o cara)",
+ "pantallas": [
+  {
+   "inicio": 0,
+   "dur": 0.567,
+   "fondo": "#eeede7",
+   "texto": "#1d1d1b",
+   "ancho_auto": 0.917,
+   "lineas": 4
+  },
+  {
+   "inicio": 0.567,
+   "dur": 1.433,
+   "fondo": "#eeeee7",
+   "texto": "#191816",
+   "ancho_auto": 0.675,
+   "lineas": 4
+  },
+  {
+   "inicio": 2,
+   "dur": 1.067,
+   "fondo": "#0c100e",
+   "texto": "#969594",
+   "ancho_auto": 0.742,
+   "lineas": 4
+  },
+  {
+   "inicio": 3.067,
+   "dur": 0.533,
+   "fondo": "#eeede7",
+   "texto": "#181815",
+   "ancho_auto": 0.75,
+   "lineas": 3
+  },
+  {
+   "inicio": 3.6,
+   "dur": 1.367,
+   "fondo": "#0c100e",
+   "texto": "#cbcbc9",
+   "ancho_auto": 0.865,
+   "lineas": 4
+  },
+  {
+   "inicio": 6.967,
+   "dur": 0.733,
+   "fondo": "#fcfcfc",
+   "texto": "#161617",
+   "ancho_auto": 0.756,
+   "lineas": 6
+  },
+  {
+   "inicio": 11.167,
+   "dur": 0.533,
+   "fondo": "#f96a01",
+   "texto": "#3b3c3b",
+   "ancho_auto": 0.833,
+   "lineas": 3
+  },
+  {
+   "inicio": 27.8,
+   "dur": 2.3,
+   "fondo": "#fbfcfb",
+   "texto": "#1b1b1b",
+   "ancho_auto": 0.794,
+   "lineas": 5
+  },
+  {
+   "inicio": 36.267,
+   "dur": 1.466,
+   "fondo": "#ebe6dd",
+   "texto": "#151209",
+   "ancho_auto": 0.848,
+   "lineas": 3
+  }
+ ],
+ "nota": "colores del cuadro, +-4 niveles por compresion; ancho_auto suma bordes ('the problem' da 83 % y a mano 75 %): usar el manual de la receta"
+}
