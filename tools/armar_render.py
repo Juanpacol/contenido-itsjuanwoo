@@ -28,7 +28,10 @@ for f in os.listdir(f"{ROOT}/videos/{slug}/assets/fonts"):
 for f in os.listdir(f"{ROOT}/videos/{slug}/assets/logos"):
     if f.endswith(".svg"):
         shutil.copy2(f"{ROOT}/videos/{slug}/assets/logos/{f}", f"{R}/assets/logos/{f}")
-shutil.copy2(f"{ROOT}/videos/{slug}/assets/cv_color_tapado.png", f"{R}/assets/cv_color_tapado.png")
+# la imagen del CV solo existe en videos con un clip de CV en pantalla; sin ella el render no lleva esa capa (antes fallaba en cualquier otro video)
+TIENE_CV = os.path.exists(f"{ROOT}/videos/{slug}/assets/cv_color_tapado.png")
+if TIENE_CV: shutil.copy2(f"{ROOT}/videos/{slug}/assets/cv_color_tapado.png", f"{R}/assets/cv_color_tapado.png")
+CVI = '<img id="cvi" src="assets/cv_color_tapado.png">' if TIENE_CV else ""
 for c in B["clips"]:
     src = f"{ROOT}/videos/{slug}/assets/render-clips/{c['id']}.mp4"
     dst = f"{R}/assets/{c['id']}.mp4"
@@ -215,7 +218,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
     <div id="inner">
       <div id="face">
     {vid}</div>
-      <div id="cvw"><img id="cvi" src="assets/cv_color_tapado.png"></div>
+      <div id="cvw">{CVI}</div>
     </div>
     <div id="dim" class="ov" style="opacity:0;z-index:3"></div>
     <div id="vig" class="ov" style="opacity:0;z-index:3;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.8) 100%)"></div>
