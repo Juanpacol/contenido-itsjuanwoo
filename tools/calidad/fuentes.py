@@ -15,6 +15,7 @@ COLOR = {  # máscaras de tinta por color
     "oscuro": lambda f: f.sum(2) < 150,
     "naranja": lambda f: (f[..., 0] > 220) & (f[..., 1] > 80) & (f[..., 1] < 150) & (f[..., 2] < 60),
     "claro": lambda f: f.sum(2) > 640,
+    "celeste": lambda f: (f[..., 2] > 200) & (f[..., 0] < 150) & (f[..., 1] > 140) & (f[..., 1] < 205) & (f[..., 2] - f[..., 0] > 70),
     "carbon": lambda f: f.sum(2) < 200,
 }
 

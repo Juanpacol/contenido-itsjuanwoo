@@ -403,5 +403,49 @@
     "Prueba visual: muestra el proceso real en pantalla en vez de contarlo."
    ]
   }
+ },
+ {
+  "id": "anywayjulia-100-dias",
+  "creador": "anyway.julia",
+  "link": "https://www.instagram.com/share/F2NiNx3RZ",
+  "fecha": "2026-12-17",
+  "tema": "100 días de intentar vivir de redes: lo que no pasó y lo que sí (40,7 s, en inglés)",
+  "resumen": "Reel narrado en off donde una creadora alterna 19 planos en 40,7 s: video real y pantallas gráficas de un solo azul, con objetos cotidianos ilustrados (bandeja de aeropuerto, maleta, casillero, taza) como metáfora literal de cada frase. Un giro emocional en gris desenfocado con líneas azules que se acumulan, una franja de video con la palabra clave gigante y un golpe a blanco y negro con una sola palabra en mayúsculas.",
+  "piezas": {
+   "trans": "quiebre-gris",
+   "face": [],
+   "sfx": [
+    "whoosh-grave",
+    "impacto",
+    "golpe-seco",
+    "click-palabra"
+   ]
+  },
+  "reglas": [
+   "Alterna video real y pantalla gráfica de color casi en cada plano: 19 planos en 40,7 s, 2,14 s por plano, sin destellos.",
+   "Un solo color de marca: azul #72A7E0 en 4 de las 8 pantallas de color; negro puro para encuadres de cine y un blanco casi puro (#FAFBFC) como pausa luminosa en el giro positivo (23,3 s).",
+   "Tipografía mixta: sans geométrica extra-gruesa en minúscula para la palabra clave y serif ligera pequeña para los conectores; solo pasa a MAYÚSCULAS en dos golpes puntuales.",
+   "Giro emocional (13,1 a 15,6 s): el mismo plano se vuelve gris y desenfocado y las líneas de texto azul se acumulan una debajo de otra al ritmo de la voz. → pieza «Quiebre en gris con texto».",
+   "Palabra clave gigante (25 a 26,9 s): el video queda en una franja central de un tercio de alto sobre negro y la palabra cruza el borde de la franja. → pieza «Video en franja con palabra gigante».",
+   "Golpe a blanco y negro (36 s): el plano pasa a gris de golpe y una sola palabra en MAYÚSCULAS blancas ocupa la parte de arriba. → pieza «Golpe a blanco y negro».",
+   "Sonido: 36 golpes sonoros en 40 s, casi todos suaves (pop, whoosh, clic, papel) y sincronizados con cada aparición; música instrumental suave debajo de la voz."
+  ],
+  "medidas": {
+   "duracion": 40.7,
+   "formato_original": "720×1280 (9:16)",
+   "cortes": 18,
+   "destellos": 0,
+   "cambios_visuales": 53,
+   "segundos_por_corte": 2.14,
+   "colores": "azul #72A7E0, negro #000000, blanco #FAFBFC; texto blanco #F6F7F7",
+   "calidad": "Comparado con el cuadro del reel (tools/calidad, casos julia-*): ancho de la letra a -1,2 % (golpe a blanco y negro), -0,3 % (franja) y -0,1 % (quiebre) tras ajustar el tamaño (128, 96 y 65 px). La altura y el solape de siluetas (12 a 25 %) salen más bajos porque la tipografía y el reparto de líneas no son idénticos al original.",
+   "fuente_de_la_ficha": "Ficha escrita por Antigravity (gemini-4-neon-medium) y verificada contra las mediciones locales: los 18 cortes y los 8 colores de pantalla coinciden exactamente; la parte interpretada se comprobó mirando la primera hoja de cuadros (los primeros 12 s)."
+  },
+  "anotado_sin_construir": [
+   "Encogimiento escalonado del video con marco negro (3,4 a 4,8 s): requiere escalar el video por pasos; queda para un segundo lote.",
+   "Stickers que aparecen con rebote y collage de muñeca de papel con borde blanco (4,8 a 13 s): dependen de recortes e ilustraciones propias.",
+   "Match-cut por cambio de fondo (7,4 s): requiere el recorte de la persona sobre un fondo que cambia.",
+   "Banda transportadora con bandeja, carpeta con tarjetas y cursor, maleta, casillero y taza que se rompe: ilustraciones que no tenemos."
+  ]
  }
 ]

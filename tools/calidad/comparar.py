@@ -68,9 +68,22 @@ def superponer(ref_f, ref_m, nue_f, nue_m, destino):
     return iou
 
 
-def servidor():
+def proyecto_neutro():
+    """Proyecto temporal con un video sintético, para piezas que alteran el video de atrás y no deben dibujarse sobre el tuyo. Devuelve su carpeta."""
+    d = os.path.join(ROOT, "videos", f"zz-neutro-{os.getpid()}"); os.makedirs(d)
+    for n, o in (("server.py", "../../tools/estudio/server.py"), ("estudio.html", "../../tools/estudio/estudio.html")): os.symlink(o, os.path.join(d, n))
+    clip = os.path.join(d, "neutro.mp4")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=duration=30:size=540x960:rate=30", "-f", "lavfi", "-i", "sine=frequency=300:duration=30", "-c:v", "libx264", "-c:a", "aac", "-shortest", clip], check=True)
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools/ingestar_toma.py"), d, clip, "--nombre", "neutro", "--sin-transcribir"], capture_output=True, check=True)
+    import shutil; shutil.copy(os.path.join(d, "estudio-data.json"), os.path.join(d, "estudio-data-cortado.json")); os.remove(clip)
+    return d
+
+
+def servidor(proyecto=None):
+    # proyecto: carpeta donde corre el servidor (por defecto tu video cv-v2; COMPARAR_PROYECTO la cambia)
+    p0 = proyecto or os.path.join(ROOT, os.environ.get("COMPARAR_PROYECTO", "videos/cv-v2"))
     s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close()
-    proc = subprocess.Popen([sys.executable, "server.py", str(p)], cwd=os.path.join(ROOT, "videos/cv-v2"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = subprocess.Popen([sys.executable, "server.py", str(p)], cwd=p0, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(50):
         try:
             socket.create_connection(("127.0.0.1", p), 0.2).close(); return proc, p
@@ -100,7 +113,8 @@ def main():
     ref = medir(ref_f, COLOR[caso["referencia"]["color"]], cj)
     if not ref:
         sys.exit("No encontré la tinta en el cuadro del original.")
-    proc, puerto = servidor(); salida = os.path.join("/tmp", f"cal_{nombre}.png")
+    neutro = proyecto_neutro() if caso.get("neutro") else None   # "neutro": true → el caso se dibuja sobre un video sintético propio, nunca sobre el tuyo
+    proc, puerto = servidor(neutro); salida = os.path.join("/tmp", f"cal_{nombre}.png")
     try:
         extra = {}; hist = []
         for v in range(vueltas if ajustar else 1):
@@ -145,6 +159,8 @@ def main():
             dest = os.path.join(ROOT, "referencias", f"comparacion_{nombre}.png"); o.save(dest); print("Imagen lado a lado:", dest)
     finally:
         proc.kill()
+        if neutro:
+            import shutil; time.sleep(0.3); shutil.rmtree(neutro, ignore_errors=True)
 
 
 main()

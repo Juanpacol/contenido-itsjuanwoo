@@ -1,4 +1,16 @@
 {
+ "julia-golpe-bn": {
+  "ancho": -1.2,
+  "alto_w": 24.3
+ },
+ "julia-letterbox": {
+  "ancho": -0.3,
+  "alto_w": -43.3
+ },
+ "julia-quiebre-gris": {
+  "ancho": -0.1,
+  "alto_w": -18.1
+ },
  "sam-letras-crecen": {
   "ancho": 0.2,
   "alto_w": 4.9

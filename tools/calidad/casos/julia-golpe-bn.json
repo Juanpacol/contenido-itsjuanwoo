@@ -1,0 +1,48 @@
+{
+ "descripcion": "Golpe a blanco y negro con 'OUT' en @anyway.julia (t=36.5)",
+ "referencia": {
+  "video": "referencias/ref-F2NiNx3RZ.mp4",
+  "t": 36.5,
+  "caja": [
+   0,
+   0.1,
+   1,
+   0.4
+  ],
+  "color": "claro"
+ },
+ "nuestro": {
+  "color": "claro",
+  "caja": [
+   0,
+   0.1,
+   1,
+   0.4
+  ]
+ },
+ "estado": {
+  "trans": "golpe-bn"
+ },
+ "tlf": {
+  "momentos": [
+   10.0
+  ],
+  "bnpal": 1,
+  "dur": 3,
+  "bntam": 128
+ },
+ "palabras": [
+  [
+   9.6,
+   10.0,
+   "bed"
+  ],
+  [
+   10.0,
+   10.5,
+   "out"
+  ]
+ ],
+ "t": 10.3,
+ "neutro": true
+}

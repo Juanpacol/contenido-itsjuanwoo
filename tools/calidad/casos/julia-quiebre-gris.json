@@ -1,0 +1,80 @@
+{
+ "descripcion": "Quiebre en gris con texto: 'and the thing it's all for still hasn't' en @anyway.julia (t=14.6)",
+ "referencia": {
+  "video": "referencias/ref-F2NiNx3RZ.mp4",
+  "t": 14.6,
+  "caja": [
+   0,
+   0.2,
+   1,
+   0.75
+  ],
+  "color": "celeste"
+ },
+ "nuestro": {
+  "color": "celeste",
+  "caja": [
+   0,
+   0.2,
+   1,
+   0.75
+  ]
+ },
+ "estado": {
+  "trans": "quiebre-gris"
+ },
+ "tlf": {
+  "momentos": [
+   10.0
+  ],
+  "qzcolor": "#72A7E0",
+  "qzemoji": "",
+  "qzpal": 6,
+  "dur": 4,
+  "qztam": 65
+ },
+ "palabras": [
+  [
+   10.0,
+   10.2,
+   "and"
+  ],
+  [
+   10.2,
+   10.5,
+   "the"
+  ],
+  [
+   10.5,
+   10.9,
+   "thing"
+  ],
+  [
+   10.9,
+   11.1,
+   "it's"
+  ],
+  [
+   11.1,
+   11.3,
+   "all"
+  ],
+  [
+   11.3,
+   11.5,
+   "for"
+  ],
+  [
+   11.5,
+   11.9,
+   "still"
+  ],
+  [
+   11.9,
+   12.3,
+   "hasn't"
+  ]
+ ],
+ "t": 12.0,
+ "neutro": true
+}

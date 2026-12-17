@@ -64,7 +64,23 @@
   "pesoS": 0,
   "estS": "",
   "colS": "",
-  "escS": 1
+  "escS": 1,
+  "qzblur": 8,
+  "qzgris": 1,
+  "qzcolor": "#FFFFFF",
+  "qzpal": 4,
+  "qztam": 65,
+  "qzemoji": "",
+  "bngris": 1,
+  "bncolor": "#FFFFFF",
+  "bntam": 128,
+  "bntop": 12,
+  "bnpal": 1,
+  "lbalto": 31,
+  "lbcolor": "#FFFFFF",
+  "lbtam": 96,
+  "lbfondo": "#000000",
+  "lbpal": 3
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -915,6 +931,220 @@
     "desc": "Giro y escala.",
     "extra": 0,
     "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
+   },
+   {
+    "id": "quiebre-gris",
+    "nombre": "Quiebre en gris con texto",
+    "desc": "El video se pone gris y desenfocado y encima van las palabras que dices, en bloque grande al centro, una línea tras otra mientras hablas. Sirve para el giro emocional de la historia. (de @anyway.julia)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Quiebre en gris con texto",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.4,
+       4,
+       0.05,
+       " s"
+      ],
+      [
+       "qzpal",
+       "Palabras acumuladas",
+       1,
+       8,
+       1,
+       ""
+      ],
+      [
+       "qztam",
+       "Tamaño máximo de la letra",
+       14,
+       100,
+       1,
+       "px"
+      ],
+      [
+       "qzblur",
+       "Desenfoque del video",
+       0,
+       20,
+       1,
+       "px"
+      ],
+      [
+       "qzgris",
+       "Gris del video",
+       0,
+       1,
+       0.05,
+       ""
+      ],
+      [
+       "qzcolor",
+       "Color de la letra",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Azul y corazón roto del original",
+      "valores": {
+       "qzcolor": "#72A7E0",
+       "qzemoji": "💔"
+      }
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": [
+     [
+      0,
+      "whoosh-grave"
+     ]
+    ]
+   },
+   {
+    "id": "golpe-bn",
+    "nombre": "Golpe a blanco y negro",
+    "desc": "De golpe el video pasa a blanco y negro y arriba aparece UNA palabra gigante en mayúsculas, blanca. Para la palabra más fuerte de la frase. (de @anyway.julia)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Golpe a blanco y negro",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.3,
+       3,
+       0.05,
+       " s"
+      ],
+      [
+       "bnpal",
+       "Palabras",
+       1,
+       2,
+       1,
+       ""
+      ],
+      [
+       "bntam",
+       "Tamaño máximo de la letra",
+       40,
+       200,
+       1,
+       "px"
+      ],
+      [
+       "bntop",
+       "Distancia desde arriba",
+       2,
+       60,
+       1,
+       " %"
+      ],
+      [
+       "bngris",
+       "Gris del video",
+       0,
+       1,
+       0.05,
+       ""
+      ],
+      [
+       "bncolor",
+       "Color de la letra",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Blanco del original",
+      "valores": {
+       "bncolor": "#FFFFFF"
+      }
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": [
+     [
+      0,
+      "impacto"
+     ]
+    ]
+   },
+   {
+    "id": "letterbox",
+    "nombre": "Video en franja con palabra gigante",
+    "desc": "El video se queda en una franja horizontal en medio de una pantalla negra, con la palabra clave gigante cruzando el borde y el resto de la frase pequeña en serif arriba. (de @anyway.julia)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Video en franja con palabra gigante",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.4,
+       4,
+       0.05,
+       " s"
+      ],
+      [
+       "lbpal",
+       "Palabras acumuladas",
+       1,
+       6,
+       1,
+       ""
+      ],
+      [
+       "lbalto",
+       "Alto de la franja de video",
+       15,
+       60,
+       1,
+       " %"
+      ],
+      [
+       "lbtam",
+       "Tamaño máximo de la palabra",
+       40,
+       180,
+       1,
+       "px"
+      ],
+      [
+       "lbcolor",
+       "Color de las letras",
+       "color"
+      ],
+      [
+       "lbfondo",
+       "Color de las bandas",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Negro y blanco del original",
+      "valores": {
+       "lbalto": 31,
+       "lbfondo": "#000000",
+       "lbcolor": "#FFFFFF"
+      }
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": [
+     [
+      0,
+      "golpe-seco"
+     ],
+     [
+      0.12,
+      "click-palabra"
+     ]
+    ]
    }
   ],
   "face": [
