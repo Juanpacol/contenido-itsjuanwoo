@@ -63,7 +63,8 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 3. **Sonidos nuevos**: archivo en `assets/sfx/earshot/<creador>/`, su id en `sonidos` del catálogo y `python3 tools/sfx_index.py`.
 4. **Receta** en `recetas/index.json` y fila en `knowledge/biblioteca-estilos.md`.
 5. **Calidad**: un caso en `tools/calidad/casos/` y `python3 tools/calidad/comparar.py <caso> --lado` (ver `tools/calidad/README.md`).
-6. **Comprobar que no rompiste nada antes de commitear**: con el servidor de un video corriendo, `node tools/calidad/instantanea.mjs <puerto> <carpeta>` antes y después, y `python3 tools/calidad/comparar_instantaneas.py <antes> <después>`. Luego `./tools/video.sh <slug> --sin-render`.
+6. **Anti-parpadeo (subtítulos)**: con el servidor corriendo, `node tools/calidad/parpadeo.mjs <puerto>` debe decir "Sin parpadeo en ningún estilo". Falla si un estilo hace que el Estudio reescriba el subtítulo con HTML idéntico: eso reinicia las animaciones de entrada (pop, barrido) y el subtítulo parpadea en cada palabra. Regla: `PIEZAS.sub[...]` devuelve HTML que solo cambie cuando cambia el contenido; no metas el tiempo `t` en el HTML salvo que el estilo sea animado por tiempo a propósito (como `caption-highlight`).
+7. **Comprobar que no rompiste nada antes de commitear**: con el servidor de un video corriendo, `node tools/calidad/instantanea.mjs <puerto> <carpeta>` antes y después, y `python3 tools/calidad/comparar_instantaneas.py <antes> <después>`. Luego `./tools/video.sh <slug> --sin-render`.
 
 `tools/validar.py` revisa que no haya piezas repetidas, que cada control tenga valor por defecto, que cada sonido exista y que las recetas usen piezas del catálogo. La huella del horneado incluye `catalogo.json` y todos los módulos (menos `panel.js` y `cortes.js`, que no cambian lo horneado).
 
