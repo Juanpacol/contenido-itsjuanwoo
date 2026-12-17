@@ -1,0 +1,1061 @@
+{
+ "_nota": "Catálogo del Estudio. Para agregar una pieza: una entrada aquí (id, nombre, desc, ajustes) y, si dibuja algo nuevo, una función en piezas-<categoría>.js. Ver README.md.",
+ "valores": {
+  "cfont": "caveat",
+  "cpal": 1,
+  "ppfondo": "#A01E24",
+  "pptexto": "#FFFFFF",
+  "ppsize": 22,
+  "crv": 30,
+  "canc": 0.7,
+  "gcolor": "#E11D2E",
+  "gtam": 43,
+  "gsombra": 16,
+  "pfondo": "#F1F0E9",
+  "ptinta": "#1F1F1F",
+  "ptam": 150,
+  "ppal": 2,
+  "color": "#E11D2E",
+  "gancho": 48,
+  "inter": 0.75,
+  "esp": -0.07,
+  "sub": 26,
+  "fondo": "#E11D2E",
+  "letra": "#E7EDDF",
+  "tam": 23,
+  "dur": 1.2,
+  "paso": 0.3,
+  "ancho": 84,
+  "momentos": null
+ },
+ "sonidos": {
+  "pop": "earshot/film/pop.wav",
+  "whoosh": "openverse/whoosh.wav",
+  "tarjeta": "earshot/allenvert-camino/burbuja-tarjeta.wav",
+  "campanita": "earshot/pikacodes/campanita.wav",
+  "cristal": "earshot/pikacodes/cristal-acento.wav",
+  "click-palabra": "earshot/thelondonfounder/click-palabra.wav",
+  "whoosh-grave": "earshot/samjohncreates/whoosh-grave.wav",
+  "subida-corta": "earshot/samjohncreates/subida-corta.wav",
+  "golpe-seco": "earshot/samjohncreates/golpe-seco.wav",
+  "whoosh-papel": "earshot/samjohncreates/whoosh-papel.wav",
+  "latigazo": "earshot/thelondonfounder/latigazo.wav",
+  "obturador": "earshot/thelondonfounder/obturador.wav",
+  "gota": "earshot/thelondonfounder/gota-corte.wav",
+  "teclado": "earshot/film/type.wav",
+  "ding": "earshot/film/success.wav",
+  "impacto": "earshot/itsjuanwoo/golpe-gancho.wav",
+  "subida": "earshot/film/riser.wav",
+  "click": "earshot/film/click.wav"
+ },
+ "ganancia": {
+  "teclado": 0.5
+ },
+ "piezas": {
+  "sub": [
+   {
+    "id": "palabra-pastilla",
+    "nombre": "Pastilla de color",
+    "desc": "La palabra dentro de una caja de color con letra blanca; cambia el color a tu gusto (en el reel salen rojo, azul, rosa y morado). (de @sam.john.creates)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Pastilla de color",
+     "controles": [
+      [
+       "ppsize",
+       "Tamaño",
+       14,
+       40,
+       1,
+       "px"
+      ],
+      [
+       "ppfondo",
+       "Fondo de la caja",
+       "color"
+      ],
+      [
+       "pptexto",
+       "Color de la letra",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Rojo del original",
+      "valores": {
+       "ppfondo": "#A01E24",
+       "pptexto": "#FFFFFF"
+      }
+     },
+     "presets": {
+      "titulo": "Colores del reel",
+      "items": [
+       {
+        "n": "Rojo",
+        "v": {
+         "ppfondo": "#A01E24",
+         "pptexto": "#FFFFFF"
+        }
+       },
+       {
+        "n": "Azul",
+        "v": {
+         "ppfondo": "#1E50D2",
+         "pptexto": "#FFFFFF"
+        }
+       },
+       {
+        "n": "Rosa",
+        "v": {
+         "ppfondo": "#F08CB4",
+         "pptexto": "#FFFFFF"
+        }
+       },
+       {
+        "n": "Morado",
+        "v": {
+         "ppfondo": "#6E28AA",
+         "pptexto": "#FFFFFF"
+        }
+       },
+       {
+        "n": "Amarillo",
+        "v": {
+         "ppfondo": "#FFE14D",
+         "pptexto": "#111111"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "palabra-gigante",
+    "nombre": "Palabra gigante con sombra",
+    "desc": "Una sola palabra a la vez, enorme, en sans negra con sombra suave, un poco a la izquierda o a la derecha de forma alterna; sale sobre tu cámara al decirla. (de @sam.john.creates)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Palabra gigante",
+     "controles": [
+      [
+       "gtam",
+       "Tamaño",
+       24,
+       90,
+       1,
+       "px"
+      ],
+      [
+       "gsombra",
+       "Sombra",
+       0,
+       30,
+       1,
+       "px"
+      ],
+      [
+       "gcolor",
+       "Color",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Naranja del original",
+      "valores": {
+       "gcolor": "#F26E01"
+      }
+     }
+    }
+   },
+   {
+    "id": "palabra-color",
+    "nombre": "Una palabra en bloque de color",
+    "desc": "Solo la palabra que dices, en sans muy gruesa y apretada, color de marca, sin sombra ni caja. (de @thelondonfounder)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Palabra en bloque de color",
+     "controles": [
+      [
+       "sub",
+       "Tamaño",
+       14,
+       40,
+       1,
+       "px"
+      ],
+      [
+       "esp",
+       "Espaciado entre letras",
+       -0.12,
+       0,
+       0.005,
+       "em"
+      ],
+      [
+       "color",
+       "Color",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Azul del original",
+      "valores": {
+       "color": "#0022F6"
+      }
+     }
+    }
+   },
+   {
+    "id": "dinamico",
+    "nombre": "Dinámico (palabra clave + entrada)",
+    "desc": "Tres palabras que van apareciendo con un pop corto al decirse; la clave en serif cursiva amarilla y las cifras en amarillo grueso; la altura varía un poco entre grupos y se queda fija sobre el CV.",
+    "extra": 1
+   },
+   {
+    "id": "tech-bold",
+    "nombre": "Tech blanco",
+    "desc": "Sans blanca semi-gruesa, letras juntas, una frase corta al pecho. (de @allenvert)",
+    "extra": 1
+   },
+   {
+    "id": "una-palabra",
+    "nombre": "Una palabra grande",
+    "desc": "Una sola palabra a la vez, grande y blanca, que cambia con cada palabra dicha. (de @allenvert · camino)",
+    "extra": 1
+   },
+   {
+    "id": "minimal",
+    "nombre": "Minimal limpio",
+    "desc": "Sans pequeña, dos líneas, sin caja, solo sombra suave.",
+    "extra": 1
+   },
+   {
+    "id": "entorno",
+    "nombre": "Entorno (sans + serif cursiva)",
+    "desc": "Blanco sencillo; la palabra clave en Instrument Serif cursiva del color del entorno.",
+    "extra": 1
+   },
+   {
+    "id": "actual",
+    "nombre": "Caja oscura + amarilla",
+    "desc": "1–2 palabras en caja; clave amarilla.",
+    "extra": 1
+   },
+   {
+    "id": "caption-highlight",
+    "nombre": "Barrido rojo TikTok",
+    "desc": "Fondo rojo en la palabra activa.",
+    "extra": 1
+   },
+   {
+    "id": "caption-pill-karaoke",
+    "nombre": "Cápsula karaoke",
+    "desc": "Cápsula blanca; activa en rojo.",
+    "extra": 1
+   },
+   {
+    "id": "caption-kinetic-slam",
+    "nombre": "Una palabra gigante",
+    "desc": "Una palabra que entra alterna.",
+    "extra": 0
+   },
+   {
+    "id": "caption-editorial-emphasis",
+    "nombre": "Editorial",
+    "desc": "Clave grande en serif cursiva roja.",
+    "extra": 1
+   },
+   {
+    "id": "arco",
+    "nombre": "Arco",
+    "desc": "Minúscula pálida en arco sobre la cabeza.",
+    "extra": 0
+   },
+   {
+    "id": "cine",
+    "nombre": "Cine",
+    "desc": "Una palabra con sombra a media altura, tono cálido.",
+    "extra": 0
+   },
+   {
+    "id": "caption-clip-wipe",
+    "nombre": "Revelado con barrido",
+    "desc": "Se descubre de izquierda a derecha.",
+    "extra": 0
+   },
+   {
+    "id": "caption-gradient-fill",
+    "nombre": "Degradado",
+    "desc": "Amarillo a rojo con rebote.",
+    "extra": 0
+   },
+   {
+    "id": "caption-neon-glow",
+    "nombre": "Neón",
+    "desc": "Brillo cian y magenta.",
+    "extra": 0
+   },
+   {
+    "id": "caption-glitch-rgb",
+    "nombre": "Glitch RGB",
+    "desc": "Aberración de color.",
+    "extra": 0
+   },
+   {
+    "id": "caption-matrix-decode",
+    "nombre": "Decodificación",
+    "desc": "Letras que se revelan.",
+    "extra": 0
+   }
+  ],
+  "base": [
+   {
+    "id": "pop",
+    "nombre": "Pop",
+    "desc": "Archivo Black, mayúsculas, clave que rebota."
+   },
+   {
+    "id": "clean",
+    "nombre": "Clean",
+    "desc": "Sans blanca, minúscula, clave en itálica."
+   },
+   {
+    "id": "bold",
+    "nombre": "Bold",
+    "desc": "Negra gruesa en mayúscula."
+   },
+   {
+    "id": "impacto",
+    "nombre": "Impacto",
+    "desc": "Alta y angosta, blanco y amarillo."
+   }
+  ],
+  "title": [
+   {
+    "id": "crece",
+    "nombre": "Letras que crecen",
+    "desc": "El título se escribe letra por letra, muy rápido (30 por segundo) y la palabra crece para llenar el ancho a cada letra. (de @sam.john.creates)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Letras que crecen",
+     "controles": [
+      [
+       "crv",
+       "Velocidad",
+       8,
+       60,
+       1,
+       " letras/s"
+      ],
+      [
+       "canc",
+       "Ancho que llena",
+       0.4,
+       1,
+       0.05,
+       ""
+      ],
+      [
+       "gancho",
+       "Tamaño máximo",
+       24,
+       64,
+       1,
+       "px"
+      ],
+      [
+       "color",
+       "Color",
+       "color"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "apilado",
+    "nombre": "Gancho que se apila",
+    "desc": "El gancho se escribe palabra por palabra al decirlo y se apila en bloque (sans muy gruesa, minúscula, interlineado apretado), con un clic por palabra. (de @thelondonfounder)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Gancho que se apila",
+     "controles": [
+      [
+       "gancho",
+       "Tamaño",
+       24,
+       64,
+       1,
+       "px"
+      ],
+      [
+       "inter",
+       "Interlineado",
+       0.6,
+       1.1,
+       0.01,
+       ""
+      ],
+      [
+       "esp",
+       "Espaciado entre letras",
+       -0.12,
+       0,
+       0.005,
+       "em"
+      ],
+      [
+       "color",
+       "Color",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Azul del original",
+      "valores": {
+       "color": "#0022F6"
+      }
+     }
+    }
+   },
+   {
+    "id": "paso-serif",
+    "nombre": "Paso en serif",
+    "desc": "Encabezado del paso arriba (“1. Tu formato”) que se queda toda la sección; gancho blanco + cursiva amarilla. (de @allenvert)",
+    "extra": 1
+   },
+   {
+    "id": "dos-lineas",
+    "nombre": "Dos líneas: sans + serif grande",
+    "desc": "Línea corta en sans blanca y la palabra clave grande en serif cursiva del color del entorno; se escribe letra por letra. (de @heigijeong · ElevenLabs)",
+    "extra": 1
+   },
+   {
+    "id": "nota",
+    "nombre": "Nota escrita",
+    "desc": "Texto fino en cursiva que se escribe letra por letra con cursor _.",
+    "extra": 1
+   },
+   {
+    "id": "kicker-serif",
+    "nombre": "Etiqueta espaciada + serif grande",
+    "desc": "— TIP 1 — y título grande en serif cursiva del color del entorno.",
+    "extra": 1
+   },
+   {
+    "id": "actual-titulos",
+    "nombre": "Píldora roja + cursiva",
+    "desc": "Etiqueta roja y título con acento en cursiva.",
+    "extra": 1
+   },
+   {
+    "id": "lt-kicker-name",
+    "nombre": "Etiqueta + título grueso",
+    "desc": "Kicker rojo, título pesado y línea.",
+    "extra": 1
+   },
+   {
+    "id": "lt-accent-underline",
+    "nombre": "Subrayado de acento",
+    "desc": "Sube y se dibuja una línea.",
+    "extra": 1
+   },
+   {
+    "id": "lt-bold-block",
+    "nombre": "Bloque oscuro",
+    "desc": "Bloque que entra y texto que golpea.",
+    "extra": 0
+   },
+   {
+    "id": "lt-side-rule",
+    "nombre": "Barra lateral",
+    "desc": "Barra vertical roja.",
+    "extra": 0
+   },
+   {
+    "id": "lt-color-block",
+    "nombre": "Bloque rojo",
+    "desc": "Bloque de color con rebote.",
+    "extra": 0
+   },
+   {
+    "id": "lt-dark-card",
+    "nombre": "Tarjeta oscura",
+    "desc": "Tarjeta carbón con subrayado.",
+    "extra": 0
+   },
+   {
+    "id": "hw-title",
+    "nombre": "Escrito a mano",
+    "desc": "Manuscrito que se revela.",
+    "extra": 0
+   },
+   {
+    "id": "yt-prism-title",
+    "nombre": "Prisma",
+    "desc": "Franjas rojo/azul.",
+    "extra": 0
+   }
+  ],
+  "trans": [
+   {
+    "id": "corte-papel",
+    "nombre": "Corte a pantalla de papel",
+    "desc": "Pantalla color crema con la palabra que dices en mayúscula negra gigante, dos líneas punteadas arriba y abajo, y tu voz sigue. Entra de golpe. (de @sam.john.creates)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Pantalla de papel",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.4,
+       2.5,
+       0.05,
+       " s"
+      ],
+      [
+       "ptam",
+       "Tamaño máximo de la palabra",
+       30,
+       160,
+       1,
+       "px"
+      ],
+      [
+       "ppal",
+       "Palabras por pantalla",
+       1,
+       3,
+       1,
+       ""
+      ],
+      [
+       "pfondo",
+       "Fondo",
+       "color"
+      ],
+      [
+       "ptinta",
+       "Color de la letra y las líneas",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Crema y tinta del original",
+      "valores": {
+       "pfondo": "#F1F0E9",
+       "ptinta": "#1F1F1F"
+      }
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": [
+     [
+      0,
+      "whoosh-papel"
+     ],
+     [
+      0.09,
+      "golpe-seco"
+     ]
+    ]
+   },
+   {
+    "id": "corte-color",
+    "nombre": "Corte a pantalla de color",
+    "desc": "En cada cambio de toma, 1,2 s de pantalla de color plano con la palabra que dices escrita a mano, pequeña, al centro; tu voz sigue. Corte seco, sin animación. (de @thelondonfounder)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Pantalla de color",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.4,
+       2.5,
+       0.05,
+       " s"
+      ],
+      [
+       "tam",
+       "Tamaño de la palabra (escrita a mano)",
+       12,
+       40,
+       1,
+       "px"
+      ],
+      [
+       "cpal",
+       "Palabras por pantalla",
+       1,
+       3,
+       1,
+       ""
+      ],
+      [
+       "fondo",
+       "Fondo",
+       "color"
+      ],
+      [
+       "letra",
+       "Color de la letra",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Azul del original",
+      "valores": {
+       "letra": "#E7EDDF",
+       "fondo": "#2D4BF7"
+      }
+     },
+     "presets": {
+      "titulo": "Estilos",
+      "items": [
+       {
+        "n": "Manuscrita azul (thelondonfounder)",
+        "v": {
+         "cfont": "caveat",
+         "fondo": "#2D4BF7",
+         "letra": "#E7EDDF"
+        }
+       },
+       {
+        "n": "Gruesa naranja (sam.john.creates)",
+        "v": {
+         "cfont": "bold",
+         "fondo": "#FC6100",
+         "letra": "#333331",
+         "cpal": 2
+        }
+       },
+       {
+        "n": "Gruesa negra (sam.john.creates)",
+        "v": {
+         "cfont": "bold",
+         "fondo": "#24251E",
+         "letra": "#E8E8E7",
+         "cpal": 1
+        }
+       }
+      ]
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": [
+     [
+      0,
+      "latigazo"
+     ],
+     [
+      0.12,
+      "obturador"
+     ]
+    ]
+   },
+   {
+    "id": "empuje-abajo",
+    "nombre": "Empuje desde arriba",
+    "desc": "La escena nueva baja desde arriba y empuja la anterior, 0,23 s. Verificado en el reel. (de @allenvert)",
+    "extra": 1
+   },
+   {
+    "id": "corte-limpio",
+    "nombre": "Corte limpio",
+    "desc": "Salto directo. Lo más rápido.",
+    "extra": 1
+   },
+   {
+    "id": "fade-through",
+    "nombre": "Desvanecer",
+    "desc": "Pasa por negro.",
+    "extra": 0
+   },
+   {
+    "id": "whip-pan-cut",
+    "nombre": "Barrido de cámara",
+    "desc": "Entra lateral con desenfoque.",
+    "extra": 1
+   },
+   {
+    "id": "cinematic-zoom",
+    "nombre": "Zoom con desenfoque",
+    "desc": "Entra desde un zoom.",
+    "extra": 1
+   },
+   {
+    "id": "flash-through-white",
+    "nombre": "Flash blanco",
+    "desc": "Destello entre escenas.",
+    "extra": 0
+   },
+   {
+    "id": "glitch",
+    "nombre": "Glitch",
+    "desc": "Interferencia digital.",
+    "extra": 0
+   },
+   {
+    "id": "iris-reveal",
+    "nombre": "Iris",
+    "desc": "Un círculo que se abre.",
+    "extra": 0
+   },
+   {
+    "id": "transitions-push",
+    "nombre": "Empujar",
+    "desc": "Sube desde abajo.",
+    "extra": 0
+   },
+   {
+    "id": "swirl-vortex",
+    "nombre": "Remolino",
+    "desc": "Giro y escala.",
+    "extra": 0
+   }
+  ],
+  "face": [
+   {
+    "id": "push-in",
+    "nombre": "Empuje lento",
+    "desc": "Zoom lento en cada toma tuya.",
+    "extra": 1
+   },
+   {
+    "id": "vignette",
+    "nombre": "Viñeta",
+    "desc": "Oscurece los bordes.",
+    "extra": 0
+   },
+   {
+    "id": "camera-shake",
+    "nombre": "Cámara en mano",
+    "desc": "Vibración leve.",
+    "extra": 0
+   }
+  ],
+  "cv": [
+   {
+    "id": "difuminado-alterna",
+    "nombre": "Difuminado, vuelve a cámara",
+    "desc": "Tu video se difumina y el CV entra como hoja, sin zoom, unos 3 s por parte; entre una y otra vuelves a tu cámara.",
+    "extra": 1
+   },
+   {
+    "id": "split-difuminado",
+    "nombre": "Cara arriba, CV abajo con zoom y difuminado",
+    "desc": "Pantalla dividida: tu cámara arriba y abajo la hoja con zoom, foco y fondo difuminado.",
+    "extra": 1
+   },
+   {
+    "id": "split-abajo",
+    "nombre": "Cara arriba, CV abajo con zoom",
+    "desc": "Pantalla dividida sin difuminado (al empezar, la hoja completa difuminada unos segundos). Dejas de alternar: tu cámara queda arriba y la hoja de vida abajo, con foco y zoom en la parte que nombras mientras explicas.",
+    "extra": 1
+   },
+   {
+    "id": "zoom-combo",
+    "nombre": "Combinado: fondo difuminado + atenuar + zoom",
+    "desc": "El CV entra como hoja sobre tu video difuminado, se atenúa todo menos la parte que nombras, hace zoom a esa parte y vuelve a tu cámara. Alterna CV y cámara.",
+    "extra": 1
+   },
+   {
+    "id": "zoom-alterna",
+    "nombre": "Zoom y vuelta a cámara",
+    "desc": "Muestra cada parte del CV con zoom unos 3 s y vuelve a ti entre una y otra. Alterna CV y cámara.",
+    "extra": 1
+   },
+   {
+    "id": "notas-campo",
+    "nombre": "Notas de campo",
+    "desc": "Hoja cuadriculada a pantalla completa: etiqueta, título en serif con cursiva de color y la parte del CV como figura. (de @allenvert)",
+    "extra": 1
+   },
+   {
+    "id": "fondo-difuminado",
+    "nombre": "Hoja sobre fondo difuminado",
+    "desc": "Tu video se difumina detrás y el CV entra como hoja al centro.",
+    "extra": 1
+   },
+   {
+    "id": "resaltado-colores",
+    "nombre": "Zoom a la zona",
+    "desc": "Amplía la parte del CV que nombras.",
+    "extra": 1
+   },
+   {
+    "id": "yt-feather-highlight",
+    "nombre": "Atenuar el resto",
+    "desc": "Oscurece todo menos la zona.",
+    "extra": 1
+   },
+   {
+    "id": "cursor-zoom-follow",
+    "nombre": "Zoom + cursor",
+    "desc": "Zoom con un puntero que señala.",
+    "extra": 0
+   },
+   {
+    "id": "cv-completo",
+    "nombre": "CV completo fijo",
+    "desc": "Sin zoom, la hoja entera.",
+    "extra": 0
+   }
+  ],
+  "color": [
+   {
+    "id": "natural",
+    "nombre": "Natural",
+    "desc": "Sin cambios.",
+    "extra": "none"
+   },
+   {
+    "id": "calido",
+    "nombre": "Cálido",
+    "desc": "Un poco más cálido.",
+    "extra": "sepia(.12) saturate(1.12)"
+   },
+   {
+    "id": "frio",
+    "nombre": "Frío",
+    "desc": "Tonos fríos.",
+    "extra": "hue-rotate(-8deg) saturate(.92) brightness(1.03)"
+   },
+   {
+    "id": "contraste",
+    "nombre": "Contraste",
+    "desc": "Más contraste y color.",
+    "extra": "contrast(1.15) saturate(1.12)"
+   },
+   {
+    "id": "cine",
+    "nombre": "Cine",
+    "desc": "Contraste suave, menos saturado.",
+    "extra": "contrast(1.08) saturate(.82) sepia(.08)"
+   },
+   {
+    "id": "bn",
+    "nombre": "Blanco y negro",
+    "desc": "Sin color.",
+    "extra": "grayscale(1) contrast(1.1)"
+   }
+  ],
+  "pal": [
+   {
+    "id": "hibrida",
+    "nombre": "Híbrida (recomendada)",
+    "desc": "Negro, blanco y rojo de marca fijos; palabra clave, tarjetas y acentos del entorno."
+   },
+   {
+    "id": "entorno",
+    "nombre": "Solo entorno",
+    "desc": "Todo con los colores del lugar; el rojo cambia por el acento profundo."
+   },
+   {
+    "id": "marca",
+    "nombre": "Marca fija",
+    "desc": "Siempre amarillo y rojo, sin adaptar."
+   }
+  ],
+  "sfx": [
+   {
+    "id": "whoosh",
+    "nombre": "Whoosh en transiciones",
+    "desc": "Barrido de aire en cada cambio de escena."
+   },
+   {
+    "id": "pop",
+    "nombre": "Pop en títulos y zooms",
+    "desc": "Golpe corto cuando aparece algo."
+   },
+   {
+    "id": "campanita",
+    "nombre": "Campanita en títulos",
+    "desc": "Nota corta de glockenspiel cuando entra un título (sacado del reel de pikacodes · IA)."
+   },
+   {
+    "id": "cristal",
+    "nombre": "Cristal en palabras clave",
+    "desc": "Golpecito de cristal en cada cambio de zona del CV (pikacodes · IA)."
+   },
+   {
+    "id": "tarjeta",
+    "nombre": "Burbuja en tarjetas",
+    "desc": "Pop suave de burbuja cuando entra cada tarjeta de evidencia (sacado del reel de allenvert · camino)."
+   },
+   {
+    "id": "teclado",
+    "nombre": "Tecleo en notas",
+    "desc": "Clics de teclado mientras se escribe la nota."
+   },
+   {
+    "id": "ding",
+    "nombre": "Ding en logros",
+    "desc": "Campanita al llegar a métricas y logros."
+   },
+   {
+    "id": "impacto",
+    "nombre": "Impacto en el gancho",
+    "desc": "Golpe grave cuando entra el gancho."
+   },
+   {
+    "id": "subida",
+    "nombre": "Subida antes del CV",
+    "desc": "Sube la tensión justo antes de mostrar la hoja."
+   },
+   {
+    "id": "click",
+    "nombre": "Click en logos",
+    "desc": "Click suave cuando aparece un logo."
+   },
+   {
+    "id": "whoosh-grave",
+    "nombre": "Whoosh grave",
+    "desc": "Barrido largo y grave para abrir un tema (sacado del reel de sam.john.creates)."
+   },
+   {
+    "id": "subida-corta",
+    "nombre": "Subida corta",
+    "desc": "Swell de 0,6 s antes de un golpe (sam.john.creates)."
+   },
+   {
+    "id": "golpe-seco",
+    "nombre": "Golpe seco",
+    "desc": "Golpe corto y seco al entrar una pantalla (sam.john.creates)."
+   },
+   {
+    "id": "whoosh-papel",
+    "nombre": "Whoosh de pantalla",
+    "desc": "Barrido corto al entrar la pantalla de papel (sam.john.creates)."
+   },
+   {
+    "id": "click-palabra",
+    "nombre": "Clic por palabra del gancho",
+    "desc": "Clic seco en cada palabra que se apila (sacado del reel de thelondonfounder)."
+   },
+   {
+    "id": "latigazo",
+    "nombre": "Latigazo al corte de color",
+    "desc": "Whoosh corto y seco al entrar la pantalla de color (thelondonfounder)."
+   },
+   {
+    "id": "obturador",
+    "nombre": "Obturador",
+    "desc": "Clic de cámara justo después del latigazo (thelondonfounder)."
+   },
+   {
+    "id": "gota",
+    "nombre": "Gota en cortes",
+    "desc": "Gota corta en cortes de toma (thelondonfounder)."
+   }
+  ],
+  "logos": [
+   {
+    "id": "si",
+    "nombre": "Logos al nombrarlos",
+    "desc": "Aparece el logo real cuando dices la herramienta o empresa."
+   },
+   {
+    "id": "no",
+    "nombre": "Sin logos",
+    "desc": "Nada de logos."
+   }
+  ],
+  "tarj": [
+   {
+    "id": "ninguna",
+    "nombre": "Sin tarjetas",
+    "desc": "No se muestran ejemplos."
+   },
+   {
+    "id": "collage",
+    "nombre": "Collage que se va llenando",
+    "desc": "Las imágenes aparecen de golpe una por una, encimadas arriba de tu cabeza, y se van todas juntas en el siguiente corte. (de @thelondonfounder)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Collage",
+     "controles": [
+      [
+       "ancho",
+       "Ancho de cada imagen",
+       50,
+       130,
+       2,
+       "px"
+      ],
+      [
+       "paso",
+       "Tiempo entre imágenes",
+       0.1,
+       1,
+       0.05,
+       " s"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "evidencia",
+    "nombre": "Tarjetas de evidencia",
+    "desc": "Ejemplos reales de formato Canva que van apareciendo en grupo mientras explicas. Corte seco, sin animación, con una burbuja suave. (de @allenvert · camino)"
+   }
+  ],
+  "cta": [
+   {
+    "id": "cta-comentario",
+    "nombre": "Comentario que se escribe",
+    "desc": "Una caja de comentario aparece, escribe la palabra clave letra por letra y se envía. (idea propia)"
+   },
+   {
+    "id": "cta-visor",
+    "nombre": "Cierre con visor",
+    "desc": "Tarjeta clara “¿Quieres el template? • En vivo / Comenta CB” con esquinas de cámara. (de @allenvert)"
+   },
+   {
+    "id": "cta-negro",
+    "nombre": "Cierre sobre negro con sticker",
+    "desc": "Pantalla negra al final con un sticker, “Solo viviendo.” y tu usuario, con una campanita. Necesita segundos de negro al final del clip. (de @pikacodes · IA)"
+   },
+   {
+    "id": "cta-firma",
+    "nombre": "Tarjeta de firma",
+    "desc": "Cierre con tu usuario y tu frase sobre el último cuadro, sin pedir nada. Usa los segundos finales congelados del clip. (idea propia)"
+   },
+   {
+    "id": "sin-cta",
+    "nombre": "Sin tarjeta de cierre",
+    "desc": "Solo lo dices."
+   }
+  ],
+  "stk": [
+   {
+    "id": "ninguno",
+    "nombre": "Sin stickers",
+    "desc": ""
+   },
+   {
+    "id": "formas",
+    "nombre": "Formas de marca",
+    "desc": "● ■ ▲"
+   },
+   {
+    "id": "estrellas",
+    "nombre": "Estrellas",
+    "desc": "✦ ★"
+   },
+   {
+    "id": "corazones",
+    "nombre": "Corazones",
+    "desc": "♥ ♡"
+   },
+   {
+    "id": "destellos",
+    "nombre": "Destellos",
+    "desc": "✨ ⚡"
+   }
+  ]
+ }
+}

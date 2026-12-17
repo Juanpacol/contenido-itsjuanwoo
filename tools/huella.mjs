@@ -1,12 +1,19 @@
 // Huella de lo que entra al horneado de un video. Si cambia cualquiera de estos archivos,
 // el horneado guardado en render/bake.json ya no corresponde y hay que hornear de nuevo.
-// La misma lista está en tools/validar.py (ENTRADAS): si se cambia aquí, cambiarla allá.
+// tools/validar.py usa esta misma función. Del Estudio entran todos sus módulos (*.js) y el catálogo, salvo el panel y los cortes, que no cambian lo horneado.
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-export const ENTRADAS = (slug) => [
+const MODULOS = (root) => {
+  const dir = join(root, "tools/estudio");
+  return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".js") && !["panel.js", "cortes.js", "hornear.js"].includes(f)).sort().map((f) => `tools/estudio/${f}`) : [];
+};
+
+export const ENTRADAS = (slug, root = process.cwd()) => [
   "tools/estudio/estudio.html",
+  "tools/estudio/catalogo.json",
+  ...MODULOS(root),
   "tools/estudio/recetas/index.json",
   "tools/estudio/preferencias.json",
   `videos/${slug}/assets/paleta.json`,
@@ -17,7 +24,7 @@ export const ENTRADAS = (slug) => [
 
 export function huella(root, slug) {
   const h = createHash("sha256");
-  for (const f of ENTRADAS(slug)) {
+  for (const f of ENTRADAS(slug, root)) {
     const p = join(root, f);
     h.update(f + "\0");
     h.update(existsSync(p) ? readFileSync(p) : "(no existe)");

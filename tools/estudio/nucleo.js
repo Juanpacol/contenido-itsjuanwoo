@@ -1,0 +1,25 @@
+const S=0.3; // escala 1080 -> 324
+let D,CLIPS,WORDS,TOTAL;
+const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",tarj:"ninguna",sfx:["whoosh"],sfxMap:{},logos:"si",
+ texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{}};
+// Catálogo y valores por defecto de las piezas: viven en catalogo.json (se lee una vez, de forma síncrona, antes de todo lo demás)
+const CAT=(()=>{const x=new XMLHttpRequest();x.open("GET","/_estudio/catalogo.json",false);x.send();return JSON.parse(x.responseText)})();
+const TLF0=CAT.valores;
+const pieza=(c,id)=>(CAT.piezas[c]||[]).find(p=>p.id==id);
+const esPantalla=()=>!!(pieza("trans",st.trans)||{}).pantalla;
+// Piezas que dibujan algo propio: cada archivo piezas-*.js registra aquí su función por id
+const PIEZAS={sub:{},title:{},trans:{}};
+const TL=()=>Object.assign({},TLF0,st.tlf||{});
+const _cv=document.createElement("canvas").getContext("2d");
+// tamaño de letra para que el texto más largo mida "frac" del ancho de la pantalla (324 px), medido con la fuente real
+function ajusteAncho(lineas,peso,frac,esp,fam){_cv.font=`${peso} 100px ${fam||"Inter"}`;const w=Math.max(...lineas.map(l=>_cv.measureText(l).width+esp*100*l.length),1);return 324*frac/(w/100)}
+function ccMom(){const m=TL().momentos;return m&&m.length?m:CLIPS.slice(1).filter((c,i)=>!(st.cta=="cta-negro"&&i==CLIPS.length-2)).map(c=>c.start)}
+function ccAt(t){if(!esPantalla())return null;const d=TL().dur;return ccMom().find(m=>t>=m&&t<m+d)??null}
+let st=JSON.parse(localStorage.getItem("estudio3")||"null")||structuredClone(DEF);for(const k in DEF)if(st[k]===undefined)st[k]=structuredClone(DEF[k]);
+let hist=[JSON.stringify(st)],hi=0;
+let MZRES=null;
+function commit(){MZRES=null;hist=hist.slice(0,hi+1);hist.push(JSON.stringify(st));hi=hist.length-1;localStorage.setItem("estudio3",JSON.stringify(st));autosave();rebuild();renderPanel();}
+let _as=0,SAVEDTS=null;fetch("/estudio-seleccion.json").then(r=>r.ok?r.json():null).then(j=>{SAVEDTS=j&&j.saved||null}).catch(()=>{});
+function avisoViejo(){if(document.getElementById("viejo"))return;const d=document.createElement("div");d.id="viejo";d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99;background:#7a1f1f;color:#fff;padding:10px;text-align:center;font:600 14px Inter,sans-serif";d.textContent="Otra pestaña guardó cambios más nuevos. Esta pestaña NO está guardando. Recarga con Cmd+Shift+R.";document.body.appendChild(d)}
+function autosave(){clearTimeout(_as);_as=setTimeout(async()=>{try{const j=await fetch("/estudio-seleccion.json").then(r=>r.ok?r.json():null).catch(()=>null);if(j&&j.saved&&SAVEDTS&&j.saved!==SAVEDTS){avisoViejo();return}const ts=new Date().toISOString();const r=await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...st,saved:ts,auto:true})});if(r.ok)SAVEDTS=ts}catch(e){}},700)}
+const $=s=>document.querySelector(s),v=$("#v");

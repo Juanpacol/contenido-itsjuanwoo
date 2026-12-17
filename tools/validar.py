@@ -53,19 +53,32 @@ if os.path.exists(f"{B}/estudio-data-cortado.json"):
         if os.path.exists(cc) and os.path.exists(ra) and os.path.getsize(cc) != os.path.getsize(ra):
             errores.append(f"El render usa una versión vieja del clip {i}. Corre tools/sincronizar.py {slug}.")
 
-# 4. recetas contra el catálogo (solo aviso)
-est = open("tools/estudio/estudio.html").read()
-m = re.search(r"const OPT=\{(.*?)\nconst REG=", est, re.S)
-if m:
-    cat = {}
-    for k, cuerpo in re.findall(r"^(\w+):\[(.*)$", m.group(1), re.M):
-        cat[k] = set(re.findall(r'\["([^"]+)",', cuerpo))
-    rec = json.load(open("tools/estudio/recetas/index.json"))
-    for r in (rec if isinstance(rec, list) else rec.get("recetas", [])):
-        for k, v in r.get("piezas", {}).items():
-            for x in (v if isinstance(v, list) else [v]):
-                if k in cat and x not in cat[k]:
-                    avisos.append(f"La receta {r['id']} usa {k}={x}, que no está en el catálogo del Estudio.")
+# 4. catálogo del Estudio (tools/estudio/catalogo.json): recetas, sonidos y controles de ajuste
+catalogo = json.load(open("tools/estudio/catalogo.json"))
+cat = {k: {p["id"] for p in v} for k, v in catalogo["piezas"].items()}
+for k, v in catalogo["piezas"].items():
+    ids = [p["id"] for p in v]
+    for d in {x for x in ids if ids.count(x) > 1}:
+        errores.append(f"Catálogo: la pieza {k}:{d} está repetida.")
+    for p in v:
+        for c in (p.get("ajustes") or {}).get("controles", []):
+            if c[0] not in catalogo["valores"]:
+                errores.append(f"Catálogo: {k}:{p['id']} tiene un control '{c[0]}' sin valor por defecto en 'valores'.")
+        for _, s_ in p.get("sonidos", []):
+            if s_ not in catalogo["sonidos"]:
+                errores.append(f"Catálogo: {k}:{p['id']} usa el sonido '{s_}', que no está en 'sonidos'.")
+for sid in cat.get("sfx", set()):
+    if sid not in catalogo["sonidos"]:
+        errores.append(f"Catálogo: el sonido {sid} no tiene archivo en 'sonidos'.")
+for sid, rel in catalogo["sonidos"].items():
+    if not os.path.exists(f"assets/sfx/{rel}"):
+        errores.append(f"Catálogo: falta el archivo de sonido {rel} ({sid}).")
+rec = json.load(open("tools/estudio/recetas/index.json"))
+for r in (rec if isinstance(rec, list) else rec.get("recetas", [])):
+    for k, v in r.get("piezas", {}).items():
+        for x in (v if isinstance(v, list) else [v]):
+            if k in cat and x not in cat[k]:
+                avisos.append(f"La receta {r['id']} usa {k}={x}, que no está en el catálogo del Estudio.")
 
 for a in avisos:
     print("Aviso:", a)

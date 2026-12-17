@@ -1,0 +1,38 @@
+const OPT=Object.fromEntries(Object.entries(CAT.piezas).map(([k,l])=>[k,l.map(p=>[p.id,p.nombre,p.desc,...("extra" in p?[p.extra]:[])])]));
+const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certificaciones:[.32,.385],experiencia:[.40,.53],"viñetas":[.43,.53],proyectos:[.62,.86]};
+let CVW=[],TITLES=[],MARKS=[],TRANS=[],CWI=Infinity;
+function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
+const LOGO={claude:"claude",anthropic:"anthropic",aws:"aws",amazon:"aws",google:"googlecloud",cloud:"googlecloud",linkedin:"linkedin",github:"github",docker:"docker",python:"python",fastapi:"fastapi",rust:"rust",react:"react",vercel:"vercel",postgresql:"postgresql",langchain:"langchain",ollama:"ollama",typescript:"typescript",figma:"figma",instagram:"instagram",tiktok:"tiktok"};
+fetch("tarjetas.json").then(r=>r.json()).then(x=>{TARJ=x;CARDKEY=""}).catch(()=>{});
+let RECETAS=[];fetch("recetas.json").then(r=>r.json()).then(x=>{RECETAS=x;renderPanel()}).catch(()=>{});
+function aplicarReceta(r,solo){const P_=r.piezas;const ks=solo?[solo]:Object.keys(P_);ks.forEach(k=>{if(P_[k]!==undefined)st[k]=structuredClone(P_[k])});if(ks.includes("sfx")&&r.sfxMap)st.sfxMap=structuredClone(r.sfxMap);st.receta=solo?st.receta:r.id;commit();lastCap=lastTtl=lastCv="";seek(solo=="cv"?(CVW[2]||CVW[0]).a:solo=="trans"?CLIPS[1].start-1.3:0.3);play()}
+let PREF={ocultos:[],favoritos:[]},verOcultos=false;
+fetch("/api/prefs").then(r=>r.json()).then(p=>{PREF={ocultos:[],favoritos:[],...p};renderPanel()}).catch(()=>{});
+function savePrefs(){fetch("/api/prefs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(PREF)}).catch(()=>{})}
+function togglePref(list,id){PREF[list]=PREF[list].includes(id)?PREF[list].filter(x=>x!=id):[...PREF[list],id];if(list=="ocultos")PREF.favoritos=PREF.favoritos.filter(x=>x!=id);if(list=="favoritos")PREF.ocultos=PREF.ocultos.filter(x=>x!=id);savePrefs();renderPanel()}
+let TARJ=[],CARDS=[],CARDKEY="",lastCards="",lastPh=-1,PAL=null,typing=false,AC=null,lastS={};
+const SFXF=CAT.sonidos,SB={};let SFXLIB=[];fetch("assets/sfx/index.json").then(r=>r.json()).then(x=>SFXLIB=x).catch(()=>{});
+const sfxFile=k=>(st.sfxMap&&st.sfxMap[k])||SFXF[k];
+function playFile(f){AC=AC||new AudioContext();fetch("assets/sfx/"+f).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{const n=AC.createBufferSource();n.buffer=b;n.connect(AC.destination);n.start()})}
+function sfx(k){if(!st.sfx.includes(k)||v.muted)return;const now=performance.now();if(now-(lastS[k]||0)<(k=="teclado"?60:250))return;lastS[k]=now;
+ AC=AC||new AudioContext();const go=b=>{const n=AC.createBufferSource(),g=AC.createGain();g.gain.value=k=="teclado"?.5:.8;n.buffer=b;n.connect(g);g.connect(AC.destination);n.start()};
+ const f=sfxFile(k);if(SB[f])return go(SB[f]);fetch(`assets/sfx/${f}`).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{SB[f]=b;go(b)}).catch(()=>{})}
+function applyPal(){const r=PAL&&PAL.roles,x=$("#st").style,set=(k,v)=>x.setProperty(k,v);
+ if(!r||st.pal=="marca"){set("--kw","#FFE14D");set("--acc","#E11D2E");set("--pill","#E11D2E");set("--card","#1c1c1c");set("--cardT","#fff");set("--deep","#111");return}
+ set("--kw",r.palabra_clave);set("--acc",st.pal=="entorno"?r.acento_calido:r.firma);set("--pill",st.pal=="entorno"?r.acento_profundo:r.firma);
+ set("--card",r.tarjeta);set("--cardT",r.texto_oscuro);set("--deep",r.acento_profundo)}
+function rebuild(){applyPal();
+ // palabras (texto editado por clip)
+ WORDS=[];CLIPS.forEach(c=>{const ws=D.words.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur);const ed=st.clipText[c.id];
+  if(ed&&ed.trim()){const nw=ed.trim().split(/\s+/);const a=ws[0][0],b=ws[ws.length-1][1],L=nw.map(x=>x.length+1),T=L.reduce((x,y)=>x+y,0);let t=a;nw.forEach((x,k)=>{const d=(b-a)*L[k]/T;WORDS.push([t,t+d,x]);t+=d})}else WORDS.push(...ws.map(w=>[...w]))});
+ // CV en pantalla (clip 03)
+ const c3=CLIPS[2];CVW=[];const ks=[];WORDS.forEach(w=>{if(w[0]<c3.start||w[0]>=c3.start+c3.dur)return;const k=w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,"");if(REG[k]&&!ks.find(x=>x.k==k))ks.push({k,t:w[0]})});
+ CVW.push({a:c3.start+3.2,b:ks.length?ks[0].t:c3.start+8,reg:[0,1]});ks.forEach((x,i)=>CVW.push({a:x.t,b:i+1<ks.length?ks[i+1].t:c3.start+c3.dur-0.3,reg:REG[x.k],k:x.k}));
+ if((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")){const all=CVW.slice(),out=[];all.forEach((w,i)=>{const d=i==0?2.6:3.0,b=Math.min(w.b,w.a+d);if(b-w.a>0.8)out.push({...w,b})});CVW=out}
+ TITLES=[{a:0.3,b:4.6,k:"",m:st.texts.hookM,ac:st.texts.hookA,hook:1},{a:CLIPS[1].start+0.3,b:CLIPS[1].start+3.6,k:st.texts.t2k,m:st.texts.t2m,ac:st.texts.t2a},{a:c3.start+0.2,b:c3.start+3.1,k:st.texts.t3k,m:st.texts.t3m,ac:st.texts.t3a}];
+ if(st.title=="paso-serif"){TITLES[1].b=CLIPS[2].start;TITLES[2].b=(CVW[0]||{a:c3.start+3}).a}
+ {const c4=CLIPS[3],W4=WORDS.filter(w=>w[0]>=c4.start),nz=w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,""),ac0=(st.texts.ctaA||"CV").toLowerCase(),cw=W4.find(w=>/^coment/.test(nz(w))),kw=W4.find(w=>w[0]>=(cw?cw[0]:0)&&(nz(w)===ac0||nz(w)==="cb"||nz(w)==="cv")),sw=W4.find(w=>w[0]>=(kw?kw[0]:0)&&/^env/.test(nz(w))),sync=st.cta=="cta-comentario"&&cw,ta=st.cta=="cta-firma"?c4.start+c4.dur-1.7:st.cta=="cta-negro"?c4.start+c4.dur-2.5:sync?Math.max(c4.start,cw[0]-0.15):c4.start+0.5,tt=kw?kw[0]:ta+0.5;
+ CWI=sync?WORDS.indexOf(cw):Infinity;TITLES.push({a:ta,b:c4.start+c4.dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CV",cta:1,tType:tt,tSend:sw?sw[0]:tt+1.0});if(st.title=="paso-serif")TITLES[2].b=ta}
+ TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
+ MARKS=[...new Set([0,...CLIPS.map(c=>c.start),...TITLES.map(t=>t.a),...CVW.map(w=>w.a)])].sort((a,b)=>a-b);
+ $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}

@@ -36,14 +36,42 @@ Corta con error si:
 - falta algún archivo que usa el render (videos, sonidos, imágenes);
 - el render usa una versión vieja de un clip.
 
-Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del Estudio.
+Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del Estudio. Corta si el catálogo tiene piezas repetidas, controles sin valor por defecto o sonidos sin archivo.
+
+## Cómo está armado el Estudio
+
+`estudio.html` solo tiene la estructura y el CSS. El código vive en módulos que se cargan en este orden (todos en `tools/estudio/`, planos porque el servidor solo sirve ese nivel):
+
+| Archivo | Qué contiene |
+|---|---|
+| `catalogo.json` | **Los datos de las piezas**: nombre, descripción, controles de ajuste (con su rango y botones "del original"), sonidos que disparan, el mapa de sonidos y los valores por defecto. Lo leen el Estudio, `armar_render.py` y `validar.py` |
+| `nucleo.js` | Estado (`st`), carga del catálogo, `TL()` (valores de ajuste), guardado |
+| `escena.js` | Catálogo en memoria (`OPT`), recetas, preferencias, sonido, `rebuild()` |
+| `reproduccion.js` | Reproducción y transiciones entre clips |
+| `subtitulos.js` / `titulos.js` | Subtítulos y títulos clásicos (cadenas de `if` por id) |
+| `piezas-sub.js` / `piezas-titulo.js` / `piezas-trans.js` | Piezas con dibujo propio, registradas por id en `PIEZAS` |
+| `cuadro.js` | `frame()`: arma cada cuadro; línea de tiempo y zona segura |
+| `panel.js` | Pestañas y paneles de ajuste (se generan desde `catalogo.json`) |
+| `salida.js` | Vista previa, eventos de sonido, revisar mezcla, guardar |
+| `arranque.js` | Transporte y arranque |
+
+## Agregar una pieza nueva (un estilo, un título, una pantalla…)
+
+1. **Datos** en `catalogo.json`, dentro de `piezas.<categoría>` (`sub`, `title`, `trans`, `stk`, `face`, `cv`, `tarj`, `sfx`…):
+   `{"id": "...", "nombre": "...", "desc": "... (de @creador)"}`. Si tiene controles: `"ajustes": {"titulo", "controles": [[clave, nombre, mín, máx, paso, unidad] | [clave, nombre, "color"]], "original": {"etiqueta", "valores"}, "presets": {...}}`, y el valor por defecto de cada clave en `valores`.
+2. **Dibujo**: una función en el archivo de su categoría, `PIEZAS.sub["mi-id"]=({gi,t,txt,g,kw})=>html`, `PIEZAS.title["mi-id"]=({T,m,a})=>html` o `PIEZAS.trans["mi-id"]=({CC,CCW})=>html`. Una pantalla completa lleva `"pantalla": true` y `"sonidos": [[segundos, "id"]]` en el catálogo.
+3. **Sonidos nuevos**: archivo en `assets/sfx/earshot/<creador>/`, su id en `sonidos` del catálogo y `python3 tools/sfx_index.py`.
+4. **Receta** en `recetas/index.json` y fila en `knowledge/biblioteca-estilos.md`.
+5. **Calidad**: un caso en `tools/calidad/casos/` y `python3 tools/calidad/comparar.py <caso> --lado` (ver `tools/calidad/README.md`).
+6. **Comprobar que no rompiste nada antes de commitear**: con el servidor de un video corriendo, `node tools/calidad/instantanea.mjs <puerto> <carpeta>` antes y después, y `python3 tools/calidad/comparar_instantaneas.py <antes> <después>`. Luego `./tools/video.sh <slug> --sin-render`.
+
+`tools/validar.py` revisa que no haya piezas repetidas, que cada control tenga valor por defecto, que cada sonido exista y que las recetas usen piezas del catálogo. La huella del horneado incluye `catalogo.json` y todos los módulos (menos `panel.js` y `cortes.js`, que no cambian lo horneado).
 
 ## Agregar un referente nuevo
 
-1. Agregar sus estilos al catálogo `OPT` de `estudio.html` (cada opción: `[id, nombre, descripción, visible]`) y su dibujo en `capHTML` o `titleHTML`.
-2. Sonidos en `assets/sfx/earshot/<creador>/` y su mapa en `SFXF` de `tools/armar_render.py`; luego `python3 tools/sfx_index.py`.
-3. Receta en `recetas/index.json` y fila en `knowledge/biblioteca-estilos.md`.
-4. `./tools/video.sh <slug> --sin-render` para confirmar que valida.
+1. Analizarlo (`tools/escuchar_referencia.sh`, medir cuadro por cuadro) y agregar sus piezas como se explica arriba.
+2. Probar sobre un video **sin guardar** la selección (el autoguardado escribe en `estudio-seleccion.json`); respaldar antes esa selección.
+3. `./tools/video.sh <slug> --sin-render` para confirmar que valida.
 
 ## Límites conocidos
 
