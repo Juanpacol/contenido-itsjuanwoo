@@ -27,3 +27,5 @@
 2026-12-17 · Con su OK: audio-medir unida a main (c668a6f). Fase 9 en rama revisiones-tiempo: revisiones.py (solo lee), 1 comprobación en la suite (15/15), docs. · Probado: datos sintéticos, cv-v2 solo lectura, sabotaje detectado. · Pendiente: OK para unir.
 2026-12-17 · Fase 10 (arrastrar contenido) paso A en rama arrastrar-contenido: ingestar_toma.py + prueba en la suite. Investigado antes: nuevo.sh/prueba_sistema.sh muestran cómo entra una toma (clips, proxy, estudio-data).
 2026-12-17 · Etapa 2 pasos B y C en rama arrastrar-contenido: endpoint /api/subir + subir.js + prueba en Chrome + suite. Huella de cv-v2 sin cambio.
+
+2026-12-17 · revisiones-tiempo unida a main (3b242ce). Leída por transcripción pública (sin descargar) la de Jad M.H «Ronin Editor» (9Vp5TUE1v5s); resumen y 8 ideas comparadas en CONTEXTO. No se instaló la app. Rama investigacion-jad (solo documentación).

@@ -1,5 +1,5 @@
 # CONTEXTO (leer primero) — sistema de edición itsjuanwoo
-Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = c668a6f (todo lo anterior + medidor de audio; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = 3b242ce (todo lo anterior + revisiones por tiempo; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
 
 ## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
 1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
@@ -109,3 +109,16 @@ Etapa 1: barra de edición (#tl, cortes.js/reproduccion.js) más precisa: zoom, 
 - Interfaz: tools/estudio/subir.js (3 zonas, botón ＋ Subir, Ctrl+V de capturas → recurso, avance de subida, botón recargar al terminar la toma). Se carga DESDE cortes.js y está excluido en tools/huella.mjs: verificado que la huella de cv-v2 NO cambia (16a48974989c5c5c antes y después) → no pide rehornear.
 - Pruebas: suite +1 comprobación (13/13 rápida; completa 17 con las demás): protecciones, tres destinos y zona de soltar con arrastres simulados en Chrome (tools/calidad/subir.mjs). Sabotaje (quitar verificación de contenido y tope) detectado. Proyecto temporal videos/zz-suite-subida se borra siempre; no deja archivos en referencias/.
 - Límites: subir un recurso NO lo enlaza a una tarjeta (sigue siendo recursos.json/marcas); NO probado en Safari; no probado que una toma nueva entre bien en un proyecto que ya tiene cortes.json (estudio-data-cortado se regenera con video.sh, sin verificar); Whisper puede inventar palabras en audio sin voz.
+
+## Jad M.H — "Ronin Editor" (9Vp5TUE1v5s; transcripción local referencias/jad-editor-gratis-transcripcion.txt, 12,6 K letras, dura ~8:50 aunque el reel decía 11:13)
+Qué es: app de escritorio gratis (Windows beta; Mac "en 2-3 días") que edita sola a partir de A-roll + audio + B-roll + 1 línea de objetivo; se conecta a la suscripción de IA del usuario (Claude Code, Codex, Gemini o CLI propio). NO se instala ni se prueba (código sin verificar; no es lo que pidió). Las cifras de vistas del autor (150K en 48 h, etc.) son autodeclaradas, no verificadas.
+Ideas que sí sirven a nuestro sistema (comparadas con lo que ya tenemos):
+1. Gusto = referencias CALIFICADAS (pasa / partes / me encanta) + QUÉ parte admiras (ritmo, movimiento/transiciones, encuadre/zoom, tipografía, sonido) + «pins» con nota en un fotograma. Nosotros: biblioteca-estilos.md + miniaturas, pero sin calificación ni "qué parte" por pieza. Hueco posible.
+2. Notas con ALCANCE: solo este video / esta pieza de referencia / regla de perfil permanente. Nosotros: revisiones.py ubica la nota pero no guarda alcance; correcciones.md es manual y la regla nace a las 3 repeticiones. Hueco: guardar la nota con alcance y que "perfil" pase directo a reglas.
+3. "Promote winner": guardar UNA escena que gustó como plantilla reutilizable. Nosotros: receta propia es de TODO el video; no hay por pieza/escena. Hueco.
+4. Re-render solo de lo marcado (V1→V2 sin rehacer todo). Nosotros: huella decide si re-hornear, pero el render es completo (≈1,2–1,6× la duración). Hueco medible, no urgente.
+5. «Visuales por minuto» como métrica de ritmo + ritmo ajustable (más ágil / balanceado / pausado). Nosotros: no medimos cambios visuales por minuto en los videos. Barato de medir con datos propios.
+6. Preset por plataforma: relación de aspecto, fps, zona segura y SONORIDAD. Coincide con lo ya hecho (zona segura) y con audio_medir (objetivo −16 LUFS inicial, por plataforma aún no).
+7. Aprende de varios canales sin copiar a uno solo (extrae elementos). Coincide con nuestra regla de no copiar diseños tal cual.
+8. Su propia prueba reconoce que con 5 clips la primera salida sale "vacía/tenue": más referencias mejoran. Coincide con "el límite es el gusto".
+Propuesta (nada hecho, sin decidir): primero 2 y 5 (baratas, solo lectura/datos); 3 después; 1 y 4 más grandes.
