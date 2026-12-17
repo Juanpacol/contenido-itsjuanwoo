@@ -53,3 +53,14 @@
 - Prueba de punta a punta (elegir → botón ★ → aplica → Volver al original): tlf aplicado con 9 claves, tlf final {} ; entrada de prueba borrada; selección de cv-v2 idéntica.
 - Tipografías disponibles: Inter, Instrument Serif (normal e itálica), Archivo Black, Yellowtail, Caveat, Montserrat Black, JetBrains Mono (todas con @font-face en Estudio y render).
 
+## Fase 4b — conexión de piezas al laboratorio
+- crece, apilado y texto-detras salen idénticas por defecto (miniaturas sin cambio). 4 piezas conectadas en total.
+- Hallazgo: las miniaturas viejas eran de otra época (paleta "marca", acento amarillo #FFE14D); las nuevas parten de DEF (paleta híbrida, acento beige #E4BDA0 = palabra_clave de assets/paleta.json). Se regeneraron todas (38 cambiaron; commit 2451ee0).
+- Recorte de la hoja de crece ampliado a [0,05–0,51] para no cortar variantes altas (Caveat, Yellowtail, Instrument Serif).
+
+## Fase 5 — resolver marcas (reel DzV8EyqJu, transcripción local referencias/ref-DzV8EyqJu/transcript.json, 153 palabras)
+- 14 marcas de ejemplo → 14 ok. Tiempos resueltos: titulo 0,1 s; agenda 3,0; seccion 1/3 5,1; tarjeta 5,9; etiqueta Claude Code 11,2; seccion 2/3 18,6; tarjeta 19,9; etiquetas 22,5 y 24,5; seccion 3/3 27,0; tarjeta 27,8; etiquetas 32,3 y 33,8; cierre 37,6.
+- Medido a ojo en cuadros del reel: secciones ≈5,3 / 18,7 / 27,3 s (coinciden con ±0,3 s). Las etiquetas del reel aparecen ~1,5 s después de decir la palabra (Antigravity: dicha 22,5, visible ≈24).
+- Pruebas negativas: tipo inexistente, sonido fuera de catálogo, argumento vacío, numeración desordenada, sección sin tarjeta, frase inexistente (mejor candidato 0,42) y marca fuera de orden (no inventa tiempo): todas detectadas; código de salida 1.
+- Umbrales de coincidencia: ok ≥ 0,90; aprox ≥ 0,75.
+

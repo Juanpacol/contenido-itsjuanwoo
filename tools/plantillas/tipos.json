@@ -1,0 +1,11 @@
+{
+ "_nota": "Tipos de marca que se pueden escribir en un guion con marcas. 'arg': qué lleva entre corchetes después del tipo. Para agregar un tipo nuevo, añadirlo aquí; marcas.py lo valida.",
+ "titulo":   {"arg": "texto libre (opcional)", "ejemplo": "[titulo Tu hoja de vida] @ \"si quieres mejorar\""},
+ "agenda":   {"arg": "texto libre (opcional)", "ejemplo": "[agenda 1,2,3] @ \"estos videos\""},
+ "seccion":  {"arg": "N/M obligatorio (por ejemplo 1/3)", "ejemplo": "[seccion 1/3] @ \"el primer video\"", "patron": "^\\d+/\\d+$"},
+ "tarjeta":  {"arg": "id de la tarjeta, obligatorio", "ejemplo": "[tarjeta curso-nick] @ \"curso de una hora\"", "patron": "^\\S+$"},
+ "etiqueta": {"arg": "texto de la etiqueta, obligatorio", "ejemplo": "[etiqueta Claude Code] @ \"en Claude code\""},
+ "sonido":   {"arg": "id de un sonido del catálogo (tools/estudio/catalogo.json), obligatorio", "ejemplo": "[sonido golpe-seco] @ \"el primero\"", "catalogo": "sonidos"},
+ "efecto":   {"arg": "texto libre, obligatorio", "ejemplo": "[efecto zoom] @ \"mira esto\""},
+ "cierre":   {"arg": "texto libre (opcional)", "ejemplo": "[cierre seguir] @ \"sígueme para más\""}
+}

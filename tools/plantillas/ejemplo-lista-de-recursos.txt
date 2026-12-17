@@ -1,0 +1,20 @@
+# Ejemplo: guion con marcas del reel de 3 cursos (referencias/ref-DzV8EyqJu). Las frases están en inglés porque así habla el reel.
+# Una marca por línea:  [tipo argumento] @ "frase que dices"   — van en orden. Tipos: tools/plantillas/tipos.json
+[titulo AI editing] @ "AI editing is the best skill"
+[agenda 1,2,3]      @ "And these videos will make you"
+
+[seccion 1/3]       @ "The first video is"
+[tarjeta curso-nick] @ "Nick Saraev's one hour"          # la transcripción oyó "Sarayev": la coincidencia lo tolera
+[etiqueta Claude Code] @ "in Claude code"
+
+[seccion 2/3]       @ "The next video is"
+[tarjeta editor-jad] @ "free AI video editor"
+[etiqueta Antigravity] @ "Google's Antigravity"
+[etiqueta Gemini]   @ "Gemini and Antigravity"
+
+[seccion 3/3]       @ "The last one is"
+[tarjeta curso-jason] @ "Jason Cooperson's full AI course"
+[etiqueta YouTube]  @ "like YouTube"
+[etiqueta Instagram] @ "like Instagram as well"
+
+[cierre seguir]     @ "follow me for more content"

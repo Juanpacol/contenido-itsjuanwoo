@@ -1,0 +1,16 @@
+{
+ "nombre": "Lista de recursos",
+ "descripcion": "Gancho, una agenda opcional, N secciones numeradas (1/N, 2/N…), cada una con su tarjeta y, si quieres, etiquetas, y un cierre. Sale del reel DzV8EyqJu (3 cursos de edición con IA).",
+ "marcas": [
+  {"tipo": "titulo", "min": 1, "max": 1, "nota": "el gancho va en los primeros segundos"},
+  {"tipo": "agenda", "max": 1},
+  {"tipo": "seccion", "min": 2, "numeradas": true, "nota": "las secciones se numeran 1/N … N/N en orden"},
+  {"tipo": "cierre", "max": 1}
+ ],
+ "cada_seccion_lleva": ["tarjeta"],
+ "opcional_por_seccion": ["etiqueta", "sonido"],
+ "medido_en_el_reel_de_origen": {
+  "duracion_s": 39.4, "gancho_s": [0, 5], "secciones_s": [[5, 18], [19, 27], [27, 39]],
+  "nota": "tiempos de una hoja de cuadros a 1,5 por segundo (±0,7 s): orientativos"
+ }
+}
