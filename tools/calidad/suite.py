@@ -58,6 +58,23 @@ def main():
         r3 = cli("borrar", "mia-prueba"); vacio = json.loads(open(td + "/rp.json").read()) == []
         good = r1 == 0 and "CONTENIDO PRIVADO" not in contenido and "clipText" not in contenido and r2 == 1 and n_tras_mala == 1 and r3 == 0 and vacio
         registrar("recetas propias: guarda solo estilo, rechaza piezas que no existen y borra", good, "" if good else f"códigos {r1}/{r2}/{r3}, texto privado guardado: {'CONTENIDO PRIVADO' in contenido}")
+    # 2c) propuesta de cortes: encuentra lo que debe, no inventa en texto normal, respeta lo ya cortado y NUNCA escribe cortes.json
+    try:
+        import importlib.util, hashlib
+        sp = importlib.util.spec_from_file_location("pc", "tools/proponer_cortes.py"); pc = importlib.util.module_from_spec(sp); sp.loader.exec_module(pc)
+        def W(txt, t0, paso=0.4): return [[round(t0 + i * paso, 3), round(t0 + i * paso + paso - 0.05, 3), w] for i, w in enumerate(txt.split())]
+        words = W("hola a todos hoy vamos a ver", 0.5) + W("el sistema de de edición funciona", 5.0) + W("esto es lo que quiero decir", 10.0) + W("esto es lo que quiero decir y listo", 14.0) + W("ahora una pausa larga", 20.0) + W("y seguimos hablando normal", 23.5)
+        datos = {"clips": [{"id": "c1", "start": 0.0, "dur": 30.0}], "words": words, "total": 30.0}
+        r = pc.proponer(datos, {"clips": {}})["c1"]
+        tart = any(abs(p["ini"] - 5.8) < .02 and abs(p["fin"] - 6.2) < .02 and "repetida" in p["motivo"] for p in r)
+        toma = any(abs(p["ini"] - 10.0) < .02 and abs(p["fin"] - 14.0) < .02 and "toma" in p["motivo"] for p in r)
+        normal = pc.proponer({"clips": [{"id": "c", "start": 0.0, "dur": 10.0}], "words": W("hola a todos hoy vamos a ver como se hace esto", 0.5)}, {"clips": {}})["c"] == []
+        ya = not any("palabra repetida" in p["motivo"] for p in pc.proponer(datos, {"clips": {"c1": {"quitar": [[5.8, 6.2]]}}})["c1"])
+        f = "videos/cv-v2/cortes.json"; h0 = hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else ""
+        subprocess.run([sys.executable, "tools/proponer_cortes.py", "cv-v2"], capture_output=True, text=True)
+        solo_lee = (hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "") == h0
+        registrar("propuesta de cortes: tartamudeo, toma repetida, texto normal, lo ya cortado y solo-lectura", all([tart, toma, normal, ya, solo_lee]), "" if all([tart, toma, normal, ya, solo_lee]) else f"tartamudeo {tart}, toma {toma}, normal {normal}, ya-cortado {ya}, solo-lee {solo_lee}")
+    except Exception as e: registrar("propuesta de cortes", False, str(e)[:100])
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):

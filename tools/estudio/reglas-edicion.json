@@ -120,5 +120,14 @@
    "origen": "knowledge/no-negociables.md (importantes)",
    "nota": "Posible regla desactualizada: elegiste el estilo sobrio tech-bold (3 palabras) y rechazaste el dinámico. Confirmar si se mantiene."
   }
- ]
+ ],
+ "cortes": {
+  "_nota": "Umbrales iniciales de tools/proponer_cortes.py (se pueden cambiar aquí). Son valores de partida, no medidos en tus videos.",
+  "palabra_repetida_min_letras": 2,
+  "repeticion_min_palabras": 3,
+  "repeticion_ventana_s": 6.0,
+  "pausa_larga_s": 0.8,
+  "pausa_conservar_s": 0.15,
+  "pausa_min_quitar_s": 0.3
+ }
 }

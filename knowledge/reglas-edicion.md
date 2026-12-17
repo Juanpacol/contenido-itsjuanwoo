@@ -21,6 +21,9 @@ Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **man
 ## Reglas que revisa una persona
 Cara y contenido alternan a pantalla completa sin PiP · solo contenido real · nunca cortar una frase a la mitad · se mantiene el audio original · universidad, logo y profesores ocultos · el gancho se lee grande y claro · subtítulos de una o dos palabras en caja oscura (**posible regla desactualizada**: se eligió el estilo sobrio tech-bold; confirmar).
 
+## Antes de cortar
+`python3 tools/proponer_cortes.py <slug>` propone qué quitar a partir de la transcripción (palabras repetidas, tomas repetidas y pausas largas), con su motivo. Solo propone: revisas y decides. Nunca se corta una frase a la mitad (no-negociables.md #4): de una toma repetida se quita la primera y se conserva la última.
+
 ## Al terminar un video (el ciclo que hace robusto el sistema)
 1. Pasa `python3 tools/calidad/reglas.py <slug>` y revisa a mano la lista «para revisar tú».
 2. Anota cada corrección que hiciste en `knowledge/correcciones.md`, con su motivo.
