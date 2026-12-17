@@ -95,13 +95,13 @@ def esc(s):
 
 
 clips_html, n = [], 0
-for key, cls in (("cap", "cap"), ("ttl", "ttl"), ("logo", "logo"), ("tarj", "tarj"), ("rec", "recorte"), ("recurso", "recurso")):
+for key, cls in (("cap", "cap"), ("ttl", "ttl"), ("logo", "logo"), ("tarj", "tarj"), ("rec", "recorte"), ("recurso", "recurso"), ("stk", "stk")):
     for a, b, v in segments(key):
         if not v or not v[0].strip() or b - a < 0.02 or "data-ph" in v[0]:  # marcadores de captura pendiente no entran al render
             continue
         n += 1
         html_v = v[0].replace("src=\"recortes/", "src=\"assets/recortes/").replace("url(recortes/", "url(assets/recortes/")  # el Estudio las pide como recortes/…; en el render viven en assets/recortes/
-        clips_html.append(f'<div id="s{n}" class="clip {cls}" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="{ {"cap": 5, "ttl": 6, "logo": 7, "tarj": 4, "rec": 8, "recurso": 9}[key] }" style="{v[1]}">{html_v}</div>')
+        clips_html.append(f'<div id="s{n}" class="clip {cls}" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="{ {"cap": 5, "ttl": 6, "logo": 7, "tarj": 4, "rec": 8, "recurso": 9, "stk": 10}[key] }" style="{v[1]}">{html_v}</div>')
 
 # ---------- estado del CV (instantáneo + tween de la hoja) ----------
 
@@ -209,6 +209,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
 .tarj{{position:absolute;inset:0;z-index:5}}
 .recorte{{position:absolute;inset:0;z-index:7}}
 .recurso{{position:absolute;inset:0;z-index:5}}
+.stk{{position:absolute;inset:0;z-index:7;pointer-events:none}}
 .recorte img{{width:100%;height:100%;object-fit:cover;display:block}}
 </style>
 </head>

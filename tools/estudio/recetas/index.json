@@ -421,13 +421,15 @@
     "impacto",
     "golpe-seco",
     "click-palabra"
-   ]
+   ],
+   "stk": "rebote"
   },
   "reglas": [
    "Alterna video real y pantalla gráfica de color casi en cada plano: 19 planos en 40,7 s, 2,14 s por plano, sin destellos.",
    "Un solo color de marca: azul #72A7E0 en 4 de las 8 pantallas de color; negro puro para encuadres de cine y un blanco casi puro (#FAFBFC) como pausa luminosa en el giro positivo (23,3 s).",
    "Tipografía mixta: sans geométrica extra-gruesa en minúscula para la palabra clave y serif ligera pequeña para los conectores; solo pasa a MAYÚSCULAS en dos golpes puntuales.",
    "Gancho (3,4 a 4,8 s): el video se encoge en dos saltos secos dentro de un marco negro (78 % y luego 64 % del tamaño) mientras el texto no se mueve. → efecto «Encogimiento escalonado» (Efectos → sobre ti).",
+   "Íconos que aparecen uno tras otro con rebote y quedan inclinados alrededor del título (4,8 a 13 s): calendario, correo, estrella, comentario. → sticker «Íconos con rebote».",
    "Giro emocional (13,1 a 15,6 s): el mismo plano se vuelve gris y desenfocado y las líneas de texto azul se acumulan una debajo de otra al ritmo de la voz. → pieza «Quiebre en gris con texto».",
    "Palabra clave gigante (25 a 26,9 s): el video queda en una franja central de un tercio de alto sobre negro y la palabra cruza el borde de la franja. → pieza «Video en franja con palabra gigante».",
    "Golpe a blanco y negro (36 s): el plano pasa a gris de golpe y una sola palabra en MAYÚSCULAS blancas ocupa la parte de arriba. → pieza «Golpe a blanco y negro».",
@@ -443,10 +445,10 @@
    "colores": "azul #72A7E0, negro #000000, blanco #FAFBFC; texto blanco #F6F7F7",
    "calidad": "Comparado con el cuadro del reel (tools/calidad, casos julia-*): ancho de la letra a -1,2 % (golpe a blanco y negro), -0,3 % (franja) y -0,1 % (quiebre) tras ajustar el tamaño (128, 96 y 65 px). La altura y el solape de siluetas (12 a 25 %) salen más bajos porque la tipografía y el reparto de líneas no son idénticos al original. Encogimiento escalonado: ventana de video al 78,0 % y 64,0 % del cuadro contra 78,1 % y 64,0 % del original (franja sin texto); verificado también en el video renderizado.",
    "fuente_de_la_ficha": "Ficha escrita por Antigravity (gemini-4-neon-medium) y verificada contra las mediciones locales: los 18 cortes y los 8 colores de pantalla coinciden exactamente; la parte interpretada se comprobó mirando la primera hoja de cuadros (los primeros 12 s).",
-   "stickers": "Los stickers del Estudio (formas, estrellas, corazones, destellos) no llegan al render: por eso los íconos con rebote del reel no se construyeron en este lote."
+   "stickers": "Los stickers del Estudio no llegaban al render: se corrigió (horneado + armado del render) y la suite lo vigila."
   },
   "anotado_sin_construir": [
-   "Stickers que aparecen con rebote y collage de muñeca de papel con borde blanco (4,8 a 13 s): dependen de recortes e ilustraciones propias.",
+   "Collage de muñeca de papel con borde blanco tipo sticker (4,8 a 8,9 s): depende de recortes e ilustraciones propias.",
    "Match-cut por cambio de fondo (7,4 s): requiere el recorte de la persona sobre un fondo que cambia.",
    "Banda transportadora con bandeja, carpeta con tarjetas y cursor, maleta, casillero y taza que se rompe: ilustraciones que no tenemos."
   ]

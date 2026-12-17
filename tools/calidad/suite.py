@@ -268,6 +268,15 @@ def main():
             registrar("validar el proyecto de prueba (catálogo y miniaturas, sin avisos)", rc == 0 and "Aviso" not in out, out.strip().split("\n")[-1][:90])
             rc, out = ejecutar([sys.executable, "tools/calidad/reglas.py", "prueba-sistema"])
             registrar("comprobador de reglas de edición corre sin romperse", "Traceback" not in out and "Reglas de edición" in out)
+            # los stickers y el encogimiento que eliges en el Estudio tienen que llegar al render (los stickers no llegaban)
+            sf = "videos/prueba-sistema/estudio-seleccion.json"
+            try:
+                json.dump({"stk": "rebote", "face": ["encogimiento"]}, open(sf, "w"))
+                rc, out = ejecutar(["sh", "tools/video.sh", "prueba-sistema", "--sin-render"], 300)
+                h = open("videos/prueba-sistema/render/index.html", encoding="utf-8").read() if os.path.exists("videos/prueba-sistema/render/index.html") else ""
+                registrar("al render llegan los stickers (rebote) y el encogimiento", rc == 0 and h.count('class="clip stk"') >= 1 and "📅" in h and 'tl.set("#inner",{scale:0.78}' in h and 'tl.set("#inner",{scale:0.64}' in h, "" if rc == 0 else out.strip().split("\n")[-1][:110])
+            finally:
+                if os.path.exists(sf): os.remove(sf)
         else: registrar("prueba de punta a punta", True, "omitida: falta referencias/ref-DzV8EyqJu.mp4")
     # 5) servidor para las pruebas de página: anti-parpadeo
     if SIN_VIDEOS: registrar("anti-parpadeo de los estilos de subtítulo", True, "omitida: --sin-videos")

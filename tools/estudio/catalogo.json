@@ -1569,6 +1569,12 @@
     "nombre": "Destellos",
     "desc": "✨ ⚡",
     "sin_miniatura": "depende del momento: una imagen fija sale igual"
+   },
+   {
+    "id": "rebote",
+    "nombre": "Íconos con rebote",
+    "desc": "📅 📧 ⭐ 💬",
+    "sin_miniatura": "depende del momento: una imagen fija sale igual"
    }
   ],
   "recurso": [
