@@ -78,6 +78,15 @@
    }
   },
   {
+   "id": "visuales-por-minuto",
+   "nombre": "Cambios visuales por minuto",
+   "tipo": "info",
+   "origen": "idea tomada del video de Jad M.H (Ronin Editor): medir el ritmo visual; sin umbral en la base de conocimiento",
+   "umbral": {
+    "texto": "se informan los cambios visuales (títulos, CV en pantalla, transiciones y saltos de corte) por minuto y el tramo más largo sin ninguno; no hay rango aprobado todavía"
+   }
+  },
+  {
    "id": "cara-contenido-sin-pip",
    "nombre": "Cara y contenido alternan a pantalla completa, sin PiP",
    "tipo": "manual",
@@ -138,6 +147,10 @@
   "lufs_objetivo": -16.0,
   "ruido_max_dbfs": -50.0,
   "relacion_min_db": 25.0,
-  "limitador_dbfs": -3.0
+  "limitador_dbfs": -3.0,
+  "plataformas": {
+   "instagram": -14.0
+  },
+  "_plataformas_nota": "-14 LUFS integrados con pico de -1 dBTP es lo que más citan guías para Reels, pero Meta no publica una especificación y algunas fuentes dicen -16. Solo se incluye Instagram (tu plataforma); no se inventan cifras para otras."
  }
 }

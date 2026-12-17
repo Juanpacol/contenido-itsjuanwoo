@@ -232,6 +232,24 @@ def main():
             malos = [k for k, ok in c.items() if not ok]
             registrar("notas con alcance: guardar, listar/borrar, reglas.py las aplica donde toca", not malos, "; ".join(malos)[:170])
     except Exception as e: registrar("notas con alcance", False, str(e)[:110])
+    # 2j) etapa 4: cambios visuales por minuto (cuenta exacta, sin contar recortes de borde) y sonoridad por plataforma
+    try:
+        sp = importlib.util.spec_from_file_location("rg", "tools/calidad/reglas.py"); rg = importlib.util.module_from_spec(sp); sp.loader.exec_module(rg)
+        bake = {"total": 13.0, "titles": [{"a": 1.0}], "cvw": [{"a": 6.0}], "trans": [8.0, 13.0, 0.0], "clips": [{"id": "a", "start": 0.0, "dur": 8.0}, {"id": "b", "start": 8.0, "dur": 5.0}]}
+        ev, tot = rg.eventos_visuales(bake, {"clips": {"a": {"quitar": [[0, 0.5], [3, 4], [9.5, 10]]}}})
+        c = {"eventos: título 1 s, salto en 2,5 s (3 s menos 0,5 s ya quitado), CV 6 s, transición 8 s": [(round(t, 2), k) for t, k in ev] == [(1.0, "título"), (2.5, "salto de corte"), (6.0, "CV en pantalla"), (8.0, "transición")],
+             "los recortes de borde de un clip no cuentan como salto": sum(1 for _, k in ev if k == "salto de corte") == 1}
+        with tempfile.TemporaryDirectory() as td:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=1000:duration=4", "-af", "volume=-20dB", "-c:a", "pcm_s16le", f"{td}/t.wav"], check=True)
+            ap = lambda *x: subprocess.run([sys.executable, "tools/audio_medir.py", "--archivo", f"{td}/t.wav", "--json", *x], capture_output=True, text=True)
+            g = lambda r: json.loads(r.stdout)[0]["propuesta"]["ganancia_db"]
+            base, ig, tk = ap(), ap("--plataforma", "instagram"), ap("--plataforma", "tiktok")
+            c["sin --plataforma el objetivo sigue en −16 (+25,1 dB)"] = abs(g(base) - 25.1) < 0.7
+            c["--plataforma instagram usa −14 (+27,1 dB)"] = abs(g(ig) - 27.1) < 0.7
+            c["plataforma sin cifra se rechaza sin inventar"] = tk.returncode != 0 and "Disponibles" in (tk.stderr + tk.stdout)
+        malos = [k for k, ok in c.items() if not ok]
+        registrar("etapa 4: cambios visuales por minuto y sonoridad por plataforma", not malos, "; ".join(malos)[:170])
+    except Exception as e: registrar("etapa 4 medidas", False, str(e)[:110])
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):

@@ -2,8 +2,9 @@
 """Mide el audio de los clips de un video (sonoridad, pico, recorte, ruido de fondo) y PROPONE qué ajustar. NO CAMBIA NINGÚN AUDIO.
 Tu regla no negociable #5 dice «mantener el audio original»: por eso esto solo mide y propone; aplicar algo es decisión tuya.
 
-Uso: python3 tools/audio_medir.py <slug> [--json] [--copia-prueba]
+Uso: python3 tools/audio_medir.py <slug> [--json] [--copia-prueba] [--plataforma instagram]
      python3 tools/audio_medir.py --archivo a.wav b.mp4 ...        (mide archivos sueltos)
+  --plataforma     usa el objetivo de sonoridad de esa plataforma (reglas-edicion.json → audio.plataformas). Son cifras de la comunidad, NO una especificación oficial de la plataforma.
   --copia-prueba   escribe una COPIA procesada en videos/<slug>/audio-pulido/<clip>.wav para que la escuches. No reemplaza nada ni entra al render.
 Mide con ffmpeg: sonoridad integrada (LUFS), pico real (dBTP), rango de sonoridad, nivel de ruido de fondo (percentil 10 de ventanas de 0,1 s),
 nivel de voz (percentil 90) y la relación entre ambos. Umbrales iniciales (no medidos en tus videos) en tools/estudio/reglas-edicion.json → «audio».
@@ -63,7 +64,12 @@ def main():
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help"): sys.exit(__doc__)
     c = {**CFG0, **json.load(open(os.path.join(RAIZ, "tools/estudio/reglas-edicion.json"))).get("audio", {})}
-    if a[0] == "--archivo": archivos, slug = [x for x in a[1:] if not x.startswith("--")], None
+    pl = a[a.index("--plataforma") + 1] if "--plataforma" in a and a.index("--plataforma") + 1 < len(a) else None
+    if "--plataforma" in a:
+        P = c.get("plataformas", {})
+        if pl not in P: sys.exit(f"Plataforma desconocida: {pl}. Disponibles: {', '.join(P) or 'ninguna'} (reglas-edicion.json → audio.plataformas).")
+        c["lufs_objetivo"] = P[pl]
+    if a[0] == "--archivo": archivos, slug = [x for i, x in enumerate(a[1:], 1) if not x.startswith("--") and a[i - 1] != "--plataforma"], None
     else: slug = a[0]; archivos = clips_de(slug)
     if not archivos: sys.exit("No encontré clips con audio.")
     res = []
@@ -85,7 +91,7 @@ def main():
         print(f"  {r['archivo']}\n    sonoridad {r['lufs']:.1f} LUFS · pico real {r['pico_real_dbtp']:.1f} dBTP · {fondo}")
         for x in r["avisos"]: print("    AVISO:", x)
         if not r["avisos"]: print("    ok: dentro de los umbrales iniciales")
-        p = r["propuesta"]; print(f"    propuesta: {p['ganancia_db']:+.1f} dB para llegar a {c['lufs_objetivo']} LUFS" + ("  (¡sube más de lo que permite el pico!)" if p["sube_mas_que_el_pico"] else "") + f"\n    cadena (solo texto): {p['cadena']}")
+        p = r["propuesta"]; print(f"    propuesta: {p['ganancia_db']:+.1f} dB para llegar a {c['lufs_objetivo']} LUFS" + (f" ({pl}, cifra no oficial)" if pl else "") + ("  (¡sube más de lo que permite el pico!)" if p["sube_mas_que_el_pico"] else "") + f"\n    cadena (solo texto): {p['cadena']}")
         if r.get("copia_prueba"): print(f"    copia para escuchar: {r['copia_prueba']}")
     print("\nNada se aplica solo. Umbrales iniciales, no medidos en tus videos: tools/estudio/reglas-edicion.json → «audio».")
 

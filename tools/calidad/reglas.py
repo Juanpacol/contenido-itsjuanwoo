@@ -31,6 +31,19 @@ def muletillas(palabras):
 
 def estado(ok): return "ok" if ok else "AVISO"
 
+def eventos_visuales(bake, cortes):
+    """Cambios visuales del video FINAL, en segundos de su línea de tiempo: títulos, ventanas de CV, transiciones entre tomas y saltos de corte
+    (cada tramo quitado en el interior de un clip). Sale de render/bake.json (lo que se renderiza) y cortes.json. Devuelve (lista de (t, tipo), duración)."""
+    ev = [(t["a"], "título") for t in bake.get("titles", [])] + [(w["a"], "CV en pantalla") for w in bake.get("cvw", [])]
+    ev += [(t, "transición") for t in bake.get("trans", []) if isinstance(t, (int, float)) and 0.05 < t < bake["total"] - 0.05]
+    for c in bake.get("clips", []):
+        rs = sorted(((cortes.get("clips", {}).get(c["id"], {}) or {}).get("quitar", [])), key=lambda r: r[0]); quitado = 0.0
+        orig = c["dur"] + sum(r[1] - r[0] for r in rs)   # el clip del bake ya está cortado: su duración original es la de ahora + lo quitado
+        for r in rs:
+            if r[0] > 0.05 and r[1] < orig - 0.05: ev.append((round(c["start"] + r[0] - quitado, 3), "salto de corte"))
+            quitado += r[1] - r[0]
+    return sorted(ev), bake["total"]
+
 def main():
     slug = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
     V = os.path.join(RAIZ, "videos", slug)
@@ -92,6 +105,15 @@ def main():
         q = ((cortes.get("clips", {}).get(c["id"], {}) or {}).get("quitar", []))
         piezas = len(q) + 1; det.append(f"{c['id']}: {len(q)} cortes en {c['dur']:.0f} s = uno cada {c['dur'] / piezas:.1f} s")
     out.append(("cadencia-cortes", "info", "objetivo 1 a 2 s en tomas de cara", det))
+    # cambios visuales por minuto (info): sale de lo que se renderiza (render/bake.json)
+    fb = os.path.join(V, "render", "bake.json")
+    if os.path.exists(fb):
+        ev, tot = eventos_visuales(json.load(open(fb)), cortes); por_tipo = {}
+        for _, k in ev: por_tipo[k] = por_tipo.get(k, 0) + 1
+        ts = [0.0] + [t for t, _ in ev] + [tot]; hueco = max((b - a, a) for a, b in zip(ts, ts[1:]))
+        out.append(("visuales-por-minuto", "info", f"{len(ev)} cambios en {tot:.0f} s = {len(ev) / (tot / 60):.1f} por minuto; el tramo más largo sin ninguno dura {hueco[0]:.0f} s (desde {hueco[1]:.0f} s)",
+                    [f"{k}: {n}" for k, n in sorted(por_tipo.items())]))
+    else: out.append(("visuales-por-minuto", "info", "sin render/bake.json (hornea el video para medirlo)", []))
     # ritmo (info)
     det = [f"{c['id']}: {len(en(c)) / (c['dur'] / 60):.0f} pal/min" for c in clips if c["dur"] > 5]
     out.append(("ritmo-palabras", "info", f"total {len(P) / (datos['total'] / 60):.0f} pal/min", det))
@@ -117,4 +139,5 @@ def main():
         for l in lineas_notas: print(" ☐", l)
     print("\nSi algo se corrige a mano, anótalo en knowledge/correcciones.md.")
 
-main()
+if __name__ == "__main__":
+    main()
