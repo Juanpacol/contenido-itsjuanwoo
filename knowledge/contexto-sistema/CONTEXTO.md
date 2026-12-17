@@ -1,5 +1,5 @@
 # CONTEXTO (leer primero) — sistema de edición itsjuanwoo
-Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = ef6772f (todo lo anterior + CL(i) sin suposiciones de 4 clips; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = 6afef69 (todo lo anterior + suite de salud y arreglo de la cola de conexiones; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
 
 ## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
 1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
@@ -48,7 +48,7 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - PENDIENTE (no arreglado): 13 advertencias de hyperframes (nested_structure_needs_subcomposition y line_unread en subtítulos de 2 palabras); TikTok borde derecho.
 - Primeras mediciones reales de tiempos (Fase 2): 14,03 s de video → cortes 0–5,2 s, sincronizar 0,1–0,5, hornear 1,2–1,6, armar y validar 6,4–7,0, render 9,0–10,4, total 17,3–22,0 s (1,23–1,57 × la duración).
 
-## Suite de salud (rama suite-calidad, pendiente de unir)
+## Suite de salud (UNIDA a main con su OK, 6afef69)
 - tools/calidad/suite.py: 9 comprobaciones (~2 min); línea base de 7 casos en tools/calidad/linea-base.json. Verificada con 2 sabotajes (alto de texto-detras → falla; servidor sin arreglo → falla).
 - Hallazgos arreglados: (1) CAUSA RAÍZ de los fallos intermitentes de carga del Estudio ("no terminó de cargar", "st is not defined", "forEach undefined"): la cola de conexiones del servidor era de 5; con ráfagas fallaban 11–94 de 120 peticiones. server.py ahora usa request_queue_size 256 (0 fallos con 400); (2) reglas.py se rompía en videos sin selección guardada (ahora usa DEF); (3) hornear.mjs reintenta la carga hasta 3 veces.
 - Cifras: ráfaga antes 11–94 de 120 fallos; después 0 de 400. Suite en limpio ≈100–125 s.
