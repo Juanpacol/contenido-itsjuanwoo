@@ -43,6 +43,21 @@ def main():
         for f in ("tools/estudio/catalogo.json", "tools/estudio/reglas-edicion.json", "tools/estudio/estilos-propios.json", "tools/plantillas/tipos.json", "tools/plantillas/lista-de-recursos.json", "tools/laboratorio/ejes.json"): json.load(open(f))
         registrar("archivos JSON del catálogo, reglas, estilos y plantillas", True)
     except Exception as e: registrar("archivos JSON del catálogo, reglas, estilos y plantillas", False, str(e)[:100])
+    # 2b) recetas propias: el archivo real es válido y el comando guarda solo estilo, rechaza piezas inexistentes y borra
+    rc, out = ejecutar([sys.executable, "tools/receta_propia.py", "validar"])
+    registrar("recetas propias: el archivo usa solo piezas del catálogo", rc == 0, out.strip().split("\n")[-1][:90])
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        env = {**os.environ, "RECETAS_PROPIAS_ARCHIVO": td + "/rp.json"}
+        ok_sel = {"sub": "palabra-pastilla", "title": "dos-lineas", "trans": "corte-color", "face": ["vignette"], "sfx": ["whoosh"], "tlf": {"ppfondo": "#112233"}, "texts": {"hookM": "CONTENIDO PRIVADO"}, "clipText": {"a": "x"}}
+        mal_sel = {**ok_sel, "sub": "no-existe"}
+        json.dump(ok_sel, open(td + "/ok.json", "w")); json.dump(mal_sel, open(td + "/mal.json", "w"))
+        def cli(*a): p = subprocess.run([sys.executable, "tools/receta_propia.py", *a], capture_output=True, text=True, env=env); return p.returncode
+        r1 = cli("guardar", "x", "Prueba", "--archivo", td + "/ok.json"); contenido = open(td + "/rp.json").read() if os.path.exists(td + "/rp.json") else ""
+        r2 = cli("guardar", "x", "Mala", "--archivo", td + "/mal.json"); n_tras_mala = len(json.loads(open(td + "/rp.json").read()))
+        r3 = cli("borrar", "mia-prueba"); vacio = json.loads(open(td + "/rp.json").read()) == []
+        good = r1 == 0 and "CONTENIDO PRIVADO" not in contenido and "clipText" not in contenido and r2 == 1 and n_tras_mala == 1 and r3 == 0 and vacio
+        registrar("recetas propias: guarda solo estilo, rechaza piezas que no existen y borra", good, "" if good else f"códigos {r1}/{r2}/{r3}, texto privado guardado: {'CONTENIDO PRIVADO' in contenido}")
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):

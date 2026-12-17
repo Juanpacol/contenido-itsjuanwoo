@@ -59,3 +59,10 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - Combinaciones: 8 pares de tipografía × 4 paletas = 32; escala por tipografía (Caveat 1,35; Yellowtail 1,3; Instrument Serif 1,2; Montserrat 0,85; Archivo y JetBrains 0,9) para que las manuscritas se lean.
 - NO conectados: 15 estilos de subtítulo (actual, dinamico, una-palabra, entorno, arco, cine, caption-*). Los animados por tiempo no sirven en imagen fija.
 - Aún no ha elegido ninguna variante de subtítulo. Decisión 2026-12-17: dejar estos 5 como están por ahora (no conectar más, no elegir todavía). Ya está en main: el repo vuelve a vivir en main.
+
+## Receta propia desde un video terminado (rama receta-propia, pendiente de unir) — Fase 6
+- tools/receta_propia.py (guardar | listar | borrar | validar): lee SOLO la selección del video, guarda el ESTILO (17 claves: sub, base, subY, title, titleY, trans, face, cv, color, pal, stk, cta, tarj, sfx, logos, recurso, tlf + sfxMap) y NO los textos ni clipText; valida piezas y parámetros contra el catálogo. Archivo: tools/estudio/recetas-propias.json (fuera de la huella del horneado).
+- Estudio: Recetas → "Mis recetas" (nucleo.js RP; panel.js misRecetasHTML/aplicarRecetaPropia): Aplicar todo o por 7 grupos; nunca toca textos. Verificado: sección vacía con ayuda; "Solo títulos" cambia solo title/titleY; "Aplicar todo" marca la receta; cv-v2 intacto.
+- Suite: 2 comprobaciones nuevas (archivo válido; ciclo guardar/rechazar/borrar sin fuga de contenido) → 11/11 en 62 s. Validador detecta receta rota (sub inexistente + parámetro inventado).
+- Ciclo documentado en knowledge/reglas-edicion.md ("Al terminar un video") y CLAUDE.md.
+- Aún no hay ninguna receta propia guardada (esperando que él termine un video que le guste).

@@ -12,6 +12,8 @@ Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/est
 
 Salud del sistema: `python3 tools/calidad/suite.py` (~2 min) debe dar "TODO EN ORDEN" antes de unir cualquier cambio a main; `./tools/calidad/prueba_sistema.sh` hace la prueba de punta a punta en un proyecto aparte.
 
+Recetas propias: al terminar un video que quedó como a Juan Pablo le gusta, `python3 tools/receta_propia.py guardar <slug> "<nombre>"` guarda su estilo (no el contenido) en tools/estudio/recetas-propias.json; aparecen en el Estudio, Recetas → Mis recetas. Solo lee el video.
+
 Reglas de edición: knowledge/reglas-edicion.md; `python3 tools/calidad/reglas.py <slug>` las comprueba (solo lee). Las correcciones manuales se anotan en knowledge/correcciones.md.
 
 Flujo de referentes: cuando Juan Pablo comparte un reel, solo se mira la referencia, se copia el efecto y se deja en el catálogo del Estudio (pieza + receta), comparándolo con la referencia y guardando su imagen de vista previa (miniatura) para identificarla. No se aplica al video que está editando, no se hornea, no se renderiza, no se procesan clips de su video y no se ofrece nada de eso, salvo que lo pida. Regla completa en knowledge/biblioteca-estilos.md ("Regla del flujo de referentes").
