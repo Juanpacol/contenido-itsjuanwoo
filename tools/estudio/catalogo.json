@@ -788,61 +788,71 @@
     "id": "empuje-abajo",
     "nombre": "Empuje desde arriba",
     "desc": "La escena nueva baja desde arriba y empuja la anterior, 0,23 s. Verificado en el reel. (de @allenvert)",
-    "extra": 1
+    "extra": 1,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "corte-limpio",
     "nombre": "Corte limpio",
     "desc": "Salto directo. Lo más rápido.",
-    "extra": 1
+    "extra": 1,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "fade-through",
     "nombre": "Desvanecer",
     "desc": "Pasa por negro.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "whip-pan-cut",
     "nombre": "Barrido de cámara",
     "desc": "Entra lateral con desenfoque.",
-    "extra": 1
+    "extra": 1,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "cinematic-zoom",
     "nombre": "Zoom con desenfoque",
     "desc": "Entra desde un zoom.",
-    "extra": 1
+    "extra": 1,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "flash-through-white",
     "nombre": "Flash blanco",
     "desc": "Destello entre escenas.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "glitch",
     "nombre": "Glitch",
     "desc": "Interferencia digital.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "iris-reveal",
     "nombre": "Iris",
     "desc": "Un círculo que se abre.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "transitions-push",
     "nombre": "Empujar",
     "desc": "Sube desde abajo.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
     "id": "swirl-vortex",
     "nombre": "Remolino",
     "desc": "Giro y escala.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    }
   ],
   "face": [
@@ -850,19 +860,22 @@
     "id": "push-in",
     "nombre": "Empuje lento",
     "desc": "Zoom lento en cada toma tuya.",
-    "extra": 1
+    "extra": 1,
+    "sin_miniatura": "es movimiento: una imagen fija no distingue las opciones"
    },
    {
     "id": "vignette",
     "nombre": "Viñeta",
     "desc": "Oscurece los bordes.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: una imagen fija no distingue las opciones"
    },
    {
     "id": "camera-shake",
     "nombre": "Cámara en mano",
     "desc": "Vibración leve.",
-    "extra": 0
+    "extra": 0,
+    "sin_miniatura": "es movimiento: una imagen fija no distingue las opciones"
    }
   ],
   "cv": [
@@ -938,37 +951,43 @@
     "id": "natural",
     "nombre": "Natural",
     "desc": "Sin cambios.",
-    "extra": "none"
+    "extra": "none",
+    "sin_miniatura": "se ve solo sobre el video, no sobre gris neutro"
    },
    {
     "id": "calido",
     "nombre": "Cálido",
     "desc": "Un poco más cálido.",
-    "extra": "sepia(.12) saturate(1.12)"
+    "extra": "sepia(.12) saturate(1.12)",
+    "sin_miniatura": "se ve solo sobre el video, no sobre gris neutro"
    },
    {
     "id": "frio",
     "nombre": "Frío",
     "desc": "Tonos fríos.",
-    "extra": "hue-rotate(-8deg) saturate(.92) brightness(1.03)"
+    "extra": "hue-rotate(-8deg) saturate(.92) brightness(1.03)",
+    "sin_miniatura": "se ve solo sobre el video, no sobre gris neutro"
    },
    {
     "id": "contraste",
     "nombre": "Contraste",
     "desc": "Más contraste y color.",
-    "extra": "contrast(1.15) saturate(1.12)"
+    "extra": "contrast(1.15) saturate(1.12)",
+    "sin_miniatura": "se ve solo sobre el video, no sobre gris neutro"
    },
    {
     "id": "cine",
     "nombre": "Cine",
     "desc": "Contraste suave, menos saturado.",
-    "extra": "contrast(1.08) saturate(.82) sepia(.08)"
+    "extra": "contrast(1.08) saturate(.82) sepia(.08)",
+    "sin_miniatura": "se ve solo sobre el video, no sobre gris neutro"
    },
    {
     "id": "bn",
     "nombre": "Blanco y negro",
     "desc": "Sin color.",
-    "extra": "grayscale(1) contrast(1.1)"
+    "extra": "grayscale(1) contrast(1.1)",
+    "sin_miniatura": "se ve solo sobre el video, no sobre gris neutro"
    }
   ],
   "pal": [
@@ -1096,7 +1115,8 @@
    {
     "id": "ninguna",
     "nombre": "Sin tarjetas",
-    "desc": "No se muestran ejemplos."
+    "desc": "No se muestran ejemplos.",
+    "sin_miniatura": "depende del momento y de la tarjeta: una imagen fija sale igual"
    },
    {
     "id": "collage",
@@ -1123,12 +1143,14 @@
        " s"
       ]
      ]
-    }
+    },
+    "sin_miniatura": "depende del momento y de la tarjeta: una imagen fija sale igual"
    },
    {
     "id": "evidencia",
     "nombre": "Tarjetas de evidencia",
-    "desc": "Ejemplos reales de formato Canva que van apareciendo en grupo mientras explicas. Corte seco, sin animación, con una burbuja suave. (de @allenvert · camino)"
+    "desc": "Ejemplos reales de formato Canva que van apareciendo en grupo mientras explicas. Corte seco, sin animación, con una burbuja suave. (de @allenvert · camino)",
+    "sin_miniatura": "depende del momento y de la tarjeta: una imagen fija sale igual"
    }
   ],
   "cta": [
@@ -1162,27 +1184,32 @@
    {
     "id": "ninguno",
     "nombre": "Sin stickers",
-    "desc": ""
+    "desc": "",
+    "sin_miniatura": "depende del momento: una imagen fija sale igual"
    },
    {
     "id": "formas",
     "nombre": "Formas de marca",
-    "desc": "● ■ ▲"
+    "desc": "● ■ ▲",
+    "sin_miniatura": "depende del momento: una imagen fija sale igual"
    },
    {
     "id": "estrellas",
     "nombre": "Estrellas",
-    "desc": "✦ ★"
+    "desc": "✦ ★",
+    "sin_miniatura": "depende del momento: una imagen fija sale igual"
    },
    {
     "id": "corazones",
     "nombre": "Corazones",
-    "desc": "♥ ♡"
+    "desc": "♥ ♡",
+    "sin_miniatura": "depende del momento: una imagen fija sale igual"
    },
    {
     "id": "destellos",
     "nombre": "Destellos",
-    "desc": "✨ ⚡"
+    "desc": "✨ ⚡",
+    "sin_miniatura": "depende del momento: una imagen fija sale igual"
    }
   ]
  }

@@ -73,6 +73,13 @@ for sid in cat.get("sfx", set()):
 for sid, rel in catalogo["sonidos"].items():
     if not os.path.exists(f"assets/sfx/{rel}"):
         errores.append(f"Catálogo: falta el archivo de sonido {rel} ({sid}).")
+# toda pieza visual lleva su imagen de vista previa (tools/estudio/miniaturas/<categoría>-<id>.jpg) o declara por qué no ("sin_miniatura")
+EXENTAS = {"sfx", "logos", "pal", "base"}  # sonidos (llevan ▶), logos, paleta y estilo base: no son piezas que se vean solas
+for k, v in catalogo["piezas"].items():
+    if k in EXENTAS: continue
+    for p in v:
+        if not os.path.exists(f"tools/estudio/miniaturas/{k}-{p['id']}.jpg") and not p.get("sin_miniatura"):
+            avisos.append(f"Catálogo: {k}:{p['id']} no tiene miniatura. Genérala con `node tools/calidad/miniaturas.mjs <puerto> {k}` o agrega \"sin_miniatura\": \"motivo\".")
 rec = json.load(open("tools/estudio/recetas/index.json"))
 for r in (rec if isinstance(rec, list) else rec.get("recetas", [])):
     for k, v in r.get("piezas", {}).items():

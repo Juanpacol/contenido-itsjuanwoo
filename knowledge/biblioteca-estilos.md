@@ -8,6 +8,7 @@ Cuando Juan Pablo comparte un reel, el trabajo es **mirar la referencia, copiar 
 - **No, salvo que lo pida con esas palabras:** aplicar nada al video que está editando, hornear, renderizar, recortar o procesar clips de su video, probar la pieza sobre su video, ni ofrecer "probar el render" o "probarlo en tu video". Tampoco proponer eso como siguiente paso.
 - Las pruebas se hacen en una página temporal sobre gris neutro (`tools/calidad/capturar.mjs`, `comparar.py`) o con los clips del propio reel, que son locales y no están en git. Si una prueba necesita un clip de su video, se dice y se pregunta antes.
 - Si el código del Estudio cambia y `validar` pide hornear, se deja así y se le avisa en una línea. No se hornea por cuenta propia.
+- **Cada pieza nueva guarda su imagen de vista previa** (miniatura) para poder identificarla en el Estudio: `node tools/calidad/miniaturas.mjs <puerto> <categoría>` deja `tools/estudio/miniaturas/<categoría>-<id>.jpg`, y se sube con la pieza. Si una pieza es movimiento y una imagen fija no la distingue, se declara en el catálogo con `"sin_miniatura": "motivo"`. `validar` avisa de toda pieza visual sin miniatura ni motivo.
 - Al cerrar cada referente se dice qué quedó en el catálogo, qué no se pudo copiar y qué no se tocó del video.
 
 ## Recetas
@@ -29,7 +30,7 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 2. Anotar por categoría: subtítulos, títulos, transiciones, efectos sobre la cara, efectos sobre pantallas o documentos, color, stickers u overlays y sonido. Decir qué no se pudo medir (por ejemplo, el audio).
 3. Adaptarlo a la marca: tipografías de assets/fonts, colores con la paleta híbrida (gusto-visual.md). No copiar un diseño ajeno tal cual.
 4. Medir la forma de editar: cortes (diferencia entre cuadros cada 0,2 s), duración de cada toma, cuándo entra cada texto o tarjeta.
-5. Agregarlo como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
+5. Agregarlo (con su miniatura) como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
 6. Escribir la receta en tools/estudio/recetas/index.json con el creador, el link, las piezas, las reglas y las medidas.
 7. Mostrarle capturas de la pieza en el Estudio (vista previa sobre gris neutro o página temporal). No se prueba sobre su video: ver la regla del flujo arriba.
 8. Antes de darlo por bueno: crear un caso en tools/calidad/casos/ y correr `python3 tools/calidad/comparar.py <caso> --lado` (y `fuentes.py` para la tipografía). Ajustar los valores por defecto hasta que ancho y alto queden dentro de ±5 % y mostrarle a Juan Pablo la imagen lado a lado. Guía: tools/calidad/README.md.

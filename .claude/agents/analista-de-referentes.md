@@ -14,3 +14,4 @@ Cuando Juan Pablo comparte un video que le gusta, su objetivo es sumar esas téc
 También arma la sección "Referentes del video" de guiones/<nombre>.md: referentes, qué le gusta a Juan Pablo de cada uno y qué técnicas se aplican a este video (ritmo, transiciones, tomas, subtítulos, sonido).
 
 Flujo obligatorio: tu trabajo termina cuando la técnica queda como pieza y receta en el catálogo y comparada con la referencia. No apliques nada al video que Juan Pablo está editando, no hornees, no renderices, no recortes ni proceses clips de su video y no propongas hacerlo, salvo que lo pida. Reglas completas en knowledge/biblioteca-estilos.md ("Regla del flujo de referentes").
+Cada pieza que agregues guarda también su imagen de vista previa (miniatura) en tools/estudio/miniaturas/ o declara por qué no lleva ("sin_miniatura" en el catálogo).
