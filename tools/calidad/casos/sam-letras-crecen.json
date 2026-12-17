@@ -1,0 +1,36 @@
+{
+ "descripcion": "Letras que crecen: 'OKKK AYYY' en @sam.john.creates (cuadro con todas las letras ya escritas)",
+ "referencia": {
+  "video": "referencias/samjohncreates.mp4",
+  "t": 0.5,
+  "caja": [
+   0.04,
+   0.07,
+   0.96,
+   0.82
+  ],
+  "color": "carbon"
+ },
+ "nuestro": {
+  "color": "carbon"
+ },
+ "estado": {
+  "title": "crece",
+  "stk": "ninguno"
+ },
+ "texts": {
+  "t2k": "",
+  "t2m": "OKKK",
+  "t2a": "AYYY"
+ },
+ "tlf": {
+  "color": "#1D1D1B",
+  "canc": 1,
+  "lmax": 4,
+  "gancho": 82,
+  "destello": 1
+ },
+ "t": 13.3,
+ "fondoNeutro": true,
+ "palabras": []
+}

@@ -75,5 +75,56 @@
    "lineas": 3
   }
  ],
- "nota": "colores del cuadro, +-4 niveles por compresion; ancho_auto suma bordes ('the problem' da 83 % y a mano 75 %): usar el manual de la receta"
+ "nota": "colores del cuadro, +-4 niveles por compresion; ancho_auto suma bordes ('the problem' da 83 % y a mano 75 %): usar el manual de la receta",
+ "letras_crecen": {
+  "fuente": "cuadro a cuadro a 30 fps del tramo 0 (0-0,57 s), `measure ink` + `pantallas.py` + hoja de cuadros revisada a ojo",
+  "texto": "OKKK / AYYY (la palabra 'OKAY' con las últimas letras estiradas)",
+  "secuencia": [
+   {
+    "t": 0.0,
+    "letras": "O",
+    "fondo": "#EEEDE7",
+    "texto": "#1D1D1C"
+   },
+   {
+    "t": 0.133,
+    "letras": "OK",
+    "fondo": "#B6B412",
+    "texto": "#FA7101",
+    "nota": "destello de 2 cuadros con marco de visor y mira"
+   },
+   {
+    "t": 0.2,
+    "letras": "OK / A",
+    "fondo": "#EEEDE7",
+    "texto": "#264877",
+    "nota": "1 cuadro azul"
+   },
+   {
+    "t": 0.233,
+    "letras": "OKK / A"
+   },
+   {
+    "t": 0.267,
+    "letras": "OKK / AY"
+   },
+   {
+    "t": 0.3,
+    "letras": "OKKK / AYY"
+   },
+   {
+    "t": 0.333,
+    "letras": "OKKK / AYYY"
+   }
+  ],
+  "ancho_final": 0.892,
+  "alto_relativo_al_ancho": 0.503,
+  "letras_por_linea": 4,
+  "implementado": "tamaño, color, 2 líneas y destello verde-naranja-azul (pieza Letras que crecen, 'Como @sam.john.creates')",
+  "no_implementado": [
+   "estirar las últimas letras de cada palabra con las dos líneas creciendo a la vez (hoy se escribe de izquierda a derecha)",
+   "fondo crema con línea punteada y marco de visor/mira durante el destello",
+   "el destello final a los 0,567 s que lleva al siguiente tramo"
+  ]
+ }
 }

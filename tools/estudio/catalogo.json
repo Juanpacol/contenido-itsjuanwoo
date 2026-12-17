@@ -26,7 +26,12 @@
   "dur": 1.2,
   "paso": 0.3,
   "ancho": 84,
-  "momentos": null
+  "momentos": null,
+  "lmax": 9,
+  "destello": 0,
+  "dfondo": "#B6B412",
+  "dtexto": "#FA7101",
+  "dazul": "#264877"
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -356,10 +361,18 @@
        ""
       ],
       [
+       "lmax",
+       "Letras por línea",
+       4,
+       14,
+       1,
+       ""
+      ],
+      [
        "gancho",
        "Tamaño máximo",
        24,
-       64,
+       140,
        1,
        "px"
       ],
@@ -367,8 +380,42 @@
        "color",
        "Color",
        "color"
+      ],
+      [
+       "destello",
+       "Destello de color al empezar (0 = no, 1 = sí)",
+       0,
+       1,
+       1,
+       ""
+      ],
+      [
+       "dfondo",
+       "Fondo del destello",
+       "color"
+      ],
+      [
+       "dtexto",
+       "Letras del destello",
+       "color"
+      ],
+      [
+       "dazul",
+       "Letras azules",
+       "color"
       ]
-     ]
+     ],
+     "original": {
+      "etiqueta": "Como @sam.john.creates",
+      "valores": {
+       "crv": 30,
+       "canc": 1,
+       "lmax": 4,
+       "gancho": 82,
+       "color": "#1D1D1C",
+       "destello": 1
+      }
+     }
     }
    },
    {

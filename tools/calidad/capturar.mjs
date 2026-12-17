@@ -23,7 +23,7 @@ try {
   await cdp("Page.navigate", { url: `http://127.0.0.1:${port}/estudio.html?cortado=1` });
   for (let i = 0; i < 100; i++) { await espera(200); if (await ev("typeof TOTAL!=='undefined'&&TOTAL>0&&CLIPS&&CLIPS.length>0").catch(() => 0)) break }
   await ev("document.fonts.ready.then(()=>1)"); await espera(800);
-  await ev(`autosave=()=>{};Object.assign(st,${JSON.stringify(caso.estado || {})});st.tlf=${JSON.stringify(caso.tlf || {})};rebuild();${caso.palabras ? `WORDS=${JSON.stringify(caso.palabras)};CWI=Infinity;` : ""}1`);
+  await ev(`autosave=()=>{};Object.assign(st,${JSON.stringify(caso.estado || {})});st.tlf=${JSON.stringify(caso.tlf || {})};${caso.texts ? `st.texts={...st.texts,...${JSON.stringify(caso.texts)}};` : ""}rebuild();${caso.palabras ? `WORDS=${JSON.stringify(caso.palabras)};CWI=Infinity;` : ""}1`);
   await ev(`seek(${caso.t});1`); await espera(900);
   await ev("lastCap=lastTtl=lastCards='';CARDKEY='';frame(true);1"); await espera(400);
   if (caso.fondoNeutro) await ev("v.style.visibility='hidden';document.querySelector('#st').style.background='#808080';1");  // mide solo la pieza, sin tu cara ni tu fondo

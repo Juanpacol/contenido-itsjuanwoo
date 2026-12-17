@@ -1,0 +1,36 @@
+{
+ "descripcion": "Letras que crecen, cuadro del destello: fondo verde ácido y letras naranja (2.ª letra)",
+ "referencia": {
+  "video": "referencias/samjohncreates.mp4",
+  "t": 0.145,
+  "caja": [
+   0.04,
+   0.07,
+   0.96,
+   0.5
+  ],
+  "color": "naranja"
+ },
+ "nuestro": {
+  "color": "naranja"
+ },
+ "estado": {
+  "title": "crece",
+  "stk": "ninguno"
+ },
+ "texts": {
+  "t2k": "",
+  "t2m": "OKKK",
+  "t2a": "AYYY"
+ },
+ "tlf": {
+  "color": "#1D1D1B",
+  "canc": 1,
+  "lmax": 4,
+  "gancho": 82,
+  "destello": 1
+ },
+ "t": 12.620000000000001,
+ "fondoNeutro": false,
+ "palabras": []
+}
