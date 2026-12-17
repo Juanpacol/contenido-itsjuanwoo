@@ -58,4 +58,4 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - Verificado: miniaturas de los 5 estilos idénticas por defecto (0 cambios); ciclo elegir→aplicar→volver OK (entrada de prueba borrada; estilos propios siguen siendo los 2 de dos-lineas); cv-v2 sin cambios.
 - Combinaciones: 8 pares de tipografía × 4 paletas = 32; escala por tipografía (Caveat 1,35; Yellowtail 1,3; Instrument Serif 1,2; Montserrat 0,85; Archivo y JetBrains 0,9) para que las manuscritas se lean.
 - NO conectados: 15 estilos de subtítulo (actual, dinamico, una-palabra, entorno, arco, cine, caption-*). Los animados por tiempo no sirven en imagen fija.
-- Aún no ha elegido ninguna variante de subtítulo.
+- Aún no ha elegido ninguna variante de subtítulo. Decisión 2026-12-17: dejar estos 5 como están por ahora (no conectar más, no elegir todavía). OJO: el repo está en la rama lab-subtitulos (no main) para que su Estudio muestre el laboratorio de subtítulos; si se vuelve a main sin unir, desaparece de su Estudio.
