@@ -59,7 +59,12 @@
   "rcy": 0.26,
   "rcw": 0.56,
   "rcs": 18,
-  "rts": 9.5
+  "rts": 9.5,
+  "famS": "Inter",
+  "pesoS": 0,
+  "estS": "",
+  "colS": "",
+  "escS": 1
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",

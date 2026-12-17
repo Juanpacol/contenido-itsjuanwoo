@@ -1,5 +1,5 @@
 # CONTEXTO (leer primero) — sistema de edición itsjuanwoo
-Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = 6afef69 (todo lo anterior + suite de salud y arreglo de la cola de conexiones; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
+Actualizado: 2026-12-17. Repo: ~/contenido-itsjuanwoo. `main` = 0b90ebf (todo lo anterior + suite de salud; unido con su OK; subida a origin). Cada fase nueva va en su propia rama desde `main`. Ramas viejas (estudio-cortes, estudio-robusto, referente-*) ya están dentro de main.
 
 ## Reglas que siempre se respetan (están en CLAUDE.md, knowledge/biblioteca-estilos.md y memoria)
 1. Flujo de referentes: mirar la referencia → copiar el efecto al catálogo (pieza + receta) → comparar con la referencia → mostrar. NO aplicar al video que edita, NO hornear, NO renderizar, NO procesar clips de su video, NO ofrecerlo. Solo si lo pide.
@@ -52,3 +52,10 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - tools/calidad/suite.py: 9 comprobaciones (~2 min); línea base de 7 casos en tools/calidad/linea-base.json. Verificada con 2 sabotajes (alto de texto-detras → falla; servidor sin arreglo → falla).
 - Hallazgos arreglados: (1) CAUSA RAÍZ de los fallos intermitentes de carga del Estudio ("no terminó de cargar", "st is not defined", "forEach undefined"): la cola de conexiones del servidor era de 5; con ráfagas fallaban 11–94 de 120 peticiones. server.py ahora usa request_queue_size 256 (0 fallos con 400); (2) reglas.py se rompía en videos sin selección guardada (ahora usa DEF); (3) hornear.mjs reintenta la carga hasta 3 veces.
 - Cifras: ráfaga antes 11–94 de 120 fallos; después 0 de 400. Suite en limpio ≈100–125 s.
+
+## Laboratorio de subtítulos (rama lab-subtitulos, pendiente de unir)
+- Conectados 5 estilos: tech-bold, minimal, palabra-pastilla, palabra-gigante, palabra-color (fS()/cS() en nucleo.js; valores famS, pesoS, estS, escS, colS en catalogo.json). Botón ★ Mis estilos en la pestaña Estilo. variantes.mjs soporta cat "sub" (momento por índice de palabra, recorte [0,58–0,80]).
+- Verificado: miniaturas de los 5 estilos idénticas por defecto (0 cambios); ciclo elegir→aplicar→volver OK (entrada de prueba borrada; estilos propios siguen siendo los 2 de dos-lineas); cv-v2 sin cambios.
+- Combinaciones: 8 pares de tipografía × 4 paletas = 32; escala por tipografía (Caveat 1,35; Yellowtail 1,3; Instrument Serif 1,2; Montserrat 0,85; Archivo y JetBrains 0,9) para que las manuscritas se lean.
+- NO conectados: 15 estilos de subtítulo (actual, dinamico, una-palabra, entorno, arco, cine, caption-*). Los animados por tiempo no sirven en imagen fija.
+- Aún no ha elegido ninguna variante de subtítulo.

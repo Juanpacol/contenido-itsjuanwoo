@@ -1,6 +1,8 @@
 const S=0.3; // escala 1080 -> 324
 let D,CLIPS,WORDS,TOTAL;
 // CL(i): el clip i, o un clip vacío fuera del video si no existe (videos de toma única o con menos de 4 clips)
+// Subtítulos conectados al laboratorio: tipografía y color vienen de los valores del catálogo (famS, pesoS, estS, colS); 0 o vacío = lo que cada estilo ya hacía
+const fS=(peso,px)=>`${TL().estS?TL().estS+" ":""}${TL().pesoS||peso} ${(Number(px)*(TL().escS||1)).toFixed(1)}px '${TL().famS}',system-ui,sans-serif`,cS=()=>TL().colS?`color:${TL().colS};`:"";
 const CL=i=>CLIPS[i]||{id:"(sin clip)",start:TOTAL+1,dur:0,src:""};
 const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",tarj:"ninguna",sfx:["whoosh"],sfxMap:{},logos:"si",
  recurso:["tarjeta-recurso","contador-seccion","etiquetas-recurso"],texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{}};

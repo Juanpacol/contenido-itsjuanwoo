@@ -428,5 +428,424 @@
     }
    ]
   }
+ },
+ "tech-bold": {
+  "cat": "sub",
+  "momento": {
+   "palabra": 25,
+   "nota": "una palabra del texto del video, ya mostrada"
+  },
+  "recorte": [
+   0.58,
+   0.22
+  ],
+  "textos": {},
+  "base": {},
+  "ejes": {
+   "pares": [
+    {
+     "nombre": "Inter",
+     "famS": "Inter",
+     "pesoS": 600
+    },
+    {
+     "nombre": "Montserrat Black",
+     "famS": "Montserrat",
+     "pesoS": 900,
+     "escS": 0.85
+    },
+    {
+     "nombre": "Archivo Black",
+     "famS": "Archivo Black",
+     "pesoS": 400,
+     "escS": 0.9
+    },
+    {
+     "nombre": "JetBrains Mono",
+     "famS": "JetBrains Mono",
+     "pesoS": 700,
+     "escS": 0.9
+    },
+    {
+     "nombre": "Instrument Serif",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "escS": 1.2
+    },
+    {
+     "nombre": "Instrument Serif cursiva",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "estS": "italic",
+     "escS": 1.2
+    },
+    {
+     "nombre": "Caveat",
+     "famS": "Caveat",
+     "pesoS": 400,
+     "escS": 1.35
+    },
+    {
+     "nombre": "Yellowtail",
+     "famS": "Yellowtail",
+     "pesoS": 400,
+     "escS": 1.3
+    }
+   ],
+   "paletas": [
+    {
+     "nombre": "blanco",
+     "colS": "#FFFFFF"
+    },
+    {
+     "nombre": "amarillo",
+     "colS": "#FFE14D"
+    },
+    {
+     "nombre": "rojo",
+     "colS": "#E11D2E"
+    },
+    {
+     "nombre": "negro",
+     "colS": "#111111"
+    }
+   ]
+  }
+ },
+ "minimal": {
+  "cat": "sub",
+  "momento": {
+   "palabra": 25,
+   "nota": "una palabra del texto del video, ya mostrada"
+  },
+  "recorte": [
+   0.58,
+   0.22
+  ],
+  "textos": {},
+  "base": {},
+  "ejes": {
+   "pares": [
+    {
+     "nombre": "Inter",
+     "famS": "Inter",
+     "pesoS": 600
+    },
+    {
+     "nombre": "Montserrat Black",
+     "famS": "Montserrat",
+     "pesoS": 900,
+     "escS": 0.85
+    },
+    {
+     "nombre": "Archivo Black",
+     "famS": "Archivo Black",
+     "pesoS": 400,
+     "escS": 0.9
+    },
+    {
+     "nombre": "JetBrains Mono",
+     "famS": "JetBrains Mono",
+     "pesoS": 700,
+     "escS": 0.9
+    },
+    {
+     "nombre": "Instrument Serif",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "escS": 1.2
+    },
+    {
+     "nombre": "Instrument Serif cursiva",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "estS": "italic",
+     "escS": 1.2
+    },
+    {
+     "nombre": "Caveat",
+     "famS": "Caveat",
+     "pesoS": 400,
+     "escS": 1.35
+    },
+    {
+     "nombre": "Yellowtail",
+     "famS": "Yellowtail",
+     "pesoS": 400,
+     "escS": 1.3
+    }
+   ],
+   "paletas": [
+    {
+     "nombre": "blanco",
+     "colS": "#FFFFFF"
+    },
+    {
+     "nombre": "amarillo",
+     "colS": "#FFE14D"
+    },
+    {
+     "nombre": "rojo",
+     "colS": "#E11D2E"
+    },
+    {
+     "nombre": "negro",
+     "colS": "#111111"
+    }
+   ]
+  }
+ },
+ "palabra-color": {
+  "cat": "sub",
+  "momento": {
+   "palabra": 25,
+   "nota": "una palabra del texto del video, ya mostrada"
+  },
+  "recorte": [
+   0.58,
+   0.22
+  ],
+  "textos": {},
+  "base": {},
+  "ejes": {
+   "pares": [
+    {
+     "nombre": "Inter",
+     "famS": "Inter",
+     "pesoS": 600
+    },
+    {
+     "nombre": "Montserrat Black",
+     "famS": "Montserrat",
+     "pesoS": 900,
+     "escS": 0.85
+    },
+    {
+     "nombre": "Archivo Black",
+     "famS": "Archivo Black",
+     "pesoS": 400,
+     "escS": 0.9
+    },
+    {
+     "nombre": "JetBrains Mono",
+     "famS": "JetBrains Mono",
+     "pesoS": 700,
+     "escS": 0.9
+    },
+    {
+     "nombre": "Instrument Serif",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "escS": 1.2
+    },
+    {
+     "nombre": "Instrument Serif cursiva",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "estS": "italic",
+     "escS": 1.2
+    },
+    {
+     "nombre": "Caveat",
+     "famS": "Caveat",
+     "pesoS": 400,
+     "escS": 1.35
+    },
+    {
+     "nombre": "Yellowtail",
+     "famS": "Yellowtail",
+     "pesoS": 400,
+     "escS": 1.3
+    }
+   ],
+   "paletas": [
+    {
+     "nombre": "blanco",
+     "color": "#FFFFFF"
+    },
+    {
+     "nombre": "amarillo",
+     "color": "#FFE14D"
+    },
+    {
+     "nombre": "rojo",
+     "color": "#E11D2E"
+    },
+    {
+     "nombre": "negro",
+     "color": "#111111"
+    }
+   ]
+  }
+ },
+ "palabra-gigante": {
+  "cat": "sub",
+  "momento": {
+   "palabra": 25,
+   "nota": "una palabra del texto del video, ya mostrada"
+  },
+  "recorte": [
+   0.58,
+   0.22
+  ],
+  "textos": {},
+  "base": {},
+  "ejes": {
+   "pares": [
+    {
+     "nombre": "Inter",
+     "famS": "Inter",
+     "pesoS": 600
+    },
+    {
+     "nombre": "Montserrat Black",
+     "famS": "Montserrat",
+     "pesoS": 900,
+     "escS": 0.85
+    },
+    {
+     "nombre": "Archivo Black",
+     "famS": "Archivo Black",
+     "pesoS": 400,
+     "escS": 0.9
+    },
+    {
+     "nombre": "JetBrains Mono",
+     "famS": "JetBrains Mono",
+     "pesoS": 700,
+     "escS": 0.9
+    },
+    {
+     "nombre": "Instrument Serif",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "escS": 1.2
+    },
+    {
+     "nombre": "Instrument Serif cursiva",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "estS": "italic",
+     "escS": 1.2
+    },
+    {
+     "nombre": "Caveat",
+     "famS": "Caveat",
+     "pesoS": 400,
+     "escS": 1.35
+    },
+    {
+     "nombre": "Yellowtail",
+     "famS": "Yellowtail",
+     "pesoS": 400,
+     "escS": 1.3
+    }
+   ],
+   "paletas": [
+    {
+     "nombre": "blanco",
+     "gcolor": "#FFFFFF"
+    },
+    {
+     "nombre": "amarillo",
+     "gcolor": "#FFE14D"
+    },
+    {
+     "nombre": "rojo",
+     "gcolor": "#E11D2E"
+    },
+    {
+     "nombre": "negro",
+     "gcolor": "#111111"
+    }
+   ]
+  }
+ },
+ "palabra-pastilla": {
+  "cat": "sub",
+  "momento": {
+   "palabra": 25,
+   "nota": "una palabra del texto del video, ya mostrada"
+  },
+  "recorte": [
+   0.58,
+   0.22
+  ],
+  "textos": {},
+  "base": {},
+  "ejes": {
+   "pares": [
+    {
+     "nombre": "Inter",
+     "famS": "Inter",
+     "pesoS": 600
+    },
+    {
+     "nombre": "Montserrat Black",
+     "famS": "Montserrat",
+     "pesoS": 900,
+     "escS": 0.85
+    },
+    {
+     "nombre": "Archivo Black",
+     "famS": "Archivo Black",
+     "pesoS": 400,
+     "escS": 0.9
+    },
+    {
+     "nombre": "JetBrains Mono",
+     "famS": "JetBrains Mono",
+     "pesoS": 700,
+     "escS": 0.9
+    },
+    {
+     "nombre": "Instrument Serif",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "escS": 1.2
+    },
+    {
+     "nombre": "Instrument Serif cursiva",
+     "famS": "Instrument Serif",
+     "pesoS": 400,
+     "estS": "italic",
+     "escS": 1.2
+    },
+    {
+     "nombre": "Caveat",
+     "famS": "Caveat",
+     "pesoS": 400,
+     "escS": 1.35
+    },
+    {
+     "nombre": "Yellowtail",
+     "famS": "Yellowtail",
+     "pesoS": 400,
+     "escS": 1.3
+    }
+   ],
+   "paletas": [
+    {
+     "nombre": "rojo y blanco",
+     "ppfondo": "#E11D2E",
+     "pptexto": "#FFFFFF"
+    },
+    {
+     "nombre": "amarillo y negro",
+     "ppfondo": "#FFE14D",
+     "pptexto": "#111111"
+    },
+    {
+     "nombre": "blanco y negro",
+     "ppfondo": "#FFFFFF",
+     "pptexto": "#111111"
+    },
+    {
+     "nombre": "negro y blanco",
+     "ppfondo": "#111111",
+     "pptexto": "#FFFFFF"
+    }
+   ]
+  }
  }
 }

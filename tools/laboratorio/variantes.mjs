@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Laboratorio de variantes: dibuja una pieza con muchas combinaciones (tipografías × paletas) sobre gris neutro, para ELEGIR (generar es barato, elegir es lo que importa).
-// Uso: node tools/laboratorio/variantes.mjs <puerto> <pieza> [--n 12] [--paso 11]
+// Uso: node tools/laboratorio/variantes.mjs <puerto> <pieza>  (títulos y subtítulos) [--n 12] [--paso 11]
 //   <pieza>   una de las que están en tools/laboratorio/ejes.json (hoy: dos-lineas)
 //   --n       cuántas variantes dibujar (la primera siempre es el original, sin cambios)
 //   --paso    salto para repartir las combinaciones de forma pareja y siempre igual (sin azar); debe ser coprimo con el total de combinaciones (hoy 56: sirve 11, 13, 17…)
@@ -45,7 +45,7 @@ try {
   if (!listo) throw new Error("el Estudio no terminó de cargar");
   await ev("document.fonts.ready.then(()=>1)"); await espera(800); await ev("autosave=()=>{};1");
   for (const v of elegidas) {
-    await ev(`st=structuredClone(DEF);Object.assign(st,{${E.cat}:${JSON.stringify(pieza)},stk:"ninguno"});st.texts={...st.texts,...${JSON.stringify(E.textos || {})}};st.tlf=${JSON.stringify(v.tlf)};rebuild();CWI=0;seek(${E.momento.segundo});1`);
+    await ev(`st=structuredClone(DEF);Object.assign(st,{${E.cat}:${JSON.stringify(pieza)},stk:"ninguno"});st.texts={...st.texts,...${JSON.stringify(E.textos || {})}};st.tlf=${JSON.stringify(v.tlf)};rebuild();${E.cat === "sub" ? `CWI=Infinity;seek(WORDS[${E.momento.palabra}][0]+.05);` : `CWI=0;seek(${E.momento.segundo});`}1`);
     await ev(`Promise.all([${["Inter", "Instrument Serif", "Montserrat", "Archivo Black", "Yellowtail", "Caveat", "JetBrains Mono"].map(f => `document.fonts.load('40px "${f}"')`).join(",")}]).then(()=>document.fonts.ready).then(()=>1)`); await espera(900);
     await ev("lastCap=lastTtl=lastCards='';CARDKEY='';frame(true);v.style.visibility='hidden';document.querySelector('#st').style.background='#808080';1"); await espera(300);
     const r = await ev("(()=>{const b=document.querySelector('#st').getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()");
