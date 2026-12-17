@@ -81,4 +81,5 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 - El horneado necesita Google Chrome instalado (o la variable `CHROME` con la ruta del ejecutable).
 
 ## Miniaturas de las opciones
-`node tools/calidad/miniaturas.mjs <puerto> [title sub trans]` (con `videos/<slug>/server.py <puerto>` corriendo) dibuja cada pieza sobre gris neutro y guarda `tools/estudio/miniaturas/<categoria>-<id>.jpg`. El panel las muestra solo si existen (`onerror` las quita). Las transiciones que no son de pantalla completa no tienen cuadro fijo y no llevan miniatura. Regenerar al cambiar una pieza. Ni las miniaturas ni su CSS (vive en `panel.js`) cuentan en la huella del horneado.
+`node tools/calidad/miniaturas.mjs <puerto> [title sub trans cv cta]` (con `videos/<slug>/server.py <puerto>` corriendo) dibuja cada pieza sobre gris neutro y guarda `tools/estudio/miniaturas/<categoria>-<id>.jpg`. El panel las muestra solo si existen (`onerror` las quita). Las transiciones que no son de pantalla completa no tienen cuadro fijo y no llevan miniatura. Regenerar al cambiar una pieza. Ni las miniaturas ni su CSS (vive en `panel.js`) cuentan en la huella del horneado.
+Sin miniatura a propósito: Sobre ti (push-in, viñeta, vibración), tarjetas, stickers y las transiciones de movimiento; una imagen fija no los distingue.

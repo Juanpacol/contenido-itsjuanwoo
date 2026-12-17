@@ -9,7 +9,8 @@ import { mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync, mkdirSync
 import { tmpdir } from "node:os"; import { join, dirname } from "node:path"; import { fileURLToPath } from "node:url";
 const AQUI = dirname(fileURLToPath(import.meta.url)), OUT = join(AQUI, "../estudio/miniaturas");
 const [port, ...cats0] = process.argv.slice(2);
-const CATS = cats0.length ? cats0 : ["title", "sub", "trans"];
+const CONVIDEO = ["cv", "tarj", "cta", "stk", "color"];  // se ven sobre un cuadro de tu video; el resto sobre gris
+const CATS = cats0.length ? cats0 : ["title", "sub", "trans", "cv", "cta"];  // face, tarj y stk no: son movimiento o dependen del momento y una imagen fija no los distingue
 const cat = JSON.parse(readFileSync(join(AQUI, "../estudio/catalogo.json"), "utf8"));
 mkdirSync(OUT, { recursive: true });
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -38,9 +39,17 @@ try {
       if(${JSON.stringify(c)}=="sub"){CWI=Infinity;const w=WORDS[Math.min(25,WORDS.length-1)];return w?w[0]+.05:1}
       if(${JSON.stringify(c)}=="title"){CWI=0;const T=TITLES.find(x=>!x.hook&&!x.cta)||TITLES[0];return T?T.a+1.1:1}
       if(${JSON.stringify(c)}=="trans"){return ccMom()[0]+TL().dur*.45}
+      if(["face","cv","tarj","cta","stk"].includes(${JSON.stringify(c)})){
+        if(${JSON.stringify(c)}=="face")st.face=[${JSON.stringify(p.id)}];
+        const k=${JSON.stringify(c)};
+        if(k=="cv")return (CVW[0]?CVW[0].a:CLIPS[2].start)+1.6;
+        if(k=="tarj")return CLIPS[1].start+2.2;
+        if(k=="cta")return CLIPS[CLIPS.length-1].start+1.0;
+        if(k=="stk"){const T=TITLES.find(x=>!x.hook&&!x.cta)||TITLES[0];return T?T.a+1.1:1}
+        return 3}
       return 1})()`);
     await ev(`seek(${t});1`); await espera(700);
-    await ev("lastCap=lastTtl=lastCards='';CARDKEY='';frame(true);v.style.visibility='hidden';document.querySelector('#st').style.background='#808080';1"); await espera(350);
+    await ev(`lastCap=lastTtl=lastCards='';CARDKEY='';frame(true);${CONVIDEO.includes(c)?"v.style.visibility='';document.querySelector('#st').style.background='';1":"v.style.visibility='hidden';document.querySelector('#st').style.background='#808080';1"}`); await espera(350);
     const r = await ev("(()=>{const b=document.querySelector('#st').getBoundingClientRect();return [b.x,b.y,b.width,b.height]})()");
     const Z = { title: [0.07, 0.34], sub: [0.58, 0.22], trans: [0, 1] }[c] || [0, 1];  // franja vertical donde vive la pieza: [inicio, alto] como fracción del cuadro
     const shot = await cdp("Page.captureScreenshot", { format: "png", clip: { x: r[0], y: r[1] + r[3] * Z[0], width: r[2], height: r[3] * Z[1], scale: 360 / r[2] } });
