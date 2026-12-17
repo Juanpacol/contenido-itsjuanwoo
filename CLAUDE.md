@@ -16,7 +16,7 @@ Orquestación con Antigravity (Orca): knowledge/orquestacion.md. Claude coordina
 
 Subir archivos: arrastrar a la página del Estudio (o ＋ Subir / Ctrl+V); tres destinos explícitos (toma, recurso, referencia). La toma se transcribe sola con tools/ingestar_toma.py.
 
-Revisiones: `python3 tools/revisiones.py <slug> "mm:ss nota"` ubica cada comentario del video final (clip, frase, piezas activas, área); solo lee.
+Revisiones: `python3 tools/revisiones.py <slug> "mm:ss nota"` ubica cada comentario del video final (clip, frase, piezas activas, área); solo lee, salvo con `--guardar --alcance video|pieza|perfil` (notas en tools/estudio/notas.json; las de perfil son reglas permanentes y las muestra reglas.py).
 
 Audio: `python3 tools/audio_medir.py <slug>` mide sonoridad, pico, recorte y ruido y propone un ajuste; nunca cambia el audio (regla #5, mantener el audio original).
 

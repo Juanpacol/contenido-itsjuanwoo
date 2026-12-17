@@ -96,8 +96,14 @@ def main():
     det = [f"{c['id']}: {len(en(c)) / (c['dur'] / 60):.0f} pal/min" for c in clips if c["dur"] > 5]
     out.append(("ritmo-palabras", "info", f"total {len(P) / (datos['total'] / 60):.0f} pal/min", det))
 
+    # notas guardadas con alcance (tools/revisiones.py --guardar): perfil = siempre; pieza = si esa pieza está en este video; video = solo este
+    nf = os.environ.get("NOTAS_ARCHIVO", os.path.join(RAIZ, "tools/estudio/notas.json")); notas = json.load(open(nf)) if os.path.exists(nf) else []
+    def activas(v): return {x for k in ("sub", "title", "trans", "recurso", "base") for x in ((v.get(k) if isinstance(v.get(k), list) else [v.get(k)]) if v.get(k) else [])}
+    ac = activas(sel)
+    aplican = [n for n in notas if n["alcance"] == "perfil" or (n["alcance"] == "video" and n["video"] == slug) or (n["alcance"] == "pieza" and n.get("pieza") in ac)]
+    lineas_notas = [f"[{n['alcance']}] {n['nota']}" + (f" (pieza {n['pieza']})" if n["alcance"] == "pieza" else f" ({n['video']} {n['t']:.0f} s)" if n["alcance"] == "video" else "") for n in aplican]
     if "--json" in sys.argv:
-        print(json.dumps([{"id": i, "estado": e, "detalle": d, "casos": c} for i, e, d, c in out], ensure_ascii=False, indent=1)); return
+        print(json.dumps([{"id": i, "estado": e, "detalle": d, "casos": c} for i, e, d, c in out] + ([{"id": "notas-guardadas", "estado": "manual", "detalle": f"{len(aplican)} nota(s) con alcance aplican a este video", "casos": lineas_notas}] if aplican else []), ensure_ascii=False, indent=1)); return
     print(f"Reglas de edición — {slug} (solo lectura)\n")
     if sin_seleccion: print("(este video aún no tiene selección guardada: se usan los valores por defecto del Estudio)\n")
     for i, e, d, c in out:
@@ -106,6 +112,9 @@ def main():
     man = [r for r in reg.values() if r["tipo"] == "manual"]
     print("\nPara revisar tú (no se pueden comprobar con datos):")
     for r in man: print(" ☐", r["nombre"] + (f"  ← {r['nota']}" if r.get("nota") else ""))
+    if aplican:
+        print("\nNotas tuyas que aplican a este video (guardadas con revisiones.py):")
+        for l in lineas_notas: print(" ☐", l)
     print("\nSi algo se corrige a mano, anótalo en knowledge/correcciones.md.")
 
 main()

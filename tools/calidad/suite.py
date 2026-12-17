@@ -207,6 +207,31 @@ def main():
     finally:
         if srv3: srv3.terminate()
         time.sleep(0.3); shutil.rmtree(d3, ignore_errors=True)
+    # 2i) notas con alcance: guardar, listar, borrar, que reglas.py las muestre solo donde corresponde y que no toquen archivos reales
+    try:
+        import hashlib
+        with tempfile.TemporaryDirectory() as td:
+            env = {**os.environ, "NOTAS_ARCHIVO": f"{td}/n.json", "CORRECCIONES_ARCHIVO": f"{td}/c.md"}; open(f"{td}/c.md", "w").write("| Fecha | Video |\n|---|---|\n| 2026-01-01 | x | y | z | No |")
+            rv = lambda *x: subprocess.run([sys.executable, "tools/revisiones.py", "cv-v2", *x], capture_output=True, text=True, env=env)
+            rg = lambda v: subprocess.run([sys.executable, "tools/calidad/reglas.py", v, "--json"], capture_output=True, text=True, env=env)
+            reales = ["tools/estudio/notas.json", "knowledge/correcciones.md"]; h0 = [hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "" for f in reales]
+            solo = rv("0:12 el subtítulo tapa la cara"); sin_escribir = not os.path.exists(f"{td}/n.json")
+            p = rv("0:12 el subtítulo tapa la cara", "--guardar", "--alcance", "perfil"); v = rv("1:05 sobra una pausa", "--guardar", "--alcance", "video"); pz = rv("0:30 el subtítulo es muy grande", "--guardar", "--alcance", "pieza")
+            amb = rv("0:30 texto sin tema", "--guardar", "--alcance", "pieza"); L = json.load(open(f"{td}/n.json"))
+            casos = lambda v_: next((x["casos"] for x in json.loads(rg(v_).stdout) if x["id"] == "notas-guardadas"), [])
+            en_cv, en_otro = casos("cv-v2"), casos("prueba-sistema") if os.path.isdir("videos/prueba-sistema") else None
+            pid = [n["id"] for n in L if n["alcance"] == "perfil"][0]; bor = subprocess.run([sys.executable, "tools/revisiones.py", "--borrar", pid], capture_output=True, text=True, env=env)
+            c = {"sin --guardar no escribe nada": solo.returncode == 0 and sin_escribir,
+                 "guarda perfil, video y pieza (pieza = la activa en esa selección)": all(x.returncode == 0 for x in (p, v, pz)) and [n["alcance"] for n in L] == ["perfil", "video", "pieza"] and L[2]["pieza"] == "palabra-pastilla",
+                 "pieza ambigua se rechaza pidiendo --pieza": amb.returncode != 0 and "--pieza" in amb.stdout and len(L) == 3,
+                 "perfil agrega fila a correcciones.md": open(f"{td}/c.md").read().rstrip().endswith("se muestra en reglas.py |") and open(f"{td}/c.md").read().count("\n") >= 4,
+                 "reglas.py muestra las 3 en cv-v2": len(en_cv) == 3,
+                 "en otro video solo la de perfil": en_otro is None or len(en_otro) == 1,
+                 "borrar quita la nota y reglas.py ya no la muestra": bor.returncode == 0 and len(casos("cv-v2")) == 2,
+                 "no toca notas.json ni correcciones.md reales": h0 == [hashlib.sha256(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "" for f in reales]}
+            malos = [k for k, ok in c.items() if not ok]
+            registrar("notas con alcance: guardar, listar/borrar, reglas.py las aplica donde toca", not malos, "; ".join(malos)[:170])
+    except Exception as e: registrar("notas con alcance", False, str(e)[:110])
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):
