@@ -4,6 +4,8 @@ Uso: python3 tools/calidad/comparar.py <caso> [--ajustar parametro:metrica] [--m
   caso: nombre en tools/calidad/casos/<caso>.json
   --ajustar gtam:ancho   repite el dibujo cambiando 'gtam' hasta que el ancho del texto coincida (±3 %) o se acaben las vueltas
   --lado                 deja una imagen con el original y nuestra pieza lado a lado
+  --superponer           deja una imagen con las dos siluetas una sobre otra (rojo: solo el original, azul: solo la nuestra, blanco: coinciden)
+                         y una mezcla al 50 % de los recortes; imprime el solape (IoU) de las siluetas
 Mide lo mismo en los dos cuadros: caja de la tinta (relativa al cuadro), color de la tinta. Nunca guarda nada en tus selecciones."""
 import json, os, socket, subprocess, sys, time
 import numpy as np
@@ -16,12 +18,18 @@ from fuentes import cuadro, COLOR  # noqa
 MASK_NUESTRO = {"rojo": lambda f: (f[..., 0] > 190) & (f[..., 1] < 70) & (f[..., 2] < 90), **COLOR}
 
 
-def medir(f, mascara, caja=None):
+def tinta(f, mascara, caja=None):
+    """Máscara booleana de la tinta del cuadro (dentro de la caja, sin los bordes del video)."""
     m = mascara(f).copy()
     if caja:  # solo cuenta la tinta dentro de esta caja (fracciones del cuadro)
         r = np.zeros_like(m); H_, W_ = m.shape; r[int(caja[1] * H_):int(caja[3] * H_), int(caja[0] * W_):int(caja[2] * W_)] = True; m &= r
     h0, w0 = m.shape; mx, my = int(w0 * .025), int(h0 * .025)
     m[:my] = False; m[-my:] = False; m[:, :mx] = False; m[:, -mx:] = False  # ignora bordes (esquinas redondeadas, marcos del video)
+    return m
+
+
+def medir(f, mascara, caja=None):
+    m = tinta(f, mascara, caja)
     if m.sum() < 30:
         return None
     ys, xs = np.nonzero(m)
@@ -29,6 +37,35 @@ def medir(f, mascara, caja=None):
     return {"x0": xs.min() / w, "x1": (xs.max() + 1) / w, "y0": ys.min() / h, "y1": (ys.max() + 1) / h,
             "ancho": (xs.max() + 1 - xs.min()) / w, "alto": (ys.max() + 1 - ys.min()) / h, "alto_w": (ys.max() + 1 - ys.min()) / w,  # alto_w: alto relativo al ANCHO, comparable entre cuadros de distinta forma
             "color": "#%02X%02X%02X" % tuple(int(v) for v in np.median(f[m], 0))}
+
+
+def superponer(ref_f, ref_m, nue_f, nue_m, destino):
+    """Alinea nuestra silueta con la del original (misma esquina superior izquierda de la caja y mismo ANCHO) y dibuja:
+    izquierda = siluetas (rojo: solo el original, azul: solo la nuestra, blanco: coinciden), derecha = mezcla al 50 % de los recortes.
+    Devuelve el solape IoU (coinciden / cualquiera de las dos). Depende de ese alineado: no es una medida absoluta de parecido."""
+    from PIL import ImageDraw
+    def caja_de(m):
+        ys, xs = np.nonzero(m); return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    rx0, ry0, rx1, ry1 = caja_de(ref_m); nx0, ny0, nx1, ny1 = caja_de(nue_m)
+    wr, hr = rx1 - rx0, ry1 - ry0
+    esc = wr / (nx1 - nx0); wn, hn = wr, max(1, int(round((ny1 - ny0) * esc)))  # nuestra, escalada al ancho del original
+    n_m = np.array(Image.fromarray((nue_m[ny0:ny1, nx0:nx1] * 255).astype(np.uint8)).resize((wn, hn), Image.NEAREST)) > 127
+    n_rgb = np.array(Image.fromarray(nue_f[ny0:ny1, nx0:nx1].astype(np.uint8)).resize((wn, hn), Image.LANCZOS)).astype(float)
+    H = max(hr, hn)
+    R = np.zeros((H, wr), bool); N = np.zeros((H, wr), bool); R[:hr] = ref_m[ry0:ry1, rx0:rx1]; N[:hn] = n_m
+    Rrgb = np.full((H, wr, 3), 40.0); Nrgb = np.full((H, wr, 3), 40.0); Rrgb[:hr] = ref_f[ry0:ry1, rx0:rx1]; Nrgb[:hn] = n_rgb
+    iou = (R & N).sum() / max((R | N).sum(), 1)
+    sil = np.full((H, wr, 3), 25, np.uint8); sil[R & ~N] = (255, 70, 70); sil[N & ~R] = (70, 140, 255); sil[R & N] = (255, 255, 255)
+    mez = (0.5 * Rrgb + 0.5 * Nrgb).astype(np.uint8)
+    A, B = Image.fromarray(sil), Image.fromarray(mez)
+    z = min(3, max(1, 900 // (wr * 2 + 30)))
+    A, B = A.resize((wr * z, H * z), Image.NEAREST), B.resize((wr * z, H * z), Image.NEAREST)
+    o = Image.new("RGB", (A.width + B.width + 30, B.height + 44), (30, 30, 30)); o.paste(A, (0, 44)); o.paste(B, (A.width + 30, 44))
+    d = ImageDraw.Draw(o)
+    d.text((4, 4), "siluetas: rojo = solo el original · azul = solo la nuestra · blanco = coinciden", fill=(220, 220, 220))
+    d.text((A.width + 34, 4), "mezcla 50 %% (original + nuestra) · solape %.0f %%" % (iou * 100), fill=(220, 220, 220))
+    o.save(destino)
+    return iou
 
 
 def servidor():
@@ -44,7 +81,10 @@ def servidor():
 
 def nuestro(puerto, caso_f, extra, salida):
     cmd = ["node", os.path.join(AQUI, "capturar.mjs"), str(puerto), caso_f, salida] + ([json.dumps(extra)] if extra else [])
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    for intento in range(3):  # la página del Estudio a veces carga lenta y la captura falla: se reintenta
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        if not r.returncode:
+            break
     if r.returncode:
         sys.exit(r.stderr.strip() or "No pude dibujar la pieza.")
     return np.array(Image.open(salida).convert("RGB")).astype(int)
@@ -92,6 +132,12 @@ def main():
         if ajustar:
             print("vueltas (n, valor probado, métrica nuestra, métrica original):", hist)
             print(f"Valor recomendado para {ajustar.split(':')[0]}: {extra.get(ajustar.split(':')[0], caso.get('tlf', {}).get(ajustar.split(':')[0]))}")
+        if "--superponer" in a:
+            rm = tinta(ref_f, COLOR[caso["referencia"]["color"]], cj); nm = tinta(img, MASK_NUESTRO[caso["nuestro"]["color"]], caso["nuestro"].get("caja"))
+            dest = os.path.join(ROOT, "referencias", f"superposicion_{nombre}.png")
+            iou = superponer(ref_f, rm, img, nm, dest)
+            print(f"Solape de siluetas (IoU): {iou * 100:.0f} %  (alineadas por la esquina de la caja y el ancho; la tipografía distinta lo baja aunque el tamaño coincida)")
+            print("Imagen superpuesta:", dest)
         if "--lado" in a:
             h = 640; r_im = Image.fromarray(ref_f.astype(np.uint8)); n_im = Image.fromarray(img.astype(np.uint8))
             r_im = r_im.resize((int(r_im.width * h / r_im.height), h)); n_im = n_im.resize((int(n_im.width * h / n_im.height), h))

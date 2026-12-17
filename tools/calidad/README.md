@@ -8,6 +8,7 @@ Mide qué tan fiel es una pieza del Estudio frente al cuadro del reel del que sa
 - Sin `--ajustar`: dibuja la pieza y muestra original, nuestra y diferencia en ancho, alto (relativo al ancho del cuadro) y posición. "ok" = dentro de ±5 %.
 - Con `--ajustar gtam:ancho`: repite hasta 5 veces cambiando `gtam` (de `TLF0` en `estudio.html`) hasta que el ancho coincida con ±3 %, e imprime el valor recomendado. Hay que pasarlo a mano al valor por defecto.
 - `--lado`: deja `referencias/comparacion_<caso>.png` con el original a la izquierda y nuestra pieza a la derecha.
+- `--superponer`: deja `referencias/superposicion_<caso>.png` con las dos siluetas una sobre otra (rojo: solo el original, azul: solo la nuestra, blanco: coinciden) y una mezcla al 50 % de los recortes. Imprime el solape (IoU). Se alinean por la esquina de la caja y el ancho, así que mide forma y distribución, no posición; una tipografía distinta lo baja aunque el tamaño coincida. Úsalo para ver *dónde* difiere (alineación de líneas, grosor, interlineado), no como nota única.
 
 ## Un caso (`tools/calidad/casos/<caso>.json`)
 - `referencia`: video, segundo, caja `[x0,y0,x1,y1]` (fracciones) y color de la tinta (`azul`, `oscuro`, `naranja`, `claro`).
@@ -26,3 +27,6 @@ Prueba todas las fuentes instaladas en este equipo y ordena por parecido de form
 
 ## Prueba anti-parpadeo de subtítulos
 `node tools/calidad/parpadeo.mjs <puerto> [estilo ...]` simula 15 s de reproducción con cada estilo de `piezas.sub` y cuenta las reescrituras de `#cap` con HTML idéntico al anterior. Esperado: 0 en todos (sale con código 1 si no). Correrla cada vez que se agregue un estilo de subtítulo nuevo. Origen: el Estudio reescribía el grupo de palabras completo en cada palabra y reiniciaba animaciones (`caption-clip-wipe`: 24 de 38 escrituras idénticas).
+
+## Las pruebas parten de un estado limpio
+`capturar.mjs`, `miniaturas.mjs` y `parpadeo.mjs` empiezan siempre del estado por defecto del Estudio (`DEF`), no de la selección guardada del video: así el resultado no cambia según lo que estés probando en tu video. `comparar.py` reintenta hasta 3 veces si la página del Estudio carga lenta.

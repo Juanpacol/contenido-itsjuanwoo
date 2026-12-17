@@ -33,7 +33,7 @@ Todo referente nuevo entra en las pestañas que ya existen (Recetas, Estilo, Tí
 5. Agregarlo (con su miniatura) como opción nueva en el arreglo OPT del Estudio (sub, title, trans, face, cv, color, sfx, stk) y escribir su fila abajo.
 6. Escribir la receta en tools/estudio/recetas/index.json con el creador, el link, las piezas, las reglas y las medidas.
 7. Mostrarle capturas de la pieza en el Estudio (vista previa sobre gris neutro o página temporal). No se prueba sobre su video: ver la regla del flujo arriba.
-8. Antes de darlo por bueno: crear un caso en tools/calidad/casos/ y correr `python3 tools/calidad/comparar.py <caso> --lado` (y `fuentes.py` para la tipografía). Ajustar los valores por defecto hasta que ancho y alto queden dentro de ±5 % y mostrarle a Juan Pablo la imagen lado a lado. Guía: tools/calidad/README.md.
+8. Antes de darlo por bueno: crear un caso en tools/calidad/casos/ y correr `python3 tools/calidad/comparar.py <caso> --lado --superponer` (y `fuentes.py` para la tipografía). Ajustar los valores por defecto hasta que ancho y alto queden dentro de ±5 % y mostrarle a Juan Pablo la imagen lado a lado. Guía: tools/calidad/README.md.
 9. Si el estilo es un subtítulo, correr `node tools/calidad/parpadeo.mjs <puerto>` (servidor de un video corriendo): debe dar 0 escrituras idénticas en todos los estilos. Un estilo que reescribe el mismo HTML reinicia sus animaciones y parpadea en cada palabra.
 
 ## Referentes analizados

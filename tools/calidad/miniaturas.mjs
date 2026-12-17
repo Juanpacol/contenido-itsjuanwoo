@@ -35,7 +35,7 @@ try {
     const est = { sub: "tech-bold", title: "paso-serif", trans: "corte-limpio", cv: "fondo-difuminado", face: [], tarj: "ninguna", cta: "sin-cta", stk: "ninguno" };
     if (c === "trans" && !p.pantalla) continue;
     const t = await ev(`(()=>{
-      st.tlf={};Object.assign(st,${JSON.stringify(est)});st[${JSON.stringify(c)}]=${JSON.stringify(p.id)};rebuild();
+      st=structuredClone(DEF);st.tlf={};Object.assign(st,${JSON.stringify(est)});st[${JSON.stringify(c)}]=${JSON.stringify(p.id)};rebuild();
       if(${JSON.stringify(c)}=="sub"){CWI=Infinity;const w=WORDS[Math.min(25,WORDS.length-1)];return w?w[0]+.05:1}
       if(${JSON.stringify(c)}=="title"){CWI=0;const T=TITLES.find(x=>!x.hook&&!x.cta)||TITLES[0];return T?T.a+1.1:1}
       if(${JSON.stringify(c)}=="trans"){return ccMom()[0]+TL().dur*.45}

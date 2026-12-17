@@ -41,3 +41,9 @@
 - Prueba de juguete (carpeta temporal): 3 corridas (con render, sin render, con fallo) → se guardan las 3; el fallo conserva código 1; sin procesos colgados.
 - Se guardan las últimas 50 corridas; razón = tiempo total / duración del video (cv-v2 dura 132,38 s).
 
+## Fase 3 — superposición
+- Pruebas de sentido común de superponer(): mismo contra sí mismo 100 %; misma forma desplazada 100 % (se alinea por caja); forma con un trozo menos 75 % (coincide con la cuenta a mano: 7200/9600).
+- Caso real sam-letras-crecen: solape de siluetas 65 % con ancho +0,2 % y alto +4,9 %. La imagen muestra la 1.ª línea casi alineada y la 2.ª desplazada (nosotros centramos, el reel la pega a un lado).
+- Hallazgo: las capturas heredaban la selección guardada del video (con trans=corte-color salía una pantalla roja entera). Arreglado partiendo de DEF.
+- Fallo intermitente conocido: la página del Estudio a veces carga lenta y la captura falla; comparar.py reintenta 3 veces.
+

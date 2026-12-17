@@ -30,7 +30,7 @@ try {
     autosave=()=>{}; window.requestAnimationFrame=()=>0; await new Promise(r=>setTimeout(r,200));
     const out={}, cap=document.querySelector('#cap'), get=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
     for (const sub of ${JSON.stringify(estilos)}) {
-      st.sub=sub; rebuild(); CWI=Infinity; lastCap="";
+      st=structuredClone(DEF); st.sub=sub; rebuild(); CWI=Infinity; lastCap="";
       const t0=20; seek(t0); await new Promise(r=>setTimeout(r,500)); playing=true;
       let n=0, iguales=0, prev=null;
       Object.defineProperty(cap,'innerHTML',{configurable:true,set(h){n++; if(h===prev) iguales++; prev=h; get.set.call(this,h)},get(){return get.get.call(this)}});

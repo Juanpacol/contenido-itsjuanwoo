@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dibuja una pieza del Estudio en un momento exacto y guarda el cuadro (1080x1920) sin tocar ninguna selección.
 // Uso: node tools/calidad/capturar.mjs <puerto> <caso.json> <salida.png> [json con cambios de tlf]
+// Parte siempre del estado por defecto del Estudio (DEF), no de la selección guardada del video: la prueba no depende de lo que tengas elegido.
 // El servidor de videos/<slug> ya debe estar corriendo. Todo cambio vive solo en la página (el autoguardado se apaga).
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -23,7 +24,7 @@ try {
   await cdp("Page.navigate", { url: `http://127.0.0.1:${port}/estudio.html?cortado=1` });
   for (let i = 0; i < 100; i++) { await espera(200); if (await ev("typeof TOTAL!=='undefined'&&TOTAL>0&&CLIPS&&CLIPS.length>0").catch(() => 0)) break }
   await ev("document.fonts.ready.then(()=>1)"); await espera(800);
-  await ev(`autosave=()=>{};Object.assign(st,${JSON.stringify(caso.estado || {})});st.tlf=${JSON.stringify(caso.tlf || {})};${caso.texts ? `st.texts={...st.texts,...${JSON.stringify(caso.texts)}};` : ""}rebuild();${caso.palabras ? `WORDS=${JSON.stringify(caso.palabras)};CWI=Infinity;` : ""}1`);
+  await ev(`autosave=()=>{};st=Object.assign(structuredClone(DEF),${JSON.stringify(caso.estado || {})});st.tlf=${JSON.stringify(caso.tlf || {})};${caso.texts ? `st.texts={...st.texts,...${JSON.stringify(caso.texts)}};` : ""}rebuild();${caso.palabras ? `WORDS=${JSON.stringify(caso.palabras)};CWI=Infinity;` : ""}1`);
   await ev(`seek(${caso.t});1`); await espera(900);
   await ev("lastCap=lastTtl=lastCards='';CARDKEY='';frame(true);1"); await espera(400);
   if (caso.fondoNeutro) await ev("v.style.visibility='hidden';document.querySelector('#st').style.background='#808080';1");  // mide solo la pieza, sin tu cara ni tu fondo
