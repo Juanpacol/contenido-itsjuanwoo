@@ -6,7 +6,7 @@ function applyPend(){if(pend==null)return;if(Math.abs(v.currentTime-pend)>0.2){v
 v.addEventListener("loadedmetadata",applyPend);v.addEventListener("canplay",applyPend);v.addEventListener("seeked",applyPend);
 function seek(t){t=Math.max(0,Math.min(TOTAL-0.05,t));const i=clipAt(t);G=t;if(i!==curClip)load(i,t-CLIPS[i].start);else v.currentTime=t-CLIPS[i].start;lastG=t;frame(true)}
 v.onended=()=>{if(loopOn){v.currentTime=0;v.play();return}if(curClip<CLIPS.length-1){transPend=true;load(curClip+1,0)}else{playing=false;$("#pp").textContent="▶"}};
-function tick(){typeof cortesTick=="function"&&cortesTick();if(curClip>=0)G=CLIPS[curClip].start+(pend!=null?pend:v.currentTime);frame(false);requestAnimationFrame(tick)}
+function tick(){typeof cortesTick=="function"&&cortesTick();if(curClip>=0){const g2=CLIPS[curClip].start+(pend!=null?pend:v.currentTime);if(!(playing&&g2<G&&G-g2<.25))G=g2}/* guarda: Safari a veces reporta el tiempo del video un poco hacia atrás y los subtítulos se redibujaban de ida y vuelta en cada palabra */frame(false);requestAnimationFrame(tick)}
 // ---------- transiciones ----------
 function fireTrans(){if(esPantalla())return;sfx("whoosh");if(st.trans=="empuje-abajo"){$("#inner").animate([{transform:"translateY(-100%)"},{transform:"none"}],{duration:230,easing:"cubic-bezier(.3,.7,.2,1)"});return}const el=$("#inner"),f=$("#fl"),n=st.trans,o={duration:450,easing:"cubic-bezier(.2,.7,.2,1)"};
  if(n=="fade-through"){f.style.background="#000";f.animate([{opacity:1},{opacity:0}],o)}
