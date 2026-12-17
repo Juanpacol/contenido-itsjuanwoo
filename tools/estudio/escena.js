@@ -38,3 +38,5 @@ function rebuild(){applyPal();
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
 // recortes de persona (tools/recorte.py): ventanas con PNG transparentes para que el texto pase detrás; si no hay carpeta, no pasa nada
 let REC=[],lastRec="";fetch("recortes/index.json").then(r=>r.ok?r.json():[]).then(x=>{REC=x;REC.forEach(w=>{w.img=[];for(let k=1;k<=w.n;k++){const im=new Image();im.src=`${w.dir}/${String(k).padStart(4,"0")}.png`;w.img.push(im)}})}).catch(()=>{});
+// Lista de recursos: datos opcionales del video (recursos.json, de tools/plantillas/marcas.py --recursos). Sin archivo, no se dibuja nada.
+let RECS=null,lastRecurso="";fetch("recursos.json").then(r=>r.ok?r.json():null).then(x=>{RECS=x;lastRecurso=""}).catch(()=>{});

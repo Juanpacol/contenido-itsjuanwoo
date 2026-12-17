@@ -1,0 +1,6 @@
+{
+ "_nota": "Datos de cada recurso, por id (el mismo id de las marcas [tarjeta id]). 'imagen' es la captura REAL de la tarjeta o miniatura, guardada en videos/<slug>/assets/recursos/. Si el archivo no existe, la tarjeta muestra 'captura pendiente' y no entra al render (regla: solo contenido real).",
+ "curso-nick":  {"titulo": "AI Video Editing 1 Hour Course (+ how to make money with it)", "canal": "Nick Saraev", "vistas": "199K vistas", "duracion": "56:50", "imagen": "assets/recursos/curso-nick.jpg"},
+ "editor-jad":  {"titulo": "I Built a 100% FREE AI Video Editor with Antigravity", "canal": "Jad M.H | AI Automation", "vistas": "160K vistas · hace 6 días", "duracion": "11:13", "imagen": "assets/recursos/editor-jad.jpg"},
+ "curso-jason": {"titulo": "How to Fully Automate Your Video Editing with Claude (Full Course)", "canal": "Jason Cooperson", "vistas": "119K vistas · hace 2 semanas", "duracion": "1:19:53", "imagen": "assets/recursos/curso-jason.jpg"}
+}

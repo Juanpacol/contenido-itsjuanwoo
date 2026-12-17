@@ -64,3 +64,11 @@
 - Pruebas negativas: tipo inexistente, sonido fuera de catálogo, argumento vacío, numeración desordenada, sección sin tarjeta, frase inexistente (mejor candidato 0,42) y marca fuera de orden (no inventa tiempo): todas detectadas; código de salida 1.
 - Umbrales de coincidencia: ok ≥ 0,90; aprox ≥ 0,75.
 
+## Fase 5b — piezas de Lista de recursos
+- Valores por defecto: rcy 0,36 (altura desde arriba), rcw 0,65 (ancho), rcs 18 px (contador), rts 9,5 px (etiquetas). Fundido de 0,25 s al entrar y salir.
+- Reel de origen: tarjeta ≈0,65 del ancho, arriba contador 1/3 blanco en negrita, etiquetas = rectángulos blancos con texto negro bajo la tarjeta; la tarjeta llega casi al borde inferior (≈0,63–0,95 del alto), fuera de la zona segura (límite 0,74): la nuestra queda más arriba.
+- Subtítulos: suben a (rcy×1920 − 230) px de video = 138,4 px de vista previa con rcy 0,36 (antes 345 px); vuelven fuera de la sección.
+- Pruebas: 0 reescrituras en estado estable; fundido 0,5 a ±0,125 s del borde; etiquetas en orden; piezas apagables por separado; el horneado capta la capa (largo 18 157 con imagen de datos URI) y la posición del subtítulo.
+- Resolución de marcas → recursos.json con el reel: secciones 5,11–18,59 / 18,59–26,99 / 26,99–37,56 s (a ojo: 5,3–18,5 / 18,7–26,7 / 27,3–fin).
+- Regresión: 0 parpadeo en los 20 estilos; sam-letras-crecen .894/.528 igual; validar sin avisos.
+

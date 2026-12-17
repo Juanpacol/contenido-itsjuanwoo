@@ -55,7 +55,11 @@
   "famT": "Inter",
   "pesoT": 0,
   "estT": "",
-  "escT": 1
+  "escT": 1,
+  "rcy": 0.36,
+  "rcw": 0.65,
+  "rcs": 18,
+  "rts": 9.5
  },
  "sonidos": {
   "pop": "earshot/film/pop.wav",
@@ -1263,6 +1267,70 @@
     "nombre": "Destellos",
     "desc": "✨ ⚡",
     "sin_miniatura": "depende del momento: una imagen fija sale igual"
+   }
+  ],
+  "recurso": [
+   {
+    "id": "tarjeta-recurso",
+    "nombre": "Tarjeta de recurso",
+    "desc": "Tarjeta blanca con la captura real, el título, el canal y las vistas del recurso que recomiendas; entra con un fundido en su sección. Necesita recursos.json. (de un reel de 3 cursos)",
+    "ajustes": {
+     "titulo": "Tarjeta de recurso",
+     "controles": [
+      [
+       "rcy",
+       "Altura (desde arriba)",
+       0.2,
+       0.6,
+       0.01,
+       ""
+      ],
+      [
+       "rcw",
+       "Ancho de la tarjeta",
+       0.5,
+       0.9,
+       0.01,
+       ""
+      ]
+     ]
+    }
+   },
+   {
+    "id": "contador-seccion",
+    "nombre": "Contador de sección",
+    "desc": "Indicador 1/3, 2/3, 3/3 arriba de la tarjeta: dice en qué punto de la lista vas. Necesita recursos.json. (de un reel de 3 cursos)",
+    "ajustes": {
+     "titulo": "Contador de sección",
+     "controles": [
+      [
+       "rcs",
+       "Tamaño",
+       10,
+       40,
+       1,
+       " px"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "etiquetas-recurso",
+    "nombre": "Etiquetas",
+    "desc": "Rectángulos blancos con palabras clave que aparecen bajo la tarjeta, una tras otra, cuando las dices. Necesita recursos.json. (de un reel de 3 cursos)",
+    "ajustes": {
+     "titulo": "Etiquetas",
+     "controles": [
+      [
+       "rts",
+       "Tamaño del texto",
+       6,
+       20,
+       0.5,
+       " px"
+      ]
+     ]
+    }
    }
   ]
  }

@@ -1,7 +1,7 @@
 const S=0.3; // escala 1080 -> 324
 let D,CLIPS,WORDS,TOTAL;
 const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",tarj:"ninguna",sfx:["whoosh"],sfxMap:{},logos:"si",
- texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{}};
+ recurso:["tarjeta-recurso","contador-seccion","etiquetas-recurso"],texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{}};
 // Catálogo y valores por defecto de las piezas: viven en catalogo.json (se lee una vez, de forma síncrona, antes de todo lo demás)
 const CAT=(()=>{const x=new XMLHttpRequest();x.open("GET","/_estudio/catalogo.json",false);x.send();return JSON.parse(x.responseText)})();
 // Mis estilos: variantes que Juan Pablo eligió en el laboratorio (tools/laboratorio). Opcional; si no hay archivo, no pasa nada.

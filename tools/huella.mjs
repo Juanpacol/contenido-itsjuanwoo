@@ -21,6 +21,7 @@ export const ENTRADAS = (slug, root = process.cwd()) => [
   `videos/${slug}/estudio-data-cortado.json`,
   `videos/${slug}/tarjetas.json`,
   `videos/${slug}/recortes/index.json`,
+  `videos/${slug}/recursos.json`,
 ];
 
 export function huella(root, slug) {

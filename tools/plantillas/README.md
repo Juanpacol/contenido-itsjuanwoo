@@ -14,8 +14,16 @@ Idea: en vez de arrastrar elementos en la línea de tiempo, escribes en el guion
 ## Plantillas de estructura
 `lista-de-recursos.json` (gancho, agenda opcional, N secciones numeradas con su tarjeta, cierre). Para otra estructura, copiar ese archivo y cambiar `marcas`, `cada_seccion_lleva` y `opcional_por_seccion`.
 
-## Lo que falta (en este orden)
-1. **Piezas del catálogo** que hoy no existen: tarjeta de recurso (miniatura + título + canal), contador de sección (1/3), etiquetas que aparecen en secuencia.
-2. **Que el Estudio lea las marcas resueltas** y coloque cada elemento en su momento. Es el paso que toca un video, así que solo se hace cuando Juan Pablo lo pida para un video concreto.
-3. **Subtítulos que se apartan** de las tarjetas (diseño automático de capas).
-Una marca da el momento en que se *dice* la frase; el reel de origen a veces retrasa una etiqueta ~1 s respecto de la palabra. Ese desfase se ajustará por tipo cuando exista el paso 2.
+## Lista de recursos: de las marcas a la pantalla (hecho)
+Tres piezas del catálogo (pestaña Efectos → "Lista de recursos"): **Tarjeta de recurso** (captura real + título + canal + vistas), **Contador de sección** (1/3, 2/3, 3/3) y **Etiquetas** (aparecen una tras otra). Mientras hay una sección activa, **los subtítulos suben** por encima del contador para no taparse (como en el reel).
+Cómo se alimentan:
+1. Escribe el guion con marcas (`ejemplo-lista-de-recursos.txt`) y una lista de datos por id (`ejemplo-recursos-datos.json`: título, canal, vistas, duración, captura).
+2. `python3 tools/plantillas/marcas.py <marcas.txt> <transcripción> --plantilla lista-de-recursos --recursos recursos.json --datos datos.json --video-dir videos/<slug>` calcula los tiempos y escribe `recursos.json` donde le indiques. Con `--video-dir` comprueba que cada captura exista en `videos/<slug>/assets/recursos/`; si no, la tarjeta sale como «captura pendiente» y **no entra al render** (solo contenido real).
+3. El Estudio dibuja las piezas **solo si el video tiene `videos/<slug>/recursos.json`**; sin ese archivo no cambia nada. Colocar ese archivo en un video es decisión de Juan Pablo.
+Las piezas viven en `tools/estudio/piezas-recurso.js`; el horneado guarda la capa `recurso` y `armar_render.py` copia `assets/recursos/` al render. Sus controles (altura, ancho, tamaños) están en el catálogo.
+
+## Lo que falta
+- **Probar el camino completo con un video real** (hornear y renderizar con un `recursos.json`): hasta ahora solo se probó la lógica en el Estudio y que el horneado capture la capa.
+- **Capturas reales** de las tarjetas (las que acompañan a los datos).
+- **Desfase por tipo:** en el reel las etiquetas aparecen ~1,5 s después de decir la palabra y la tarjeta ~0,8 s después de la sección; hoy todo entra en el instante en que se dice.
+- La tipografía de la tarjeta es Inter (la de YouTube es otra); posiciones adaptadas para quedar dentro de la zona segura de Instagram (el reel las deja casi en el borde inferior).
