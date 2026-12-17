@@ -5,6 +5,7 @@
 import glob, http.server, json, os, subprocess, sys
 AQUI = os.path.dirname(os.path.realpath(__file__))  # tools/estudio
 PREFS = os.path.join(AQUI, "preferencias.json")
+SONIDOS = os.path.join(AQUI, "sonidos-estado.json")  # veredicto por sonido: {archivo: "aprobado"|"descartado"}; no entra en la huella
 os.chdir(os.path.dirname(os.path.abspath(__file__)))  # videos/<slug>
 SLUG, RAIZ = os.path.basename(os.getcwd()), os.path.abspath("../..")
 LOG = "render/ultimo-proceso.log"
@@ -51,6 +52,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             if not os.path.isfile(p): return self.send_error(404)
             self.send_response(200); self.send_header("Content-Type", self.guess_type(p)); self.end_headers()
             return self.wfile.write(open(p, "rb").read())
+        if self.path == "/api/sonidos":
+            return self._json(open(SONIDOS, "rb").read() if os.path.exists(SONIDOS) else b"{}")
         if self.path == "/api/prefs":
             return self._json(open(PREFS, "rb").read() if os.path.exists(PREFS) else b'{"ocultos":[],"favoritos":[]}')
         rng = self.headers.get("Range")
@@ -102,6 +105,9 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self._json(b'{"ok":true}')
         if self.path == "/api/save": dest = "estudio-seleccion.json"
         elif self.path == "/api/prefs": dest = PREFS
+        elif self.path == "/api/sonidos":
+            if self.headers.get("Origin") not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"): return self.send_error(403)
+            dest = SONIDOS
         elif self.path == "/api/bake":  # solo el Estudio de esta misma página puede escribir el bake del render
             if self.headers.get("Origin") not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"): return self.send_error(403)
             dest = "render/bake.json"
