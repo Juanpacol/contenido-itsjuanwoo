@@ -1,0 +1,49 @@
+{
+ "descripcion": "Pantalla de color gruesa: 'the problem' en @sam.john.creates",
+ "referencia": {
+  "video": "referencias/samjohncreates.mp4",
+  "t": 11.3,
+  "caja": [
+   0.05,
+   0.3,
+   0.95,
+   0.75
+  ],
+  "color": "carbon"
+ },
+ "nuestro": {
+  "color": "carbon",
+  "caja": [
+   0,
+   0.2,
+   1,
+   0.8
+  ]
+ },
+ "estado": {
+  "trans": "corte-color"
+ },
+ "tlf": {
+  "cfont": "bold",
+  "fondo": "#FC6100",
+  "letra": "#333331",
+  "cpal": 2,
+  "momentos": [
+   12.2
+  ]
+ },
+ "palabras": [
+  [
+   12.2,
+   12.5,
+   "the"
+  ],
+  [
+   12.5,
+   13.2,
+   "problem"
+  ]
+ ],
+ "t": 12.9,
+ "fondoNeutro": true
+}

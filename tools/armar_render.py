@@ -181,6 +181,7 @@ html = f"""<!doctype html>
 @font-face{{font-family:"Archivo Black";src:url(assets/fonts/ArchivoBlack-Regular.ttf)}}
 @font-face{{font-family:"Yellowtail";src:url(assets/fonts/Yellowtail-Regular.ttf)}}
 @font-face{{font-family:"Caveat";src:url(assets/fonts/Caveat-Regular.woff2)}}
+@font-face{{font-family:"Montserrat";src:url(assets/fonts/Montserrat-Black.ttf);font-weight:900}}
 @font-face{{font-family:"JetBrains Mono";src:url(assets/fonts/JetBrainsMono-Variable.ttf);font-weight:100 900}}
 {KEYF}
 *{{margin:0;padding:0;box-sizing:border-box}}
