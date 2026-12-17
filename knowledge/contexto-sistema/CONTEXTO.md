@@ -95,3 +95,11 @@ El 2026-12-17 la carpeta scratchpad perdió scripts viejos (pestana.mjs, yt_sub.
 - Defectos encontrados al ensayar y arreglados: "subtítulo" activaba también el área de títulos (contiene "título"; ahora lookbehind) y "9:99" se aceptaba como 639 s (ahora rechaza segundos ≥ 60 en mm:ss).
 - Suite: +1 comprobación (15/15, ~61 s); sabotaje (quitar el lookbehind) detectado.
 - Con esto se cierran las 3 piezas del curso de Cooperson que estaban pendientes (cortes, audio, revisiones por tiempo). Quedan: Jad M.H sin enlace, 15 estilos de subtítulo sin conectar, probar en Safari, material propio con recursos reales.
+
+## Plan de mejoras acordado tras Jad M.H (5 etapas) y avance
+Etapa 1: barra de edición (#tl, cortes.js/reproduccion.js) más precisa: zoom, imán a bordes de palabra/clip, fotograma a fotograma, deshacer. FALTA saber qué le resulta impreciso (se le preguntó). Etapa 2 (cambiada por él: arrastrar VIDEOS/tomas, "de la forma más organizada"): zona de soltar con 3 destinos (tomas del video, recursos, referencia solo-catálogo). Etapa 3: notas con alcance (video/pieza/perfil). Etapa 4: visuales por minuto y sonoridad por plataforma. Etapa 5 (si quiere): promover escena, referencias calificadas, re-render parcial.
+## Etapa 2, paso A (rama arrastrar-contenido): tools/ingestar_toma.py
+- Núcleo CLI que la zona de soltar usará: copia a assets/clips/NN-nombre.mov (-c copy, si falla reencoda), proxy 640 de alto, Whisper local (small|medium multilingüe, ya en ~/.cache/hyperframes/whisper; no descarga), agrega a estudio-data.json con start = total previo. Escritura atómica; rollback de lo copiado si falla; no sobrescribe; rechaza no-video/extensión/inexistente.
+- Medido: toma de 6 s con small ≈ 1,7 s total; 2ª toma empieza en 6,028 s (= dur de la 1ª).
+- Hallazgo: Whisper inventó 15 palabras sobre un tono puro sin voz (alucinación). Con voz real no se ve; límite documentado.
+- Suite +1 comprobación (sabotaje: quitar el rollback se detecta). Pendiente: paso B servidor (subida por trozos a disco, tope de tamaño, solo extensiones de video/imagen, mismo Origin) + zona de soltar; paso C destinos recursos y referencia; luego pegar con Ctrl+V.

@@ -129,6 +129,24 @@ def main():
         malos = [k for k, v in c.items() if not v]
         registrar("revisiones por tiempo: ubica clip y frase, separa subtítulo de título, rechaza tiempos mal escritos, solo lee", not malos, "; ".join(malos))
     except Exception as e: registrar("revisiones por tiempo", False, str(e)[:110])
+    # 2f) ingestar toma: copia, proxy y datos con los tiempos corridos; rechaza lo que no es video; si falla a medias limpia lo copiado
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=duration=3:size=320x568:rate=25", "-f", "lavfi", "-i", "sine=frequency=440:duration=3", "-c:v", "libx264", "-c:a", "aac", "-shortest", f"{td}/t.mp4"], check=True)
+            open(f"{td}/falso.mp4", "w").write("no es video"); open(f"{td}/x.txt", "w").write("x"); os.makedirs(f"{td}/p")
+            ing = lambda *x: subprocess.run([sys.executable, "tools/ingestar_toma.py", f"{td}/p", *x], capture_output=True, text=True)
+            r1 = ing(f"{td}/t.mp4", "--nombre", "Uno Ñandú", "--sin-transcribir"); r2 = ing(f"{td}/t.mp4", "--sin-transcribir")
+            d = json.load(open(f"{td}/p/estudio-data.json")); ids = [c["id"] for c in d["clips"]]; ant = open(f"{td}/p/estudio-data.json").read()
+            malos = [ing(f"{td}/falso.mp4", "--sin-transcribir"), ing(f"{td}/x.txt", "--sin-transcribir"), ing(f"{td}/no-existe.mp4", "--sin-transcribir")]
+            fallo = ing(f"{td}/t.mp4", "--idioma", "zz"); sobran = [f for f in os.listdir(f"{td}/p/assets/clips") if "tomas-sobran" in f]
+            c = {"dos tomas con id limpio y consecutivo": r1.returncode == 0 and r2.returncode == 0 and ids == ["01-uno-nandu", "02-t"],
+                 "tiempos corridos (segunda empieza donde termina la primera)": abs(d["clips"][1]["start"] - d["clips"][0]["dur"]) < .01 and abs(d["total"] - sum(x["dur"] for x in d["clips"])) < .01,
+                 "archivos copiados y proxy creados": all(os.path.exists(f"{td}/p/assets/{k}/{i}.{e}") for i in ids for k, e in (("clips", "mov"), ("proxy", "mp4"))),
+                 "rechaza falso, extensión y archivo inexistente": all(m.returncode != 0 for m in malos),
+                 "transcripción fallida no deja nada a medias": fallo.returncode != 0 and sorted(os.listdir(f"{td}/p/assets/clips")) == ["01-uno-nandu.mov", "02-t.mov"] and open(f"{td}/p/estudio-data.json").read() == ant}
+            malos_ = [k for k, v in c.items() if not v]
+            registrar("ingestar toma: ids, tiempos corridos, rechazos y limpieza si falla", not malos_, "; ".join(malos_)[:160])
+    except Exception as e: registrar("ingestar toma", False, str(e)[:110])
     # 3) marcas del reel
     t = "referencias/ref-DzV8EyqJu/transcript.json"
     if os.path.exists(t):
