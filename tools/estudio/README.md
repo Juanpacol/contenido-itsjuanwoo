@@ -144,4 +144,8 @@ El servidor escribe a disco por trozos (nunca el archivo entero en memoria), ace
 - **Detección del clip de CV (`rolCV()`):** en `escena.js`, `rolCV()` busca el clip marcado con `tipo: "cv"` en `estudio-data.json` o el que menciona al menos 3 secciones de un CV (`REG`). El clip inmediatamente anterior toma el rol de tarjetas (`C2`) y el siguiente el de cierre (`C4`). Si no hay clip de CV, no se generan ventanas de CV (`CVW`), ni títulos 2 y 3, ni cierre de CV.
 - **Gancho automático sin clip de CV:** si no hay clip de CV y el gancho sigue sin editar (con los textos por defecto de `DEF.texts`), el gancho se arma con las primeras palabras del video (antes de 4,6 s, hasta 7 palabras; si hay al menos 3, las 3 primeras van en mayúsculas y el resto como acento).
 
+## Bordes de las tomas y subtítulos (antes de cortar)
 
+- `python3 tools/recortar_bordes.py <slug> [--aplicar]` mide el silencio del inicio y del final de cada toma en el audio y lo quita. Sin esto, cada unión suma el silencio del final de una toma más el del inicio de la siguiente y el corte se nota. Mueve al borde de la voz las palabras que Whisper ubicó antes de que se dijeran, para que el corte no las borre de los subtítulos. No toca el audio.
+- Si cambias `cortes.json` y los subtítulos no se rehacen, borra `estudio-data-cortado.json` (el firmado de cada clip lo reutiliza).
+- `.venv-whisperx/bin/python tools/alinear_original.py <slug>` ajusta con el audio los tiempos de `estudio-data.json` (útil cuando una palabra aparece lejos de donde se dice). Si WhisperX no ubica alguna palabra del clip, lo deja como estaba.
