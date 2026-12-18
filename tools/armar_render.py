@@ -6,7 +6,7 @@ y escribe videos/<slug>/render/index.html + assets. Re-ejecutar tras cambiar est
 import json, os, re, shutil, subprocess, sys
 
 slug = sys.argv[1]
-ROOT = os.path.expanduser("~/contenido-itsjuanwoo")
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))  # raíz del repo donde está este script (sirve desde cualquier worktree)
 R = f"{ROOT}/videos/{slug}/render"
 B = json.load(open(f"{R}/bake.json"))
 sel = B["sel"]
