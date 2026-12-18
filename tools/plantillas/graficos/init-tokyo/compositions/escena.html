@@ -27,11 +27,19 @@
     pointer-events: none;
   }
 
+  /* Envoltura de cámara: escala y desplaza TODO el contenido de la ventana (solo transform) */
+  #camera-wrap {
+    position: absolute;
+    inset: 0;
+    transform-origin: 540px 960px;
+    will-change: transform;
+  }
+
   /* Pastillas superiores — tipografía EXACTA de la serie, tema Tokyo Night */
   .tag-pill {
     position: absolute;
     left: 50%;
-    top: 225px;
+    top: 232px;
     transform: translateX(-50%);
     padding: 10px 30px;
     border-radius: 999px;
@@ -50,13 +58,13 @@
     z-index: 10;
   }
 
-  /* Ventana principal Tokyo Night (y=315 a y=1550, ancho 960) */
+  /* Ventana principal Tokyo Night (y=320 a y=1565, ancho 960) */
   #ventana {
     position: absolute;
     left: 60px;
-    top: 315px;
+    top: 320px;
     width: 960px;
-    height: 1235px;
+    height: 1245px;
     border-radius: 26px;
     background: #1a1b26;
     border: 2px solid #292e42;
@@ -114,6 +122,31 @@
     flex: 1;
     padding: 20px 48px 18px 48px;
     font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* Flecha de flujo animada (árbol -> panel CLAUDE.md) */
+  #flow-arrow-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 7;
+  }
+  #flow-path {
+    fill: none;
+    stroke: #7dcfff;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(125, 207, 255, 0.7));
+  }
+  #flow-head {
+    fill: #7dcfff;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(125, 207, 255, 0.8));
   }
 
   /* Bloque mascota + prompt */
@@ -281,7 +314,7 @@
   #mid-grid {
     display: flex;
     gap: 20px;
-    margin-bottom: 18px;
+    margin-bottom: 30px;
   }
 
   #tree-panel {
@@ -397,8 +430,10 @@
     white-space: nowrap;
   }
 
-  /* Panel inferior: contenido de ejemplo de CLAUDE.md */
+  /* Panel inferior: contenido de ejemplo de CLAUDE.md (ancho 790px centrado -> al escalar 1.28x queda en 1011px dentro de 1080px sin cortes) */
   #file-panel {
+    width: 790px;
+    margin: 0 auto;
     background: #16161e;
     border: 2px solid #7aa2f7;
     border-radius: 18px;
@@ -454,11 +489,22 @@
     margin-bottom: 4px;
   }
   .md-h {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
     color: #bb9af7;
     font-weight: 700;
     margin-top: 10px;
   }
   .md-h:first-child { margin-top: 0; }
+  .md-note {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 17px;
+    font-weight: 500;
+    color: #565f89;
+    letter-spacing: 0.01em;
+    opacity: 0;
+  }
   .md-bullet {
     color: #7dcfff;
     font-weight: 700;
@@ -497,129 +543,142 @@
 <div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
   <div id="bg-glow"></div>
 
-  <!-- Pastillas superiores (elementos separados para seek-safety 100%) -->
-  <div id="tag-1" class="tag-pill clip" data-start="0" data-duration="10.5">EN TU PROYECTO</div>
-  <div id="tag-2" class="tag-pill clip" data-start="0" data-duration="10.5">ANALIZA TU PROYECTO</div>
-  <div id="tag-3" class="tag-pill clip" data-start="0" data-duration="10.5">CREA TU CLAUDE.MD</div>
-  <div id="tag-4" class="tag-pill clip" data-start="0" data-duration="10.5">¡LISTO!</div>
+  <!-- Pastillas superiores (sin 'CREA TU CLAUDE.MD'; solo inicio, lectura y cierre) -->
+  <div id="tag-1" class="tag-pill clip" data-start="0" data-duration="12">EN TU PROYECTO</div>
+  <div id="tag-2" class="tag-pill clip" data-start="0" data-duration="12">ANALIZA TU PROYECTO</div>
+  <div id="tag-4" class="tag-pill clip" data-start="0" data-duration="12">¡LISTO!</div>
 
-  <!-- Ventana Tokyo Night -->
-  <div id="ventana" class="clip" data-start="0" data-duration="10.5">
-    <div id="win-bar">
-      <div class="dots">
-        <div class="dot r"></div>
-        <div class="dot y"></div>
-        <div class="dot g"></div>
-      </div>
-      <div id="win-title">mi-proyecto <span>— terminal</span></div>
-    </div>
-
-    <div id="win-body">
-      <div id="confetti-layer">
-        <div class="confetti-px" id="cf-1" style="left:90px;top:70px;background:#7aa2f7;"></div>
-        <div class="confetti-px" id="cf-2" style="left:110px;top:65px;background:#7dcfff;"></div>
-        <div class="confetti-px" id="cf-3" style="left:130px;top:68px;background:#bb9af7;"></div>
-        <div class="confetti-px" id="cf-4" style="left:150px;top:72px;background:#9ece6a;"></div>
-        <div class="confetti-px" id="cf-5" style="left:170px;top:64px;background:#e0af68;"></div>
-        <div class="confetti-px" id="cf-6" style="left:190px;top:70px;background:#ff9e64;"></div>
-        <div class="confetti-px" id="cf-7" style="left:210px;top:66px;background:#f7768e;"></div>
-        <div class="confetti-px" id="cf-8" style="left:75px;top:66px;background:#e0af68;"></div>
+  <!-- Envoltura de cámara para el zoom suave hacia CLAUDE.md -->
+  <div id="camera-wrap" class="clip" data-start="0" data-duration="12">
+    <!-- Ventana Tokyo Night -->
+    <div id="ventana">
+      <div id="win-bar">
+        <div class="dots">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+        <div id="win-title">mi-proyecto <span>— terminal</span></div>
       </div>
 
-      <!-- Mascota + Prompt -->
-      <div id="prompt-section">
-        <div id="mascota-stage">
-          <div id="mascota-actor">
-            <img id="mascota" src="assets/mascota-mago-x4.png" alt="">
-            <div id="mascota-blink"></div>
-          </div>
+      <div id="win-body">
+        <!-- Flecha de flujo animada: árbol de archivos -> panel CLAUDE.md -->
+        <svg id="flow-arrow-svg" viewBox="0 0 960 1139" preserveAspectRatio="none">
+          <path id="flow-path" d="M 264 494 C 264 514, 340 506, 340 526" />
+          <polygon id="flow-head" points="340,535 332,522 348,522" />
+        </svg>
 
-          <!-- Chispas pixeladas amarillas (#e0af68) -->
-          <svg id="spark-1" class="wand-spark" viewBox="0 0 7 7" shape-rendering="crispEdges">
-            <rect x="3" y="0" width="1" height="7" fill="#e0af68"/>
-            <rect x="0" y="3" width="7" height="1" fill="#e0af68"/>
-            <rect x="3" y="3" width="1" height="1" fill="#fff7d6"/>
-          </svg>
-          <svg id="spark-2" class="wand-spark" viewBox="0 0 5 5" shape-rendering="crispEdges">
-            <rect x="2" y="0" width="1" height="5" fill="#e0af68"/>
-            <rect x="0" y="2" width="5" height="1" fill="#e0af68"/>
-          </svg>
-          <svg id="spark-3" class="wand-spark" viewBox="0 0 3 3" shape-rendering="crispEdges">
-            <rect x="1" y="0" width="1" height="3" fill="#e0af68"/>
-            <rect x="0" y="1" width="3" height="1" fill="#e0af68"/>
-          </svg>
-
-          <!-- Globos de diálogo pixelados -->
-          <div id="bubble-1" class="speech-bubble">¡Veamos!</div>
-          <div id="bubble-2" class="speech-bubble">¡Lo encontré!</div>
-          <div id="bubble-3" class="speech-bubble done">¡Listo!</div>
+        <div id="confetti-layer">
+          <div class="confetti-px" id="cf-1" style="left:90px;top:70px;background:#7aa2f7;"></div>
+          <div class="confetti-px" id="cf-2" style="left:110px;top:65px;background:#7dcfff;"></div>
+          <div class="confetti-px" id="cf-3" style="left:130px;top:68px;background:#bb9af7;"></div>
+          <div class="confetti-px" id="cf-4" style="left:150px;top:72px;background:#9ece6a;"></div>
+          <div class="confetti-px" id="cf-5" style="left:170px;top:64px;background:#e0af68;"></div>
+          <div class="confetti-px" id="cf-6" style="left:190px;top:70px;background:#ff9e64;"></div>
+          <div class="confetti-px" id="cf-7" style="left:210px;top:66px;background:#f7768e;"></div>
+          <div class="confetti-px" id="cf-8" style="left:75px;top:66px;background:#e0af68;"></div>
         </div>
 
-        <div id="prompt-box">
-          <div id="prompt-input">
-            <span id="prompt-chevron">❯</span>
-            <span class="cmd-ch">/</span><span class="cmd-ch">i</span><span class="cmd-ch">n</span><span class="cmd-ch">i</span><span class="cmd-ch">t</span><span id="cursor"></span>
-          </div>
-          <div id="send-btn">↵</div>
-        </div>
-      </div>
+        <!-- Mascota + Prompt -->
+        <div id="prompt-section">
+          <div id="mascota-stage">
+            <div id="mascota-actor">
+              <img id="mascota" src="assets/mascota-mago-x4.png" alt="">
+              <div id="mascota-blink"></div>
+            </div>
 
-      <!-- Árbol de archivos (arriba izq) + Pasos de estado (arriba der) -->
-      <div id="mid-grid">
-        <div id="tree-panel">
-          <div id="tree-root">mi-proyecto/</div>
-          <div id="t-item-1" class="tree-item"><span><span class="branch">├──</span>package.json</span><span class="dot-st"></span></div>
-          <div id="t-item-2" class="tree-item"><span><span class="branch">├──</span>src/</span><span class="dot-st"></span></div>
-          <div id="t-item-3" class="tree-item"><span><span class="branch">├──</span>tests/</span><span class="dot-st"></span></div>
-          <div id="t-item-4" class="tree-item"><span><span class="branch">├──</span>README.md</span><span class="dot-st"></span></div>
-          <div id="tree-claude" class="tree-item">
-            <div id="claude-flash"></div>
-            <span><span class="branch">└──</span>CLAUDE.md</span>
-            <span class="badge-new" data-layout-ignore>nuevo</span>
+            <!-- Chispas pixeladas amarillas (#e0af68) -->
+            <svg id="spark-1" class="wand-spark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+              <rect x="3" y="0" width="1" height="7" fill="#e0af68"/>
+              <rect x="0" y="3" width="7" height="1" fill="#e0af68"/>
+              <rect x="3" y="3" width="1" height="1" fill="#fff7d6"/>
+            </svg>
+            <svg id="spark-2" class="wand-spark" viewBox="0 0 5 5" shape-rendering="crispEdges">
+              <rect x="2" y="0" width="1" height="5" fill="#e0af68"/>
+              <rect x="0" y="2" width="5" height="1" fill="#e0af68"/>
+            </svg>
+            <svg id="spark-3" class="wand-spark" viewBox="0 0 3 3" shape-rendering="crispEdges">
+              <rect x="1" y="0" width="1" height="3" fill="#e0af68"/>
+              <rect x="0" y="1" width="3" height="1" fill="#e0af68"/>
+            </svg>
+
+            <!-- Globos de diálogo pixelados -->
+            <div id="bubble-1" class="speech-bubble">¡Veamos!</div>
+            <div id="bubble-2" class="speech-bubble">¡Lo encontré!</div>
+            <div id="bubble-3" class="speech-bubble done">¡Listo!</div>
+          </div>
+
+          <div id="prompt-box">
+            <div id="prompt-input">
+              <span id="prompt-chevron">❯</span>
+              <span class="cmd-ch">/</span><span class="cmd-ch">i</span><span class="cmd-ch">n</span><span class="cmd-ch">i</span><span class="cmd-ch">t</span><span id="cursor"></span>
+            </div>
+            <div id="send-btn">↵</div>
           </div>
         </div>
 
-        <div id="status-panel">
-          <div id="status-header">Estado</div>
-          <div id="step-1" class="step-row"><span class="step-icon" id="st-ic-1">⠋</span><span class="step-text">Leyendo tu proyecto…</span></div>
-          <div id="step-2" class="step-row"><span class="step-icon" id="st-ic-2">⠋</span><span class="step-text">Analizando package.json</span></div>
-          <div id="step-3" class="step-row"><span class="step-icon" id="st-ic-3">⠋</span><span class="step-text">Revisando src/ y tests/</span></div>
-          <div id="step-4" class="step-row"><span class="step-icon" id="st-ic-4">⠋</span><span class="step-text">Creando CLAUDE.md…</span></div>
-        </div>
-      </div>
-
-      <!-- Archivo CLAUDE.md (abajo en la misma ventana) -->
-      <div id="file-panel">
-        <div id="file-header">
-          <div id="file-name-wrap">
-            <div id="file-dot"></div>
-            <div id="file-name">CLAUDE.md</div>
+        <!-- Árbol de archivos (arriba izq) + Pasos de estado (arriba der) -->
+        <div id="mid-grid">
+          <div id="tree-panel">
+            <div id="tree-root">mi-proyecto/</div>
+            <div id="t-item-1" class="tree-item"><span><span class="branch">├──</span>package.json</span><span class="dot-st"></span></div>
+            <div id="t-item-2" class="tree-item"><span><span class="branch">├──</span>src/</span><span class="dot-st"></span></div>
+            <div id="t-item-3" class="tree-item"><span><span class="branch">├──</span>tests/</span><span class="dot-st"></span></div>
+            <div id="t-item-4" class="tree-item"><span><span class="branch">├──</span>README.md</span><span class="dot-st"></span></div>
+            <div id="tree-claude" class="tree-item">
+              <div id="claude-flash"></div>
+              <span><span class="branch">└──</span>CLAUDE.md</span>
+              <span class="badge-new" data-layout-ignore>nuevo</span>
+            </div>
           </div>
-          <div id="file-ejemplo" data-layout-ignore>EJEMPLO</div>
+
+          <div id="status-panel">
+            <div id="status-header">Estado</div>
+            <div id="step-1" class="step-row"><span class="step-icon" id="st-ic-1">⠋</span><span class="step-text">Leyendo tu proyecto…</span></div>
+            <div id="step-2" class="step-row"><span class="step-icon" id="st-ic-2">⠋</span><span class="step-text">Analizando package.json</span></div>
+            <div id="step-3" class="step-row"><span class="step-icon" id="st-ic-3">⠋</span><span class="step-text">Revisando src/ y tests/</span></div>
+            <div id="step-4" class="step-row"><span class="step-icon" id="st-ic-4">⠋</span><span class="step-text">Creando CLAUDE.md…</span></div>
+          </div>
         </div>
-        <div id="file-body">
-          <div class="md-line md-h"># Comandos</div>
-          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">npm run dev</span><span class="md-arrow">  → </span><span class="md-text">iniciar el proyecto</span></div>
-          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">npm test</span><span class="md-arrow">  → </span><span class="md-text">correr las pruebas</span></div>
-          <div class="md-line md-h"># Convenciones</div>
-          <div class="md-line"><span class="md-bullet">- </span><span class="md-text">TypeScript estricto</span></div>
-          <div class="md-line"><span class="md-bullet">- </span><span class="md-text">Commits en español</span></div>
-          <div class="md-line md-h"># Estructura</div>
-          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">src/</span><span class="md-text">  código</span></div>
-          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">tests/</span><span class="md-text">  pruebas</span></div>
+
+        <!-- Archivo CLAUDE.md (abajo en la misma ventana) -->
+        <div id="file-panel">
+          <div id="file-header">
+            <div id="file-name-wrap">
+              <div id="file-dot"></div>
+              <div id="file-name">CLAUDE.md</div>
+            </div>
+            <div id="file-ejemplo" data-layout-ignore>EJEMPLO</div>
+          </div>
+          <div id="file-body">
+            <div class="md-line md-h"><span># Comandos</span><span class="md-note" id="note-1">cómo correrlo</span></div>
+            <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">npm run dev</span><span class="md-arrow">  → </span><span class="md-text">iniciar el proyecto</span></div>
+            <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">npm test</span><span class="md-arrow">  → </span><span class="md-text">correr las pruebas</span></div>
+            <div class="md-line md-h"><span># Convenciones</span><span class="md-note" id="note-2">cómo escribir</span></div>
+            <div class="md-line"><span class="md-bullet">- </span><span class="md-text">TypeScript estricto</span></div>
+            <div class="md-line"><span class="md-bullet">- </span><span class="md-text">Commits en español</span></div>
+            <div class="md-line md-h"><span># Estructura</span><span class="md-note" id="note-3">dónde está qué</span></div>
+            <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">src/</span><span class="md-text">  código</span></div>
+            <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">tests/</span><span class="md-text">  pruebas</span></div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div id="win-footer">
-      <span id="footer-mode">NORMAL · mi-proyecto</span>
-      <span>UTF-8 · Markdown</span>
+      <div id="win-footer">
+        <span id="footer-mode">NORMAL · mi-proyecto</span>
+        <span>UTF-8 · Markdown</span>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
   const tl = gsap.timeline({ paused: true });
+
+  // Inicializar trazo SVG de la flecha de flujo (determinista)
+  const flowPath = document.getElementById("flow-path");
+  const flowLen = flowPath.getTotalLength();
+  gsap.set(flowPath, { strokeDasharray: flowLen, strokeDashoffset: flowLen, opacity: 0 });
 
   // Spinner braille determinista basado en el tiempo del timeline (seek-safe 100%)
   const BRAILLE = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
@@ -661,7 +720,7 @@
       { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.52, ease: "bounce.out" }, 0.16);
 
   // Parpadeos periódicos de la mascota (deterministas)
-  [1.45, 3.65, 6.95, 8.85].forEach((bt) => {
+  [1.45, 3.65, 11.25].forEach((bt) => {
     tl.set("#mascota-blink", { opacity: 1 }, bt)
       .set("#mascota-blink", { opacity: 0 }, bt + 0.13);
   });
@@ -692,7 +751,6 @@
     .fromTo("#tag-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 2.58)
     .fromTo("#tree-panel", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.50)
     .fromTo("#status-panel", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.55)
-    // Mascota mira hacia el árbol (inclinación sutil) + globo '¡Veamos!'
     .to("#mascota-actor", { rotation: 6, y: 3, duration: 0.28, ease: "power2.out" }, 2.52)
     .fromTo("#bubble-1", { opacity: 0, scale: 0.75, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.24, ease: "back.out(1.8)" }, 2.58)
     .to("#bubble-1", { opacity: 0, scale: 0.85, duration: 0.18 }, 4.95);
@@ -720,33 +778,46 @@
       .to("#spark-3", { opacity: 0, scale: 0.4, x: 28, y: 24, duration: 0.18 }, t + 0.36);
   });
 
-  // 5.2–6.0: aparece CLAUDE.md en el árbol con destello cian + pastilla 'CREA TU CLAUDE.MD' + globo '¡Lo encontré!' + abre panel CLAUDE.md
-  tl.to("#tag-2", { opacity: 0, y: -10, duration: 0.16 }, 5.18)
-    .fromTo("#tag-3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 5.30)
+  // 5.2–6.0: sale pastilla 'ANALIZA TU PROYECTO' (sin pastilla repetida), aparece CLAUDE.md en el árbol,
+  // flecha de flujo cian hacia el panel del archivo, abre #file-panel y comienza empuje de cámara (movimiento 1)
+  tl.to("#tag-2", { opacity: 0, y: -10, duration: 0.18 }, 5.18)
     .to("#mascota-actor", { rotation: 0, y: -10, duration: 0.18, ease: "power2.out" }, 5.22)
     .to("#mascota-actor", { y: 0, duration: 0.2, ease: "bounce.out" }, 5.40)
-    .fromTo("#bubble-2", { opacity: 0, scale: 0.75, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.22, ease: "back.out(1.8)" }, 5.28)
-    .to("#bubble-2", { opacity: 0, scale: 0.85, duration: 0.18 }, 6.85)
-    .fromTo("#tree-claude", { opacity: 0, x: -16, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 5.25)
-    .fromTo("#claude-flash", { opacity: 0.95, x: -240 }, { opacity: 0, x: 440, duration: 0.55, ease: "power2.out" }, 5.30)
-    .fromTo("#file-panel", { opacity: 0, y: 26, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 5.55);
+    .fromTo("#bubble-2", { opacity: 0, scale: 0.75, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.22, ease: "back.out(1.8)" }, 5.26)
+    .to("#bubble-2", { opacity: 0, scale: 0.85, duration: 0.18 }, 6.10)
+    .fromTo("#tree-claude", { opacity: 0, x: -16, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 5.24)
+    .fromTo("#claude-flash", { opacity: 0.95, x: -240 }, { opacity: 0, x: 440, duration: 0.55, ease: "power2.out" }, 5.28)
+    // Flecha de flujo cian (#7dcfff) del árbol al panel CLAUDE.md
+    .set(flowPath, { opacity: 1 }, 5.42)
+    .to(flowPath, { strokeDashoffset: 0, duration: 0.46, ease: "power2.inOut" }, 5.42)
+    .fromTo("#flow-head", { opacity: 0, scale: 0.5, transformOrigin: "center center" }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, 5.82)
+    // Panel del archivo CLAUDE.md
+    .fromTo("#file-panel", { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 5.56)
+    // MOVIMIENTO DE CÁMARA 1 (entrada suave a ~1.28x centrado en #file-panel)
+    .to("#camera-wrap", { scale: 1.28, y: -235, duration: 1.15, ease: "power2.inOut" }, 5.45);
 
-  // 6.0–9.5: se escribe el contenido completo de CLAUDE.md (termina en 8.4s -> visible >1.1s antes de 9.5s)
+  // 6.0–10.5: escritura del contenido completo de CLAUDE.md + frases cortas en español (#565f89 -> #828bb8)
+  // Termina en ~8.65 s -> todo visible y legible durante 1.85 s antes de salir del zoom a 10.5 s
   tl.to(".md-line", {
     clipPath: "inset(0 0% 0 0)",
     duration: 0.34,
-    stagger: 0.24,
+    stagger: 0.28,
     ease: "power1.out"
-  }, 6.02);
+  }, 6.05);
 
-  // 9.5–10.5: celebración ('¡LISTO!', globo '¡Listo!', rebote de mascota, mini confeti pixelado) y desvanecer
-  tl.to("#tag-3", { opacity: 0, y: -10, duration: 0.14 }, 9.44)
-    .fromTo("#tag-4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(1.8)" }, 9.52)
-    .fromTo("#bubble-3", { opacity: 0, scale: 0.7, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.22, ease: "back.out(2)" }, 9.52)
-    .to("#mascota-actor", { y: -22, scaleY: 1.08, scaleX: 0.94, duration: 0.16, ease: "power2.out" }, 9.50)
-    .to("#mascota-actor", { y: 0, scaleY: 0.94, scaleX: 1.06, duration: 0.14, ease: "power2.in" }, 9.66)
-    .to("#mascota-actor", { y: -10, scaleY: 1.02, scaleX: 0.98, duration: 0.12, ease: "power2.out" }, 9.80)
-    .to("#mascota-actor", { y: 0, scaleY: 1, scaleX: 1, duration: 0.12, ease: "power2.in" }, 9.92);
+  // Frases cortas pegadas al lado derecho de cada encabezado
+  tl.fromTo("#note-1", { opacity: 0, x: 10, color: "#565f89" }, { opacity: 1, x: 0, color: "#828bb8", duration: 0.36, ease: "power2.out" }, 6.24)
+    .fromTo("#note-2", { opacity: 0, x: 10, color: "#565f89" }, { opacity: 1, x: 0, color: "#828bb8", duration: 0.36, ease: "power2.out" }, 7.08)
+    .fromTo("#note-3", { opacity: 0, x: 10, color: "#565f89" }, { opacity: 1, x: 0, color: "#828bb8", duration: 0.36, ease: "power2.out" }, 7.92);
+
+  // 10.5–12.0: MOVIMIENTO DE CÁMARA 2 (salida del zoom a 1x), pastilla '¡LISTO!', mascota celebra y fundido final
+  tl.to("#camera-wrap", { scale: 1, y: 0, duration: 0.72, ease: "power2.inOut" }, 10.50)
+    .fromTo("#tag-4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "back.out(1.8)" }, 10.76)
+    .fromTo("#bubble-3", { opacity: 0, scale: 0.7, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.22, ease: "back.out(2)" }, 10.80)
+    .to("#mascota-actor", { y: -22, scaleY: 1.08, scaleX: 0.94, duration: 0.16, ease: "power2.out" }, 10.78)
+    .to("#mascota-actor", { y: 0, scaleY: 0.94, scaleX: 1.06, duration: 0.14, ease: "power2.in" }, 10.94)
+    .to("#mascota-actor", { y: -10, scaleY: 1.02, scaleX: 0.98, duration: 0.12, ease: "power2.out" }, 11.08)
+    .to("#mascota-actor", { y: 0, scaleY: 1, scaleX: 1, duration: 0.12, ease: "power2.in" }, 11.20);
 
   // Mini confeti pixelado determinista
   const confetti = [
@@ -760,15 +831,15 @@
     { id: "#cf-8", dx: -64, dy: -36, r: -80 }
   ];
   confetti.forEach((c, idx) => {
-    const t0 = 9.50 + idx * 0.02;
+    const t0 = 10.78 + idx * 0.02;
     tl.fromTo(c.id,
       { opacity: 1, x: 0, y: 0, rotation: 0, scale: 0.7 },
       { opacity: 1, x: c.dx, y: c.dy, rotation: c.r, scale: 1.1, duration: 0.34, ease: "power2.out", immediateRender: false }, t0)
       .to(c.id, { opacity: 0, y: c.dy + 36, duration: 0.28, ease: "power1.in" }, t0 + 0.34);
   });
 
-  // Desvanecer suave al final (10.15–10.5)
-  tl.to(["#ventana", "#tag-4"], { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 10.15);
+  // Desvanecer suave al final (11.65–12.0)
+  tl.to(["#camera-wrap", "#tag-4"], { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 11.65);
 
   window.__timelines["escena"] = tl;
 </script>
