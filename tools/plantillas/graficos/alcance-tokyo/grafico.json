@@ -3,5 +3,19 @@
  "nombre": "Alcance del CLAUDE.md: proyecto y todos tus proyectos (pantalla completa)",
  "modo": "pantalla",
  "duracion": 7.2,
- "formato": "mp4"
+ "formato": "mp4",
+ "sonidos": [
+  [
+   0.0,
+   "whoosh"
+  ],
+  [
+   2.8,
+   "click"
+  ],
+  [
+   4.8,
+   "ding"
+  ]
+ ]
 }

@@ -3,5 +3,19 @@
  "nombre": "Lista de 3 cosas (delante, franja de arriba)",
  "modo": "delante",
  "duracion": 8.0,
- "formato": "webm"
+ "formato": "webm",
+ "sonidos": [
+  [
+   1.6,
+   "click"
+  ],
+  [
+   3.4,
+   "click"
+  ],
+  [
+   5.3,
+   "click"
+  ]
+ ]
 }

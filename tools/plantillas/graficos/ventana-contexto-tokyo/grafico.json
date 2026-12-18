@@ -3,5 +3,23 @@
  "nombre": "Ventana de contexto con preguntas y olvido (pantalla completa, Tokyo Night)",
  "modo": "pantalla",
  "duracion": 10.4,
- "formato": "mp4"
+ "formato": "mp4",
+ "sonidos": [
+  [
+   0.0,
+   "whoosh"
+  ],
+  [
+   3.2,
+   "click"
+  ],
+  [
+   5.6,
+   "click"
+  ],
+  [
+   8.5,
+   "ding"
+  ]
+ ]
 }

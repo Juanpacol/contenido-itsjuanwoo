@@ -3,5 +3,39 @@
  "nombre": "/init en tu proyecto (pantalla completa)",
  "modo": "pantalla",
  "duracion": 12,
- "formato": "mp4"
+ "formato": "mp4",
+ "sonidos": [
+  [
+   0.0,
+   "whoosh"
+  ],
+  [
+   0.8,
+   "teclado"
+  ],
+  [
+   1.1,
+   "teclado"
+  ],
+  [
+   1.4,
+   "teclado"
+  ],
+  [
+   1.7,
+   "teclado"
+  ],
+  [
+   2.3,
+   "click"
+  ],
+  [
+   5.6,
+   "ding"
+  ],
+  [
+   10.6,
+   "campanita"
+  ]
+ ]
 }

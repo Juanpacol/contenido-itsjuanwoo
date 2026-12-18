@@ -3,5 +3,11 @@
  "nombre": "Stickers de pregunta: gato nerd, ? y mascota con laptop (sobre la pantalla de color)",
  "modo": "encima",
  "duracion": 3.8,
- "formato": "webm"
+ "formato": "webm",
+ "sonidos": [
+  [
+   0.3,
+   "campanita"
+  ]
+ ]
 }

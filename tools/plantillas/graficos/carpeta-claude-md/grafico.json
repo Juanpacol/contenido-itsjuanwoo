@@ -3,5 +3,11 @@
  "nombre": "Carpeta con archivo CLAUDE.md (delante, franja de arriba)",
  "modo": "delante",
  "duracion": 3.6,
- "formato": "webm"
+ "formato": "webm",
+ "sonidos": [
+  [
+   0.1,
+   "tarjeta"
+  ]
+ ]
 }

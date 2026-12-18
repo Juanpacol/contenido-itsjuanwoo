@@ -3,5 +3,15 @@
  "nombre": "Anillo con hueco: casi siempre (delante, discreto)",
  "modo": "delante",
  "duracion": 4.8,
- "formato": "webm"
+ "formato": "webm",
+ "sonidos": [
+  [
+   0.1,
+   "click"
+  ],
+  [
+   2.4,
+   "ding"
+  ]
+ ]
 }

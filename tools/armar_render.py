@@ -90,6 +90,34 @@ for i, (t, k) in enumerate(B["sfx"]):
     d = min(dur(src), TOTAL - t)
     audio.append(f'<audio id="sfx{i}" src="assets/sfx/{name}" data-start="{max(0, t):.3f}" data-duration="{d:.3f}" data-volume="{GAIN.get(k, 0.8)}" data-track-index="{2 + (i % 3)}"></audio>')
 
+# ---------- sonido de los gráficos, pantallas de color y música (efectos a -30 dBFS de pico; la música bajo la voz) ----------
+def _pico(path):
+    r = subprocess.run(["ffmpeg", "-nostats", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.search(r"max_volume: (-?[0-9.]+) dB", r)
+    return float(m.group(1)) if m else -3.0
+
+def _efecto(k, t, extra, pico_db=-30.0):
+    rel = sfxmap[k]; name = rel.replace("/", "_"); src = f"{ROOT}/assets/sfx/{rel}"
+    if not os.path.exists(f"{R}/assets/sfx/{name}"): shutil.copy2(src, f"{R}/assets/sfx/{name}")
+    if t >= TOTAL: return
+    vol = 10 ** ((pico_db - _pico(src)) / 20); d = min(dur(src), TOTAL - t)
+    audio.append(f'<audio id="sfx{len(audio)}" src="assets/sfx/{name}" data-start="{max(0, t):.3f}" data-duration="{d:.3f}" data-volume="{min(1.0, vol):.4f}" data-track-index="{2 + (len(audio) % 3)}"></audio>')
+
+tl = sel.get("tlf") or {}
+if tl.get("momentos") and sel.get("trans") == "corte-color":   # pantalla de color: whoosh al entrar y otro más corto al salir con el iris
+    for m in tl["momentos"]:
+        _efecto("whoosh", m, 0); _efecto("whoosh-papel", m + tl.get("dur", 1.2) - 0.3, 0)
+for g in B.get("graficos", []):
+    gj = f"{ROOT}/tools/plantillas/graficos/{g['grafico']}/grafico.json"
+    for seg, k in (json.load(open(gj)).get("sonidos", []) if os.path.exists(gj) else []):
+        _efecto(k, g["a"] + seg, 0)
+mus = sel.get("musica")
+if mus and os.path.exists(f"{ROOT}/assets/musica/{mus['archivo']}"):   # música: nivel fijo bajo la voz (data-volume); la envolvente de volumen MULTIPLICA ese nivel (v=1), no lo reemplaza
+    os.makedirs(f"{R}/assets/musica", exist_ok=True); shutil.copy2(f"{ROOT}/assets/musica/{mus['archivo']}", f"{R}/assets/musica/{mus['archivo']}")
+    base = 10 ** (mus.get("db", -26.8) / 20); ent, cola = mus.get("entrada", 2.0), mus.get("cola", 4.0)
+    auto = json.dumps({"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0, "v": 0}, {"t": ent, "v": 1}, {"t": max(ent, TOTAL - cola), "v": 1}, {"t": TOTAL, "v": 0}]}]}).replace('"', "&quot;")
+    audio.append(f'<audio id="musica" src="assets/musica/{mus["archivo"]}" data-start="0" data-duration="{TOTAL:.3f}" data-volume="{base:.4f}" data-automation="{auto}" data-track-index="1"></audio>')
+
 
 # ---------- segmentos por canal ----------
 rec = B["rec"]
