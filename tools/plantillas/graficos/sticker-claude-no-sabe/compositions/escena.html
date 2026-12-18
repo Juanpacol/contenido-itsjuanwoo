@@ -1,0 +1,131 @@
+<template>
+<style>
+  #root {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .sticker {
+    position: absolute;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .sticker-outline {
+    filter:
+      drop-shadow(6px 0 0 #0B0B0B)
+      drop-shadow(-6px 0 0 #0B0B0B)
+      drop-shadow(0 6px 0 #0B0B0B)
+      drop-shadow(0 -6px 0 #0B0B0B)
+      drop-shadow(4px 4px 0 #0B0B0B)
+      drop-shadow(-4px 4px 0 #0B0B0B)
+      drop-shadow(4px -4px 0 #0B0B0B)
+      drop-shadow(-4px -4px 0 #0B0B0B)
+      drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  }
+  .bubble-outline {
+    filter:
+      drop-shadow(4px 0 0 #0B0B0B)
+      drop-shadow(-4px 0 0 #0B0B0B)
+      drop-shadow(0 4px 0 #0B0B0B)
+      drop-shadow(0 -4px 0 #0B0B0B)
+      drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+  }
+  .pixel-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+  }
+  #cafe-wrap {
+    left: 765px;
+    top: 1264px;
+    width: 204px;
+    height: 128px;
+    transform-origin: 50% 80%;
+  }
+  #cafe-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  #globo-wrap {
+    left: 888px;
+    top: 1218px;
+    width: 88px;
+    height: 48px;
+    transform-origin: 20% 90%;
+  }
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+
+  <!-- Mascota con café y laptop -->
+  <div id="cafe-wrap" class="sticker sticker-outline clip" data-start="0" data-duration="2.4">
+    <img id="cafe-img" src="assets/mascota-cafe-laptop-limpio.png" alt="">
+  </div>
+
+  <!-- Globo de pensamiento pixelado con tres puntos '...' (solo rectángulos, sin texto) -->
+  <div id="globo-wrap" class="sticker bubble-outline clip" data-start="0" data-duration="2.4">
+    <svg class="pixel-svg" viewBox="0 0 24 14" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cuerpo del globo pixelado -->
+      <rect x="4" y="0" width="16" height="1" fill="#FFFFFF"/>
+      <rect x="2" y="1" width="20" height="1" fill="#FFFFFF"/>
+      <rect x="1" y="2" width="22" height="5" fill="#FFFFFF"/>
+      <rect x="2" y="7" width="20" height="1" fill="#FFFFFF"/>
+      <rect x="4" y="8" width="16" height="1" fill="#FFFFFF"/>
+      <!-- Bolitas conectoras de pensamiento -->
+      <rect x="6" y="10" width="2" height="2" fill="#FFFFFF"/>
+      <rect x="3" y="12" width="2" height="2" fill="#FFFFFF"/>
+      <!-- Tres puntos '...' pixelados -->
+      <rect id="dot-1" x="6" y="4" width="2" height="2" fill="#0B0B0B"/>
+      <rect id="dot-2" x="11" y="4" width="2" height="2" fill="#0B0B0B"/>
+      <rect id="dot-3" x="16" y="4" width="2" height="2" fill="#0B0B0B"/>
+    </svg>
+  </div>
+
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // 1) ENTRADA (0.0 - 0.4 s): pop escalonado desde la esquina inferior derecha
+  tl.fromTo("#cafe-wrap",
+    { opacity: 0, scale: 0.45, x: 24, y: 24, rotation: 5 },
+    { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.36, ease: "back.out(1.7)" },
+    0.0
+  );
+
+  tl.fromTo("#globo-wrap",
+    { opacity: 0, scale: 0, y: 12 },
+    { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.0)" },
+    0.14
+  );
+
+  // 2) MOVIMIENTO CARACTERÍSTICO (0.4 - 1.9 s): balanceo leve + puntos pensativos pulsando
+  tl.to("#cafe-wrap",
+    { y: -5, rotation: -2, duration: 0.75, yoyo: true, repeat: 1, ease: "sine.inOut" },
+    0.40
+  );
+
+  tl.to("#globo-wrap",
+    { y: -4, duration: 0.75, yoyo: true, repeat: 1, ease: "sine.inOut" },
+    0.42
+  );
+
+  // Pulso determinista de los tres puntos '...'
+  tl.to("#dot-1", { opacity: 0.25, duration: 0.24, yoyo: true, repeat: 3, ease: "power1.inOut" }, 0.44);
+  tl.to("#dot-2", { opacity: 0.25, duration: 0.24, yoyo: true, repeat: 3, ease: "power1.inOut" }, 0.56);
+  tl.to("#dot-3", { opacity: 0.25, duration: 0.24, yoyo: true, repeat: 3, ease: "power1.inOut" }, 0.68);
+
+  // 3) SALIDA (1.9 - 2.4 s): desvanecido y deslizamiento hacia abajo
+  tl.to("#globo-wrap, #cafe-wrap",
+    { opacity: 0, y: 26, scale: 0.88, duration: 0.44, ease: "power2.in", stagger: 0.04 },
+    1.90
+  );
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>

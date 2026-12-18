@@ -1,0 +1,144 @@
+<template>
+<style>
+  #root {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .sticker {
+    position: absolute;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .sticker-outline {
+    filter:
+      drop-shadow(6px 0 0 #0B0B0B)
+      drop-shadow(-6px 0 0 #0B0B0B)
+      drop-shadow(0 6px 0 #0B0B0B)
+      drop-shadow(0 -6px 0 #0B0B0B)
+      drop-shadow(4px 4px 0 #0B0B0B)
+      drop-shadow(-4px 4px 0 #0B0B0B)
+      drop-shadow(4px -4px 0 #0B0B0B)
+      drop-shadow(-4px -4px 0 #0B0B0B)
+      drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  }
+  .spark-outline {
+    filter:
+      drop-shadow(3px 0 0 #0B0B0B)
+      drop-shadow(-3px 0 0 #0B0B0B)
+      drop-shadow(0 3px 0 #0B0B0B)
+      drop-shadow(0 -3px 0 #0B0B0B)
+      drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+  }
+  .pixel-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+  }
+  #mago-wrap {
+    left: 745px;
+    top: 1236px;
+    width: 176px;
+    height: 151px;
+    transform-origin: 45% 85%;
+  }
+  #mago-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  #chispa-1 {
+    left: 936px;
+    top: 1238px;
+    width: 30px;
+    height: 30px;
+  }
+  #chispa-2 {
+    left: 958px;
+    top: 1278px;
+    width: 24px;
+    height: 24px;
+  }
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+
+  <!-- Mascota mago saludando con varita -->
+  <div id="mago-wrap" class="sticker sticker-outline clip" data-start="0" data-duration="2.4">
+    <img id="mago-img" src="assets/mascota-mago-x4.png" alt="">
+  </div>
+
+  <!-- Chispa amarilla pixelada 1 (#ffe14d) -->
+  <div id="chispa-1" class="sticker spark-outline clip" data-start="0" data-duration="2.4">
+    <svg class="pixel-svg" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="0" width="1" height="9" fill="#ffe14d"/>
+      <rect x="0" y="4" width="9" height="1" fill="#ffe14d"/>
+      <rect x="3" y="3" width="3" height="3" fill="#ffe14d"/>
+      <rect x="4" y="3" width="1" height="3" fill="#FFF7C2"/>
+      <rect x="3" y="4" width="3" height="1" fill="#FFF7C2"/>
+    </svg>
+  </div>
+
+  <!-- Chispa amarilla pixelada 2 (#ffe14d) -->
+  <div id="chispa-2" class="sticker spark-outline clip" data-start="0" data-duration="2.4">
+    <svg class="pixel-svg" viewBox="0 0 7 7" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="0" width="1" height="7" fill="#ffe14d"/>
+      <rect x="0" y="3" width="7" height="1" fill="#ffe14d"/>
+      <rect x="2" y="2" width="3" height="3" fill="#ffe14d"/>
+      <rect x="3" y="3" width="1" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // 1) ENTRADA (0.0 - 0.4 s): pop escalonado desde la esquina inferior derecha
+  tl.fromTo("#mago-wrap",
+    { opacity: 0, scale: 0.45, x: 24, y: 24, rotation: -8 },
+    { opacity: 1, scale: 1, x: 0, y: 0, rotation: 0, duration: 0.36, ease: "back.out(1.7)" },
+    0.0
+  );
+
+  tl.fromTo("#chispa-1",
+    { opacity: 0, scale: 0, x: -16, y: 12 },
+    { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.24, ease: "back.out(2.0)" },
+    0.16
+  );
+
+  tl.fromTo("#chispa-2",
+    { opacity: 0, scale: 0, x: -18, y: 6 },
+    { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.22, ease: "back.out(2.0)" },
+    0.20
+  );
+
+  // 2) MOVIMIENTO CARACTERÍSTICO (0.4 - 1.9 s): saludo con varita y chispas lanzadas
+  tl.to("#mago-wrap",
+    { rotation: 6, y: -5, duration: 0.375, yoyo: true, repeat: 3, ease: "sine.inOut" },
+    0.40
+  );
+
+  tl.to("#chispa-1",
+    { x: 10, y: -10, scale: 1.15, rotation: 20, duration: 0.375, yoyo: true, repeat: 3, ease: "sine.inOut" },
+    0.42
+  );
+
+  tl.to("#chispa-2",
+    { x: 12, y: -6, scale: 1.18, rotation: -20, duration: 0.375, yoyo: true, repeat: 3, ease: "sine.inOut" },
+    0.46
+  );
+
+  // 3) SALIDA (1.9 - 2.4 s): desvanecido y deslizamiento hacia abajo
+  tl.to("#mago-wrap, #chispa-1, #chispa-2",
+    { opacity: 0, y: 26, scale: 0.88, duration: 0.44, ease: "power2.in", stagger: 0.03 },
+    1.90
+  );
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
