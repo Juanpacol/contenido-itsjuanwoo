@@ -1,6 +1,7 @@
 {
  "_nota": "Catálogo del Estudio. Para agregar una pieza: una entrada aquí (id, nombre, desc, ajustes) y, si dibuja algo nuevo, una función en piezas-<categoría>.js. Ver README.md.",
  "valores": {
+  "csal": 0,
   "cfont": "caveat",
   "cpal": 1,
   "ppfondo": "#A01E24",
@@ -795,6 +796,14 @@
        40,
        1,
        "px"
+      ],
+      [
+       "csal",
+       "Salida con iris y zoom que se asienta (0 = no, 1 = sí)",
+       0,
+       1,
+       1,
+       ""
       ],
       [
        "cpal",
