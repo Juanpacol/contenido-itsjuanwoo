@@ -12,6 +12,8 @@ Estudio de edición: tools/estudio/ (uno solo para todos los videos; ./tools/est
 
 Salud del sistema: `python3 tools/calidad/suite.py` (~2 min) debe dar "TODO EN ORDEN" antes de unir cualquier cambio a main; `./tools/calidad/prueba_sistema.sh` hace la prueba de punta a punta en un proyecto aparte.
 
+Ramas: una por tarea, se borra al unirla (local y su worktree; origin con OK). `python3 tools/ramas.py` las ordena (solo lee). Regla en knowledge/orquestacion.md («Ramas»).
+
 Orquestación con Antigravity (Orca): knowledge/orquestacion.md. Claude coordina y es el único que une a main; Antigravity solo hace tareas acotadas en su rama.
 
 Subir archivos: arrastrar a la página del Estudio (o ＋ Subir / Ctrl+V); tres destinos explícitos (toma, recurso, referencia). La toma se transcribe sola con tools/ingestar_toma.py.
