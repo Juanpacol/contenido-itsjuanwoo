@@ -1,0 +1,247 @@
+<template>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  #root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  #zona-segura {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 591px;
+    overflow: hidden;
+  }
+  #conjunto {
+    position: absolute;
+    left: 330px;
+    top: 236px;
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform-origin: center center;
+  }
+  #marco-icono {
+    width: 252px;
+    height: 252px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.92)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.95));
+  }
+  #dibujo {
+    width: 252px;
+    height: 252px;
+    display: block;
+    shape-rendering: crispEdges;
+    image-rendering: pixelated;
+  }
+  #hoja-grupo {
+    transform-box: fill-box;
+    transform-origin: center center;
+  }
+  .seg-anillo, .seg-hueco {
+    transform-box: fill-box;
+    transform-origin: center center;
+  }
+  .titulo-hoja {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-weight: 800;
+    font-size: 2.95px;
+    fill: #0B0B0B;
+    letter-spacing: 0.01em;
+    shape-rendering: geometricPrecision;
+  }
+  #pastilla {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: rgba(11, 11, 11, 0.84);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    transform-origin: center center;
+  }
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="zona-segura" class="clip" data-start="0" data-duration="4.8">
+    <div id="conjunto">
+      <div id="marco-icono">
+        <svg id="dibujo" viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <!-- Anillo de progreso pixelado (24 segmentos cuadrados, 1 unidad = 6 px) -->
+          <g id="anillo-blanco"></g>
+          <g id="anillo-hueco"></g>
+
+          <!-- Ícono pixel art del archivo CLAUDE.md (estilo base-carpeta, contorno #0B0B0B de 6 px) -->
+          <g id="hoja-grupo">
+            <!-- Contorno exterior 6 px (#0B0B0B) -->
+            <rect x="11" y="10" width="20" height="1" fill="#0B0B0B" />
+            <rect x="10" y="11" width="1" height="20" fill="#0B0B0B" />
+            <rect x="31" y="11" width="1" height="20" fill="#0B0B0B" />
+            <rect x="11" y="31" width="20" height="1" fill="#0B0B0B" />
+
+            <!-- Papel crema #fdf3d8 -->
+            <rect x="11" y="11" width="20" height="20" fill="#fdf3d8" />
+            <!-- Sombra sutil derecha de la hoja -->
+            <rect x="30" y="12" width="1" height="19" fill="#efe0ba" />
+            <!-- Línea divisoria bajo el encabezado -->
+            <rect x="13" y="17" width="16" height="1" fill="#d9c698" />
+
+            <!-- Encabezado CLAUDE.md -->
+            <text x="21" y="15.3" text-anchor="middle" class="titulo-hoja">CLAUDE.md</text>
+
+            <!-- 3 líneas de texto en #0B0B0B -->
+            <rect x="13" y="20" width="14" height="1" fill="#0B0B0B" />
+            <rect x="13" y="23" width="11" height="1" fill="#0B0B0B" />
+            <rect x="13" y="26" width="8" height="1" fill="#0B0B0B" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="pastilla">CASI SIEMPRE</div>
+    </div>
+  </div>
+</div>
+<script>
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const anilloBlanco = document.getElementById("anillo-blanco");
+  const anilloHueco = document.getElementById("anillo-hueco");
+
+  const TOTAL_SEGS = 24;
+  const HUECO_SEGS = 3; // 21 blancos + 3 de hueco ámbar
+  const BLANCOS = TOTAL_SEGS - HUECO_SEGS;
+  const CX = 21;
+  const CY = 21;
+  const R = 17.5;
+
+  function crearSegmento(cx, cy, fillInterior, clase, id) {
+    const g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("class", clase);
+    g.setAttribute("id", id);
+
+    // Bloque 3x3 unidades (18x18 px): contorno #0B0B0B de 1 unidad (6 px) + centro 1x1
+    const bx = Math.round(cx - 1.5);
+    const by = Math.round(cy - 1.5);
+
+    const borde = document.createElementNS(SVG_NS, "rect");
+    borde.setAttribute("x", String(bx));
+    borde.setAttribute("y", String(by));
+    borde.setAttribute("width", "3");
+    borde.setAttribute("height", "3");
+    borde.setAttribute("fill", "#0B0B0B");
+
+    const centro = document.createElementNS(SVG_NS, "rect");
+    centro.setAttribute("x", String(bx + 1));
+    centro.setAttribute("y", String(by + 1));
+    centro.setAttribute("width", "1");
+    centro.setAttribute("height", "1");
+    centro.setAttribute("fill", fillInterior);
+
+    g.appendChild(borde);
+    g.appendChild(centro);
+    return g;
+  }
+
+  for (let i = 0; i < TOTAL_SEGS; i++) {
+    // Sentido horario empezando en las 12 en punto (-90 deg)
+    const ang = (-Math.PI / 2) + (i * (2 * Math.PI / TOTAL_SEGS));
+    const sx = CX + R * Math.cos(ang);
+    const sy = CY + R * Math.sin(ang);
+
+    if (i < BLANCOS) {
+      anilloBlanco.appendChild(crearSegmento(sx, sy, "#FFFFFF", "seg-anillo", "seg-" + i));
+    } else {
+      anilloHueco.appendChild(crearSegmento(sx, sy, "#e0af68", "seg-hueco", "hueco-" + (i - BLANCOS)));
+    }
+  }
+
+  const tl = gsap.timeline({ paused: true });
+
+  // Estado inicial determinista
+  gsap.set("#conjunto", { opacity: 1, y: 0, scale: 1 });
+  gsap.set("#hoja-grupo", { opacity: 0, scale: 0.4 });
+  gsap.set(".seg-anillo", { opacity: 0, scale: 0.25 });
+  gsap.set(".seg-hueco", { opacity: 0, scale: 0.7 });
+  gsap.set("#pastilla", { opacity: 0, y: 12, scale: 0.72 });
+
+  // 0.0 - 0.5 s: el ícono CLAUDE.md entra con pop (back.out)
+  tl.to("#hoja-grupo", {
+    opacity: 1,
+    scale: 1,
+    duration: 0.45,
+    ease: "back.out(1.75)"
+  }, 0.0);
+
+  // 0.5 - 2.4 s: el anillo pixelado se dibuja en sentido horario casi completo (21 de 24 segmentos)
+  const paso = 1.72 / (BLANCOS - 1);
+  for (let i = 0; i < BLANCOS; i++) {
+    tl.to("#seg-" + i, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.18,
+      ease: "back.out(2.0)"
+    }, 0.5 + i * paso);
+  }
+
+  // Al llegar al hueco (~2.32 s), los 3 segmentos faltantes se muestran tenues en ámbar #e0af68
+  tl.to(".seg-hueco", {
+    opacity: 0.32,
+    scale: 1,
+    duration: 0.2,
+    stagger: 0.04,
+    ease: "sine.out"
+  }, 2.28);
+
+  // 2.4 - 2.9 s: aparece la pastilla 'CASI SIEMPRE' con pop
+  tl.to("#pastilla", {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: 0.45,
+    ease: "back.out(1.7)"
+  }, 2.4);
+
+  // 2.9 - 4.3 s: el hueco parpadea suave en ámbar #e0af68 y todo flota ±5 px
+  tl.to(".seg-hueco", {
+    opacity: 1,
+    duration: 0.35,
+    yoyo: true,
+    repeat: 3,
+    ease: "sine.inOut"
+  }, 2.9);
+
+  tl.to("#conjunto", { y: -5, duration: 0.46, ease: "sine.inOut" }, 2.9)
+    .to("#conjunto", { y: 5, duration: 0.48, ease: "sine.inOut" }, 3.36)
+    .to("#conjunto", { y: 0, duration: 0.46, ease: "sine.inOut" }, 3.84);
+
+  // 4.3 - 4.8 s: salida con desvanecido rápido
+  tl.to("#conjunto", {
+    opacity: 0,
+    y: -8,
+    scale: 0.96,
+    duration: 0.46,
+    ease: "power2.in"
+  }, 4.3);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
