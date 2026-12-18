@@ -1,6 +1,6 @@
 const OPT=Object.fromEntries(Object.entries(CAT.piezas).map(([k,l])=>[k,l.map(p=>[p.id,p.nombre,p.desc,...("extra" in p?[p.extra]:[])])]));
 const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certificaciones:[.32,.385],experiencia:[.40,.53],"viñetas":[.43,.53],proyectos:[.62,.86]};
-let CVW=[],TITLES=[],MARKS=[],TRANS=[],CWI=Infinity;
+let CVW=[],TITLES=[],MARKS=[],TRANS=[],CWI=Infinity,GRAFS=[],GRAFS_ERR=[];
 let C2=null,C4=null;
 function rolCV(){const i=CLIPS.findIndex(c=>c.tipo=="cv");if(i>=0)return i;return CLIPS.findIndex(c=>new Set(D.words.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur).map(w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,"")).filter(k=>REG[k])).size>=3)}
 function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
@@ -42,6 +42,11 @@ function rebuild(){applyPal();
  CWI=sync?WORDS.indexOf(cw):Infinity;TITLES.push({a:ta,b:c4.start+c4.dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CV",cta:1,tType:tt,tSend:sw?sw[0]:tt+1.0});if(st.title=="paso-serif")TITLES[2].b=ta}
  TITLES=TITLES.filter(x=>x.a<TOTAL);  // quita los títulos de clips que no existen
  TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
+ // Gráficos colocados (st.graficos): cada uno se ancla a un clip y a una palabra (no a segundos) y aquí se resuelve a [a, b) del video final.
+ GRAFS=[];GRAFS_ERR=[];(st.graficos||[]).forEach(g=>{const an=g.ancla||{},c=CLIPS.find(x=>x.id===an.clip||x.id.startsWith(an.clip+"-")),nz=t=>String(t).toLowerCase().replace(/[^a-záéíóúñ0-9]/g,"");
+  const ws=c?WORDS.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur&&nz(w[2])===nz(an.palabra)):[],w=ws[an.ocurrencia|0];
+  if(!w){GRAFS_ERR.push({id:g.id,error:c?"la palabra ancla no está en ese clip":"el clip ancla no existe"});return}
+  const a=Math.max(0,w[0]+(an.desfase||0)),b=Math.min(TOTAL,a+(g.dur||2));GRAFS.push({id:g.id,grafico:g.grafico,modo:g.modo||"pantalla",clip:c.id,a:+a.toFixed(3),b:+b.toFixed(3)})});
  MARKS=[...new Set([0,...CLIPS.map(c=>c.start),...TITLES.map(t=>t.a),...CVW.map(w=>w.a)])].sort((a,b)=>a-b);
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
 // recortes de persona (tools/recorte.py): ventanas con PNG transparentes para que el texto pase detrás; si no hay carpeta, no pasa nada
