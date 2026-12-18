@@ -1,3 +1,0 @@
-# Gráfico «/init en tu proyecto» (pantalla completa)
-9.5 s, opaco, 1080×1920. Empieza cuando la toma dice «slash init»: se escribe /init, se recorre el árbol del proyecto, aparece CLAUDE.md y se escribe un ejemplo de su contenido. La etiqueta «ejemplo» es obligatoria: el contenido es ilustrativo, no lo generó un proyecto real. Ventana estilizada propia (no copia la interfaz de Claude). Pastillas con la tipografía de la serie (Inter 800, mayúsculas, .14em, 44 px); monoespaciada solo dentro de la ventana.
-Render: `npx hyperframes render -o grafico-init-proyecto.mp4`. Se inserta a pantalla completa con la voz de la toma continuando.

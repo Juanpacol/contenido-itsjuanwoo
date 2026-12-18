@@ -1,0 +1,775 @@
+<template>
+<style>
+  * { box-sizing: border-box; }
+
+  #root {
+    position: absolute;
+    inset: 0;
+    background-color: #16161e;
+    background-image:
+      radial-gradient(#292e42 2px, transparent 2px),
+      linear-gradient(180deg, #16161e 0%, #1a1b26 52%, #16161e 100%);
+    background-size: 28px 28px, 100% 100%;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #c0caf5;
+    overflow: hidden;
+  }
+
+  /* Resplandor ambiental azul suave detrás de la ventana */
+  #bg-glow {
+    position: absolute;
+    left: 50%;
+    top: 860px;
+    width: 920px;
+    height: 1120px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(122, 162, 247, 0.16) 0%, rgba(125, 207, 255, 0.06) 42%, transparent 72%);
+    pointer-events: none;
+  }
+
+  /* Pastillas superiores — tipografía EXACTA de la serie, tema Tokyo Night */
+  .tag-pill {
+    position: absolute;
+    left: 50%;
+    top: 225px;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: #16161e;
+    border: 2px solid #7aa2f7;
+    color: #c0caf5;
+    white-space: nowrap;
+    text-align: center;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(122, 162, 247, 0.22);
+    opacity: 0;
+    z-index: 10;
+  }
+
+  /* Ventana principal Tokyo Night (y=315 a y=1550, ancho 960) */
+  #ventana {
+    position: absolute;
+    left: 60px;
+    top: 315px;
+    width: 960px;
+    height: 1235px;
+    border-radius: 26px;
+    background: #1a1b26;
+    border: 2px solid #292e42;
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.72),
+      0 0 64px rgba(122, 162, 247, 0.18),
+      inset 0 1px 0 rgba(192, 202, 245, 0.06);
+    overflow: hidden;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Barra de título */
+  #win-bar {
+    height: 62px;
+    flex-shrink: 0;
+    background: #16161e;
+    border-bottom: 1.5px solid #292e42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 28px;
+  }
+  .dots {
+    position: absolute;
+    left: 28px;
+    display: flex;
+    gap: 11px;
+  }
+  .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .dot.r { background: #f7768e; }
+  .dot.y { background: #e0af68; }
+  .dot.g { background: #9ece6a; }
+  #win-title {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    color: #c0caf5;
+    letter-spacing: 0.02em;
+  }
+  #win-title span {
+    color: #828bb8;
+    font-weight: 500;
+  }
+
+  /* Cuerpo de la ventana: padding horizontal 48px -> contenido dentro de x=108..972 (80% title-safe) */
+  #win-body {
+    position: relative;
+    flex: 1;
+    padding: 20px 48px 18px 48px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* Bloque mascota + prompt */
+  #prompt-section {
+    position: relative;
+    margin-bottom: 18px;
+  }
+
+  #mascota-stage {
+    position: relative;
+    height: 108px;
+    margin-bottom: -8px;
+    margin-left: 12px;
+    z-index: 4;
+  }
+
+  #mascota-actor {
+    position: relative;
+    width: 124px;
+    height: 106px;
+    transform-origin: 50% 92%;
+  }
+
+  #mascota {
+    width: 124px;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Parpadeo pixelado sobre el ojo izquierdo de la mascota */
+  #mascota-blink {
+    position: absolute;
+    left: 29px;
+    top: 59px;
+    width: 9px;
+    height: 10px;
+    background: #f27348;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Chispas pixeladas amarillas (#e0af68) de la varita — NUNCA una X roja */
+  .wand-spark {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 6;
+  }
+  #spark-1 { left: 104px; top: 14px; width: 22px; height: 22px; }
+  #spark-2 { left: 124px; top: 28px; width: 16px; height: 16px; }
+  #spark-3 { left: 112px; top: 44px; width: 14px; height: 14px; }
+
+  /* Globos de diálogo pixelados en español */
+  .speech-bubble {
+    position: absolute;
+    left: 162px;
+    top: 22px;
+    padding: 10px 18px;
+    background: #16161e;
+    border: 2px solid #7dcfff;
+    border-radius: 6px;
+    color: #c0caf5;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 4px 4px 0 rgba(122, 162, 247, 0.35);
+    opacity: 0;
+    transform-origin: left center;
+    z-index: 5;
+  }
+  .speech-bubble::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 10px solid #7dcfff;
+  }
+  .speech-bubble.done {
+    border-color: #9ece6a;
+    color: #9ece6a;
+    box-shadow: 4px 4px 0 rgba(158, 206, 106, 0.3);
+  }
+  .speech-bubble.done::before {
+    border-right-color: #9ece6a;
+  }
+
+  /* Mini confeti pixelado para la celebración */
+  #confetti-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 220px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 8;
+  }
+  .confetti-px {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+  }
+
+  /* Caja de prompt de terminal */
+  #prompt-box {
+    position: relative;
+    z-index: 2;
+    background: #16161e;
+    border: 2px solid #292e42;
+    border-radius: 16px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  #prompt-input {
+    display: flex;
+    align-items: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #c0caf5;
+    min-height: 44px;
+  }
+  #prompt-chevron {
+    color: #7dcfff;
+    margin-right: 14px;
+    font-weight: 800;
+  }
+  .cmd-ch {
+    display: inline-block;
+    opacity: 0;
+  }
+  #cursor {
+    display: inline-block;
+    width: 14px;
+    height: 36px;
+    background: #7aa2f7;
+    margin-left: 4px;
+    border-radius: 2px;
+  }
+  #send-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #24283b;
+    border: 1.5px solid #292e42;
+    color: #9aa5ce;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fila media: Árbol de archivos (izq) + Pasos de estado con spinner (der) */
+  #mid-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 18px;
+  }
+
+  #tree-panel {
+    width: 432px;
+    background: #16161e;
+    border: 1.5px solid #292e42;
+    border-radius: 16px;
+    padding: 18px 20px;
+    opacity: 0;
+  }
+  #tree-root {
+    font-size: 22px;
+    font-weight: 700;
+    color: #7aa2f7;
+    margin-bottom: 10px;
+  }
+  .tree-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 21px;
+    font-weight: 600;
+    color: #c0caf5;
+    padding: 7px 12px;
+    border-radius: 9px;
+    margin-bottom: 4px;
+    background: transparent;
+  }
+  .tree-item .branch {
+    color: #828bb8;
+    margin-right: 10px;
+  }
+  .tree-item .dot-st {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #292e42;
+    flex-shrink: 0;
+  }
+
+  #tree-claude {
+    position: relative;
+    opacity: 0;
+    color: #7dcfff;
+    background: rgba(125, 207, 255, 0.12);
+    border: 1.5px solid rgba(125, 207, 255, 0.55);
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+  #tree-claude .branch { color: #7dcfff; }
+  #claude-flash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(125, 207, 255, 0.55), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .badge-new {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #7dcfff;
+    color: #16161e;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  /* Panel de mensajes de estado con spinner braille y ✓ verde */
+  #status-panel {
+    width: 412px;
+    background: #16161e;
+    border: 1.5px solid #292e42;
+    border-radius: 16px;
+    padding: 18px 20px;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #status-header {
+    font-size: 17px;
+    font-weight: 700;
+    color: #828bb8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #c0caf5;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: rgba(41, 46, 66, 0.25);
+    margin-bottom: 8px;
+    opacity: 0;
+  }
+  .step-row:last-child { margin-bottom: 0; }
+  .step-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #7aa2f7;
+    flex-shrink: 0;
+  }
+  .step-text {
+    white-space: nowrap;
+  }
+
+  /* Panel inferior: contenido de ejemplo de CLAUDE.md */
+  #file-panel {
+    background: #16161e;
+    border: 2px solid #7aa2f7;
+    border-radius: 18px;
+    overflow: hidden;
+    opacity: 0;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(122, 162, 247, 0.14);
+  }
+  #file-header {
+    background: #1f2335;
+    border-bottom: 1.5px solid #292e42;
+    padding: 13px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #file-name-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #file-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #7dcfff;
+    box-shadow: 0 0 10px #7dcfff;
+  }
+  #file-name {
+    font-size: 23px;
+    font-weight: 700;
+    color: #7dcfff;
+  }
+  #file-ejemplo {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e0af68;
+    background: rgba(224, 175, 104, 0.14);
+    border: 1.5px solid rgba(224, 175, 104, 0.5);
+    padding: 5px 12px;
+    border-radius: 7px;
+  }
+  #file-body {
+    padding: 18px 24px 20px 24px;
+    font-size: 23px;
+    line-height: 1.52;
+  }
+  .md-line {
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    margin-bottom: 4px;
+  }
+  .md-h {
+    color: #bb9af7;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .md-h:first-child { margin-top: 0; }
+  .md-bullet {
+    color: #7dcfff;
+    font-weight: 700;
+  }
+  .md-cmd {
+    color: #ff9e64;
+    font-weight: 600;
+  }
+  .md-arrow {
+    color: #828bb8;
+  }
+  .md-text {
+    color: #c0caf5;
+  }
+
+  /* Barra inferior decorativa de la ventana */
+  #win-footer {
+    height: 44px;
+    flex-shrink: 0;
+    background: #16161e;
+    border-top: 1.5px solid #292e42;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 16px;
+    color: #828bb8;
+  }
+  #footer-mode {
+    color: #7aa2f7;
+    font-weight: 700;
+  }
+</style>
+
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="bg-glow"></div>
+
+  <!-- Pastillas superiores (elementos separados para seek-safety 100%) -->
+  <div id="tag-1" class="tag-pill clip" data-start="0" data-duration="10.5">EN TU PROYECTO</div>
+  <div id="tag-2" class="tag-pill clip" data-start="0" data-duration="10.5">ANALIZA TU PROYECTO</div>
+  <div id="tag-3" class="tag-pill clip" data-start="0" data-duration="10.5">CREA TU CLAUDE.MD</div>
+  <div id="tag-4" class="tag-pill clip" data-start="0" data-duration="10.5">¡LISTO!</div>
+
+  <!-- Ventana Tokyo Night -->
+  <div id="ventana" class="clip" data-start="0" data-duration="10.5">
+    <div id="win-bar">
+      <div class="dots">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+      </div>
+      <div id="win-title">mi-proyecto <span>— terminal</span></div>
+    </div>
+
+    <div id="win-body">
+      <div id="confetti-layer">
+        <div class="confetti-px" id="cf-1" style="left:90px;top:70px;background:#7aa2f7;"></div>
+        <div class="confetti-px" id="cf-2" style="left:110px;top:65px;background:#7dcfff;"></div>
+        <div class="confetti-px" id="cf-3" style="left:130px;top:68px;background:#bb9af7;"></div>
+        <div class="confetti-px" id="cf-4" style="left:150px;top:72px;background:#9ece6a;"></div>
+        <div class="confetti-px" id="cf-5" style="left:170px;top:64px;background:#e0af68;"></div>
+        <div class="confetti-px" id="cf-6" style="left:190px;top:70px;background:#ff9e64;"></div>
+        <div class="confetti-px" id="cf-7" style="left:210px;top:66px;background:#f7768e;"></div>
+        <div class="confetti-px" id="cf-8" style="left:75px;top:66px;background:#e0af68;"></div>
+      </div>
+
+      <!-- Mascota + Prompt -->
+      <div id="prompt-section">
+        <div id="mascota-stage">
+          <div id="mascota-actor">
+            <img id="mascota" src="assets/mascota-mago-x4.png" alt="">
+            <div id="mascota-blink"></div>
+          </div>
+
+          <!-- Chispas pixeladas amarillas (#e0af68) -->
+          <svg id="spark-1" class="wand-spark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+            <rect x="3" y="0" width="1" height="7" fill="#e0af68"/>
+            <rect x="0" y="3" width="7" height="1" fill="#e0af68"/>
+            <rect x="3" y="3" width="1" height="1" fill="#fff7d6"/>
+          </svg>
+          <svg id="spark-2" class="wand-spark" viewBox="0 0 5 5" shape-rendering="crispEdges">
+            <rect x="2" y="0" width="1" height="5" fill="#e0af68"/>
+            <rect x="0" y="2" width="5" height="1" fill="#e0af68"/>
+          </svg>
+          <svg id="spark-3" class="wand-spark" viewBox="0 0 3 3" shape-rendering="crispEdges">
+            <rect x="1" y="0" width="1" height="3" fill="#e0af68"/>
+            <rect x="0" y="1" width="3" height="1" fill="#e0af68"/>
+          </svg>
+
+          <!-- Globos de diálogo pixelados -->
+          <div id="bubble-1" class="speech-bubble">¡Veamos!</div>
+          <div id="bubble-2" class="speech-bubble">¡Lo encontré!</div>
+          <div id="bubble-3" class="speech-bubble done">¡Listo!</div>
+        </div>
+
+        <div id="prompt-box">
+          <div id="prompt-input">
+            <span id="prompt-chevron">❯</span>
+            <span class="cmd-ch">/</span><span class="cmd-ch">i</span><span class="cmd-ch">n</span><span class="cmd-ch">i</span><span class="cmd-ch">t</span><span id="cursor"></span>
+          </div>
+          <div id="send-btn">↵</div>
+        </div>
+      </div>
+
+      <!-- Árbol de archivos (arriba izq) + Pasos de estado (arriba der) -->
+      <div id="mid-grid">
+        <div id="tree-panel">
+          <div id="tree-root">mi-proyecto/</div>
+          <div id="t-item-1" class="tree-item"><span><span class="branch">├──</span>package.json</span><span class="dot-st"></span></div>
+          <div id="t-item-2" class="tree-item"><span><span class="branch">├──</span>src/</span><span class="dot-st"></span></div>
+          <div id="t-item-3" class="tree-item"><span><span class="branch">├──</span>tests/</span><span class="dot-st"></span></div>
+          <div id="t-item-4" class="tree-item"><span><span class="branch">├──</span>README.md</span><span class="dot-st"></span></div>
+          <div id="tree-claude" class="tree-item">
+            <div id="claude-flash"></div>
+            <span><span class="branch">└──</span>CLAUDE.md</span>
+            <span class="badge-new" data-layout-ignore>nuevo</span>
+          </div>
+        </div>
+
+        <div id="status-panel">
+          <div id="status-header">Estado</div>
+          <div id="step-1" class="step-row"><span class="step-icon" id="st-ic-1">⠋</span><span class="step-text">Leyendo tu proyecto…</span></div>
+          <div id="step-2" class="step-row"><span class="step-icon" id="st-ic-2">⠋</span><span class="step-text">Analizando package.json</span></div>
+          <div id="step-3" class="step-row"><span class="step-icon" id="st-ic-3">⠋</span><span class="step-text">Revisando src/ y tests/</span></div>
+          <div id="step-4" class="step-row"><span class="step-icon" id="st-ic-4">⠋</span><span class="step-text">Creando CLAUDE.md…</span></div>
+        </div>
+      </div>
+
+      <!-- Archivo CLAUDE.md (abajo en la misma ventana) -->
+      <div id="file-panel">
+        <div id="file-header">
+          <div id="file-name-wrap">
+            <div id="file-dot"></div>
+            <div id="file-name">CLAUDE.md</div>
+          </div>
+          <div id="file-ejemplo" data-layout-ignore>EJEMPLO</div>
+        </div>
+        <div id="file-body">
+          <div class="md-line md-h"># Comandos</div>
+          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">npm run dev</span><span class="md-arrow">  → </span><span class="md-text">iniciar el proyecto</span></div>
+          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">npm test</span><span class="md-arrow">  → </span><span class="md-text">correr las pruebas</span></div>
+          <div class="md-line md-h"># Convenciones</div>
+          <div class="md-line"><span class="md-bullet">- </span><span class="md-text">TypeScript estricto</span></div>
+          <div class="md-line"><span class="md-bullet">- </span><span class="md-text">Commits en español</span></div>
+          <div class="md-line md-h"># Estructura</div>
+          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">src/</span><span class="md-text">  código</span></div>
+          <div class="md-line"><span class="md-bullet">- </span><span class="md-cmd">tests/</span><span class="md-text">  pruebas</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="win-footer">
+      <span id="footer-mode">NORMAL · mi-proyecto</span>
+      <span>UTF-8 · Markdown</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // Spinner braille determinista basado en el tiempo del timeline (seek-safe 100%)
+  const BRAILLE = ["⠋","⠙","⠹","⠸","⠼","⠴","⠦","⠧","⠇","⠏"];
+  const stepWindows = [
+    { el: document.getElementById("st-ic-1"), start: 2.55, end: 3.20 },
+    { el: document.getElementById("st-ic-2"), start: 3.15, end: 3.85 },
+    { el: document.getElementById("st-ic-3"), start: 3.80, end: 4.55 },
+    { el: document.getElementById("st-ic-4"), start: 4.50, end: 5.20 }
+  ];
+
+  function syncSpinners() {
+    const t = tl.time();
+    for (let i = 0; i < stepWindows.length; i++) {
+      const s = stepWindows[i];
+      if (t >= s.end) {
+        s.el.textContent = "✓";
+        s.el.style.color = "#9ece6a";
+      } else if (t >= s.start) {
+        const idx = Math.floor((t - s.start) * 14) % BRAILLE.length;
+        s.el.textContent = BRAILLE[idx];
+        s.el.style.color = "#7dcfff";
+      } else {
+        s.el.textContent = "⠋";
+        s.el.style.color = "#828bb8";
+      }
+    }
+  }
+  tl.eventCallback("onUpdate", syncSpinners);
+
+  // 0.0–0.7: entra la ventana, pastilla 'EN TU PROYECTO' y mascota con salto
+  tl.fromTo("#ventana",
+      { opacity: 0, y: 55, scale: 0.95 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0)
+    .fromTo("#tag-1",
+      { opacity: 0, y: -16 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.08)
+    .fromTo("#mascota-actor",
+      { opacity: 0, y: -64, scaleX: 0.9, scaleY: 1.12 },
+      { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.52, ease: "bounce.out" }, 0.16);
+
+  // Parpadeos periódicos de la mascota (deterministas)
+  [1.45, 3.65, 6.95, 8.85].forEach((bt) => {
+    tl.set("#mascota-blink", { opacity: 1 }, bt)
+      .set("#mascota-blink", { opacity: 0 }, bt + 0.13);
+  });
+
+  // 0.7–2.2: escritura de '/init' con ritmo humano determinista + cursor parpadeando
+  const cmdChars = document.querySelectorAll(".cmd-ch");
+  const typeTimes = [0.76, 1.04, 1.25, 1.58, 1.84];
+  cmdChars.forEach((ch, idx) => {
+    tl.to(ch, { opacity: 1, duration: 0.03, ease: "none" }, typeTimes[idx]);
+  });
+  tl.to("#cursor", { opacity: 0, duration: 0.24, repeat: 5, yoyo: true, ease: "steps(1)" }, 0.65)
+    .to("#mascota-actor", { y: -6, duration: 0.22, repeat: 1, yoyo: true, ease: "sine.inOut" }, 1.25);
+
+  // 2.2–2.5: enter con temblor de ventana + pulso del botón
+  tl.to("#cursor", { opacity: 0, duration: 0.04 }, 2.2)
+    .to("#send-btn", { backgroundColor: "#7aa2f7", borderColor: "#7dcfff", color: "#16161e", scale: 1.1, duration: 0.1, ease: "power2.out" }, 2.2)
+    .to("#send-btn", { scale: 1, duration: 0.14, ease: "power2.inOut" }, 2.3)
+    .to("#prompt-box", { borderColor: "#7aa2f7", duration: 0.15 }, 2.2)
+    // Pequeño temblor determinista al enviar
+    .to("#ventana", { x: -5, y: 2, duration: 0.045, ease: "none" }, 2.22)
+    .to("#ventana", { x: 5, y: -2, duration: 0.045, ease: "none" }, 2.265)
+    .to("#ventana", { x: -3, y: 1, duration: 0.045, ease: "none" }, 2.31)
+    .to("#ventana", { x: 3, y: -1, duration: 0.045, ease: "none" }, 2.355)
+    .to("#ventana", { x: 0, y: 0, duration: 0.05, ease: "power2.out" }, 2.40);
+
+  // 2.5–5.2: pastilla 'ANALIZA TU PROYECTO', globo '¡Veamos!', árbol + pasos de lectura + chispas amarillas
+  tl.to("#tag-1", { opacity: 0, y: -10, duration: 0.16 }, 2.46)
+    .fromTo("#tag-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 2.58)
+    .fromTo("#tree-panel", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.50)
+    .fromTo("#status-panel", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 2.55)
+    // Mascota mira hacia el árbol (inclinación sutil) + globo '¡Veamos!'
+    .to("#mascota-actor", { rotation: 6, y: 3, duration: 0.28, ease: "power2.out" }, 2.52)
+    .fromTo("#bubble-1", { opacity: 0, scale: 0.75, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.24, ease: "back.out(1.8)" }, 2.58)
+    .to("#bubble-1", { opacity: 0, scale: 0.85, duration: 0.18 }, 4.95);
+
+  // Pasos de estado y recorrido del árbol + chispas pixeladas amarillas (#e0af68)
+  const treeItems = ["#t-item-1", "#t-item-2", "#t-item-3", "#t-item-4"];
+  const stepRows = ["#step-1", "#step-2", "#step-3", "#step-4"];
+  const stepStarts = [2.55, 3.15, 3.80, 4.50];
+
+  stepRows.forEach((rowSel, i) => {
+    const t = stepStarts[i];
+    const itemSel = treeItems[i];
+    tl.fromTo(rowSel, { opacity: 0, x: 10 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, t)
+      .to(itemSel, { backgroundColor: "rgba(122, 162, 247, 0.16)", color: "#7dcfff", duration: 0.16 }, t + 0.05)
+      .to(itemSel + " .dot-st", { backgroundColor: "#e0af68", scale: 1.3, duration: 0.14 }, t + 0.05)
+      .to(itemSel, { backgroundColor: "transparent", color: "#c0caf5", duration: 0.18 }, t + 0.56)
+      .to(itemSel + " .dot-st", { backgroundColor: "#9ece6a", scale: 1, duration: 0.16 }, t + 0.56);
+
+    // Chispas pixeladas amarillas desde la varita
+    tl.fromTo("#spark-1", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1.15, x: 14, y: -10, duration: 0.18, ease: "power2.out" }, t + 0.06)
+      .to("#spark-1", { opacity: 0, scale: 0.5, x: 26, y: -18, duration: 0.2 }, t + 0.24)
+      .fromTo("#spark-2", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 20, y: 4, duration: 0.18, ease: "power2.out" }, t + 0.14)
+      .to("#spark-2", { opacity: 0, scale: 0.4, x: 34, y: 10, duration: 0.18 }, t + 0.32)
+      .fromTo("#spark-3", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 16, y: 14, duration: 0.16, ease: "power2.out" }, t + 0.20)
+      .to("#spark-3", { opacity: 0, scale: 0.4, x: 28, y: 24, duration: 0.18 }, t + 0.36);
+  });
+
+  // 5.2–6.0: aparece CLAUDE.md en el árbol con destello cian + pastilla 'CREA TU CLAUDE.MD' + globo '¡Lo encontré!' + abre panel CLAUDE.md
+  tl.to("#tag-2", { opacity: 0, y: -10, duration: 0.16 }, 5.18)
+    .fromTo("#tag-3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 5.30)
+    .to("#mascota-actor", { rotation: 0, y: -10, duration: 0.18, ease: "power2.out" }, 5.22)
+    .to("#mascota-actor", { y: 0, duration: 0.2, ease: "bounce.out" }, 5.40)
+    .fromTo("#bubble-2", { opacity: 0, scale: 0.75, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.22, ease: "back.out(1.8)" }, 5.28)
+    .to("#bubble-2", { opacity: 0, scale: 0.85, duration: 0.18 }, 6.85)
+    .fromTo("#tree-claude", { opacity: 0, x: -16, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 5.25)
+    .fromTo("#claude-flash", { opacity: 0.95, x: -240 }, { opacity: 0, x: 440, duration: 0.55, ease: "power2.out" }, 5.30)
+    .fromTo("#file-panel", { opacity: 0, y: 26, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 5.55);
+
+  // 6.0–9.5: se escribe el contenido completo de CLAUDE.md (termina en 8.4s -> visible >1.1s antes de 9.5s)
+  tl.to(".md-line", {
+    clipPath: "inset(0 0% 0 0)",
+    duration: 0.34,
+    stagger: 0.24,
+    ease: "power1.out"
+  }, 6.02);
+
+  // 9.5–10.5: celebración ('¡LISTO!', globo '¡Listo!', rebote de mascota, mini confeti pixelado) y desvanecer
+  tl.to("#tag-3", { opacity: 0, y: -10, duration: 0.14 }, 9.44)
+    .fromTo("#tag-4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(1.8)" }, 9.52)
+    .fromTo("#bubble-3", { opacity: 0, scale: 0.7, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.22, ease: "back.out(2)" }, 9.52)
+    .to("#mascota-actor", { y: -22, scaleY: 1.08, scaleX: 0.94, duration: 0.16, ease: "power2.out" }, 9.50)
+    .to("#mascota-actor", { y: 0, scaleY: 0.94, scaleX: 1.06, duration: 0.14, ease: "power2.in" }, 9.66)
+    .to("#mascota-actor", { y: -10, scaleY: 1.02, scaleX: 0.98, duration: 0.12, ease: "power2.out" }, 9.80)
+    .to("#mascota-actor", { y: 0, scaleY: 1, scaleX: 1, duration: 0.12, ease: "power2.in" }, 9.92);
+
+  // Mini confeti pixelado determinista
+  const confetti = [
+    { id: "#cf-1", dx: -46, dy: -62, r: 90 },
+    { id: "#cf-2", dx: -18, dy: -78, r: -120 },
+    { id: "#cf-3", dx: 18,  dy: -72, r: 140 },
+    { id: "#cf-4", dx: 48,  dy: -58, r: -90 },
+    { id: "#cf-5", dx: 74,  dy: -44, r: 110 },
+    { id: "#cf-6", dx: 96,  dy: -26, r: -140 },
+    { id: "#cf-7", dx: 36,  dy: -84, r: 180 },
+    { id: "#cf-8", dx: -64, dy: -36, r: -80 }
+  ];
+  confetti.forEach((c, idx) => {
+    const t0 = 9.50 + idx * 0.02;
+    tl.fromTo(c.id,
+      { opacity: 1, x: 0, y: 0, rotation: 0, scale: 0.7 },
+      { opacity: 1, x: c.dx, y: c.dy, rotation: c.r, scale: 1.1, duration: 0.34, ease: "power2.out", immediateRender: false }, t0)
+      .to(c.id, { opacity: 0, y: c.dy + 36, duration: 0.28, ease: "power1.in" }, t0 + 0.34);
+  });
+
+  // Desvanecer suave al final (10.15–10.5)
+  tl.to(["#ventana", "#tag-4"], { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 10.15);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
