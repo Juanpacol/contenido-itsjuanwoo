@@ -1,0 +1,37 @@
+[
+  {
+    "id": "icono-claude-md",
+    "archivo": "icono-claude-md.svg",
+    "tipo": "icono",
+    "etiquetas": [
+      "icono",
+      "claude-md",
+      "documento",
+      "vector"
+    ],
+    "transparente": true,
+    "pixel": false,
+    "vector": true,
+    "fuente": "redibujado a partir de una imagen aportada por Juan Pablo",
+    "licencia": "propia (redibujo vectorial)",
+    "ancho": 240,
+    "alto": 240
+  },
+  {
+    "id": "mascota-mago",
+    "archivo": "mascota-mago.png",
+    "tipo": "mascota",
+    "etiquetas": [
+      "mascota",
+      "claude-code",
+      "mago",
+      "pixel"
+    ],
+    "transparente": true,
+    "pixel": true,
+    "fuente": "imagen aportada por Juan Pablo (mascota de Claude Code con sombrero de mago); confirmar licencia/marca antes de publicar",
+    "licencia": "por confirmar (marca/licencia)",
+    "ancho": 522,
+    "alto": 447
+  }
+]
