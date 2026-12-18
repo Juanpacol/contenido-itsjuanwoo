@@ -7,6 +7,7 @@ El hook son los primeros 3 segundos: decide si la persona se queda. Se escribe d
 - Máximo 3 s o 12 palabras. Una sola idea.
 - Promete solo lo que el video cumple. Si el hook exagera, el espectador se va y desconfía.
 - Tiene que ser verdad. Antes de usar una afirmación fuerte ("un robot rechaza tu CV"), comprobarla (ver informacion.md). Si es cierto solo a veces, decirlo así: "casi nunca", "muchas veces".
+- Lo que se ve confirma lo que se dice: un recurso real en pantalla (captura, grabación) desde el primer segundo, no solo la cara con subtítulos.
 - Funciona sin sonido: el texto grande en pantalla (mitad de arriba) dice lo mismo que la voz.
 - Lo que sigue al hook responde a lo que abrió; no cambia de tema.
 

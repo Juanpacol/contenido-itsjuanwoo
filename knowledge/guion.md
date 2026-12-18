@@ -25,3 +25,15 @@ Juan Pablo manda la idea en bruto (audio transcrito, notas o una frase) y el age
 6. Entrega: el archivo único queda listo para el editor.
 
 Reglas: las ideas y frases son de Juan Pablo; el agente ordena y recorta, no inventa hechos ni cifras sobre él.
+
+# Técnicas de retención (de knowledge/lecciones-yt-retencion.md)
+Se aplican al narrativo, sin cambiar las palabras de Juan Pablo. Solo las que se verificaron en cuatro videos de YouTube con marca de tiempo.
+- Pero / por lo tanto: encadena las ideas con contraste o consecuencia, no con "y luego". Cada giro abre una pregunta nueva.
+- Escribe primero la última línea (que se pueda compartir y que invite a volver al inicio) y construye el guion hacia ella.
+- Ritmo: mezcla frases cortas, medianas y largas. Si cada frase va en su línea y el borde derecho queda parejo, es monótono.
+- Que viva el problema antes de la teoría: primero la situación, después la explicación.
+- Una analogía cotidiana por concepto técnico; anticipa la objeción que el espectador pensaría en ese momento.
+- Cierra cada bloque con una frase de conclusión y, si se puede, vuelve a algo dicho antes.
+- Un ángulo propio: lo que él vivió, no lo que ya dice todo el mundo.
+- Revisión final en tres ejes: voz (¿suena a él?), ritmo, y si cada bloque da una razón para seguir viendo.
+No se adopta: gancho de 60 s ni voz de IA (contradicen ganchos.md y la regla 5).
