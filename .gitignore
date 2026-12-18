@@ -9,3 +9,5 @@ referencias/*
 .venv-whisperx/
 assets/musica/*.mp3
 assets/musica/*.wav
+tools/plantillas/graficos/*/.hyperframes/
+tools/plantillas/graficos/*/renders/

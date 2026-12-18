@@ -52,6 +52,7 @@ echo "== 2/5 Sincronizar clips"
 marca sincronizar
 python3 tools/sincronizar.py "$slug"
 
+python3 tools/render_grafico.py "$slug" || exit 1
 echo "== 3/5 Hornear"
 marca hornear
 PORT=$(python3 -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")

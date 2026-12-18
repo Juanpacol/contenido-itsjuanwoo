@@ -105,7 +105,9 @@ def main():
     terminos = mj.get("terminos", u["terminos"]); cub = [tuple(x) for x in mj.get("cubiertos", [])]
     cub += [(c["start"], c["start"] + c["dur"]) for c in clips if c.get("tipo") in ("pantalla", "cv", "recurso")]
     fb0 = os.path.join(V, "render", "bake.json")
-    if os.path.exists(fb0): cub += [(w["a"], w["b"]) for w in json.load(open(fb0)).get("cvw", [])]
+    if os.path.exists(fb0):
+        b0 = json.load(open(fb0)); cub += [(w["a"], w["b"]) for w in b0.get("cvw", [])]
+        cub += [(g["a"], g["b"]) for g in b0.get("graficos", []) if g.get("modo") == "pantalla"]   # un gráfico a pantalla completa cuenta como apoyo visual
     tk = [(w[0], norm(w[2])) for w in P if norm(w[2])]; falta, vistos = [], []
     for term in terminos:
         seq = [norm(x) for x in re.split(r"[\s]+", term) if norm(x)]

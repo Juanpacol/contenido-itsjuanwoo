@@ -29,6 +29,10 @@ else:
     if abs(bake["total"] - data["total"]) > 0.05:
         errores.append(f"El horneado dura {bake['total']:.2f} s pero los clips cortados suman {data['total']:.2f} s.")
 
+# 1b. gráficos colocados cuya ancla (clip + palabra) ya no existe
+for e in (json.load(open(f"{R}/bake.json")).get("graficos_errores", []) if os.path.exists(f"{R}/bake.json") else []):
+    errores.append(f"El gráfico {e['id']} no se puede colocar: {e['error']}.")
+
 # 2. render armado: piezas y archivos
 if os.path.exists(f"{R}/index.html"):
     html = open(f"{R}/index.html").read()

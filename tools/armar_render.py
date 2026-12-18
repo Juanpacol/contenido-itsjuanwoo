@@ -21,6 +21,23 @@ if os.path.isdir(f"{ROOT}/videos/{slug}/recortes"):  # recortes de persona para 
     shutil.rmtree(f"{R}/assets/recortes", ignore_errors=True)
     shutil.copytree(f"{ROOT}/videos/{slug}/recortes", f"{R}/assets/recortes")
 
+# ---------- gráficos colocados (pieza Gráfico): vídeo con su propia pista; la voz es la de la toma ----------
+GRAF_HTML = []
+for k, g in enumerate(B.get("graficos", [])):
+    d = f"{ROOT}/videos/{slug}/assets/graficos"
+    arch = next((f"{g['grafico']}.{e}" for e in ("webm", "mp4") if os.path.exists(f"{d}/{g['grafico']}.{e}")), None)
+    if not arch: sys.exit(f"Falta el render del gráfico {g['grafico']}: corre python3 tools/render_grafico.py {slug}")
+    os.makedirs(f"{R}/assets/graficos", exist_ok=True)
+    shutil.copy2(f"{d}/{arch}", f"{R}/assets/graficos/{arch}")
+    z = {"pantalla": 8, "delante": 5, "detras": 4}.get(g["modo"], 4)
+    GRAF_HTML.append(f'<video id="g{k}" class="clip" src="assets/graficos/{arch}" data-start="{g["a"]:.3f}" data-duration="{g["b"] - g["a"]:.3f}" data-track-index="11" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:{z}"></video>')
+    if g["modo"] == "detras":
+        c = next(c for c in B["clips"] if c["id"] == g["clip"])
+        pe = f"{ROOT}/videos/{slug}/assets/personas/{c['id']}.webm"
+        if not os.path.exists(pe): sys.exit(f"Falta el recorte de la persona de {c['id']} para el gráfico «detrás» (fase 4: tools/persona_recorte.py).")
+        shutil.copy2(pe, f"{R}/assets/graficos/persona-{c['id']}.webm")
+        GRAF_HTML.append(f'<video id="p{k}" class="clip" src="assets/graficos/persona-{c["id"]}.webm" data-start="{c["start"]:.3f}" data-duration="{c["dur"]:.3f}" data-track-index="12" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5"></video>')
+
 # ---------- assets ----------
 for f in os.listdir(f"{ROOT}/videos/{slug}/assets/fonts"):
     if f.endswith((".ttf", ".woff2")):
@@ -224,6 +241,7 @@ html,body{{width:1080px;height:1920px;overflow:hidden;background:#000}}
     <div id="dim" class="ov" style="opacity:0;z-index:3"></div>
     <div id="vig" class="ov" style="opacity:0;z-index:3;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.8) 100%)"></div>
     {chr(10).join("    " + h for h in clips_html)}
+    {chr(10).join("    " + h for h in GRAF_HTML)}
   </div>
   {chr(10).join("  " + a for a in audio)}
 </div>
