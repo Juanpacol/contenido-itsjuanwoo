@@ -1,0 +1,35 @@
+<template>
+<style>
+ #root{position:absolute;inset:0;font-family:'Inter',system-ui,sans-serif;color:#0B0B0B;overflow:hidden}
+ #escena-tag{position:absolute;left:50%;top:225px;transform:translateX(-50%);padding:10px 30px;border-radius:999px;background:rgba(11,11,11,0.84);color:#fff;white-space:nowrap;text-align:center;font-weight:800;font-size:44px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+ #escena-masc{position:absolute;left:210px;top:310px;width:195px;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(255,255,255,.75))}
+ #escena-q{position:absolute;left:450px;top:345px;width:120px;text-align:center;font-weight:900;font-size:120px;line-height:1;color:#E11D2E;text-shadow:0 0 14px rgba(255,255,255,.9)}
+ #escena-ico{position:absolute;left:610px;top:310px;width:200px;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+ #escena-lines{position:absolute;left:220px;top:525px;width:640px}
+ .escena-l{height:14px;border-radius:7px;background:#0B0B0B;margin:0 0 12px 0;transform-origin:left center;box-shadow:0 0 10px rgba(255,255,255,.9)}
+ #escena-ok{position:absolute;left:450px;top:345px;width:120px;text-align:center;font-weight:900;font-size:115px;line-height:1;color:#E11D2E;text-shadow:0 0 14px rgba(255,255,255,.9)}
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="escena-tag" class="clip" data-start="0" data-duration="4.2">sesión nueva</div>
+  <img id="escena-masc" class="clip" data-start="0" data-duration="4.2" src="assets/mascota-mago-x4.png">
+  <div id="escena-q" class="clip" data-start="0" data-duration="1.7">?</div>
+  <img id="escena-ico" class="clip" data-start="0" data-duration="4.2" src="assets/icono-claude-md-oscuro.svg">
+  <div id="escena-ok" class="clip" data-start="1.7" data-duration="2.5">✓</div>
+  <div id="escena-lines" class="clip" data-start="1.9" data-duration="2.3"><div class="escena-l" style="width:100%"></div><div class="escena-l" style="width:82%"></div><div class="escena-l" style="width:64%"></div></div>
+</div>
+<script>
+ const tl=gsap.timeline({paused:true});
+ tl.fromTo("#escena-masc",{y:30},{y:0,duration:.35,ease:"power3.out"},0)
+   .fromTo("#escena-q",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},0.5)
+   .fromTo("#escena-ico",{opacity:0,y:700},{opacity:1,y:0,duration:.6,ease:"power3.out"},1.0)
+   .to("#escena-q",{opacity:0,scale:.4,duration:.15},1.7)
+   .fromTo("#escena-ok",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},1.8)
+   .to("#escena-tag",{opacity:0,duration:.12},1.9)
+   .add(()=>{document.querySelector("#escena-tag").textContent="ya sabe qué hacer"},2.02)
+   .to("#escena-tag",{opacity:1,duration:.12},2.02)
+   .fromTo(".escena-l",{scaleX:0},{scaleX:1,duration:.4,ease:"power3.out",stagger:.12},2.1)
+   .to("#escena-masc",{y:-14,duration:.35,yoyo:true,repeat:1,ease:"sine.inOut"},2.3)
+   .to("#root",{opacity:0,duration:.25},3.95);
+ window.__timelines["escena"]=tl;
+</script>
+</template>

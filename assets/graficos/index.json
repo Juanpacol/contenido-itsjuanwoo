@@ -52,5 +52,24 @@
     "licencia": "propia (redibujo vectorial)",
     "ancho": 240,
     "alto": 240
+  },
+  {
+    "id": "icono-claude-md-oscuro",
+    "archivo": "icono-claude-md-oscuro.svg",
+    "tipo": "icono",
+    "etiquetas": [
+      "icono",
+      "claude-md",
+      "documento",
+      "vector",
+      "para-fondo-claro"
+    ],
+    "transparente": true,
+    "pixel": false,
+    "vector": true,
+    "fuente": "redibujado a partir de una imagen aportada por Juan Pablo",
+    "licencia": "propia (redibujo vectorial)",
+    "ancho": 240,
+    "alto": 240
   }
 ]
