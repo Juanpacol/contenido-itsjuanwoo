@@ -33,5 +33,24 @@
     "licencia": "por confirmar (marca/licencia)",
     "ancho": 522,
     "alto": 447
+  },
+  {
+    "id": "icono-claude-md-claro",
+    "archivo": "icono-claude-md-claro.svg",
+    "tipo": "icono",
+    "etiquetas": [
+      "icono",
+      "claude-md",
+      "documento",
+      "vector",
+      "para-fondo-oscuro"
+    ],
+    "transparente": true,
+    "pixel": false,
+    "vector": true,
+    "fuente": "redibujado a partir de una imagen aportada por Juan Pablo (variante blanca para fondos oscuros)",
+    "licencia": "propia (redibujo vectorial)",
+    "ancho": 240,
+    "alto": 240
   }
 ]
