@@ -107,7 +107,7 @@ def main():
     fb0 = os.path.join(V, "render", "bake.json")
     if os.path.exists(fb0):
         b0 = json.load(open(fb0)); cub += [(w["a"], w["b"]) for w in b0.get("cvw", [])]
-        cub += [(g["a"], g["b"]) for g in b0.get("graficos", []) if g.get("modo") == "pantalla"]   # un gráfico a pantalla completa cuenta como apoyo visual
+        cub += [(g["a"], g["b"]) for g in b0.get("graficos", []) if g.get("modo") in ("pantalla", "encima")]   # un gráfico a pantalla completa cuenta como apoyo visual
     tk = [(w[0], norm(w[2])) for w in P if norm(w[2])]; falta, vistos = [], []
     for term in terminos:
         seq = [norm(x) for x in re.split(r"[\s]+", term) if norm(x)]

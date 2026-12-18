@@ -17,11 +17,13 @@ for c in D["clips"]:
     audio = whisperx.load_audio(wav); os.remove(wav)
     text = " ".join(w[2] for w in ws)
     r = whisperx.align([{"text": text, "start": 0.0, "end": c["dur"]}], model, meta, audio, dev, return_char_alignments=False)
-    aw = r["segments"][0]["words"]
-    if len(aw) != len(ws): print(c["id"], "palabras distintas", len(aw), len(ws), "-> sin cambios"); new += ws; continue
-    out = []
-    for w, a in zip(ws, aw):
-        if "start" in a: out.append([round(c["start"] + a["start"], 3), round(c["start"] + a["end"], 3), w[2]])
+    aw = [x for sg in r["segments"] for x in sg["words"]]   # WhisperX parte el texto en una frase por segmento: hay que juntar todas
+    n = [len(w[2].split()) or 1 for w in ws]   # una palabra del Estudio puede ser varias («Claude Code.», «Y cuando»)
+    if len(aw) != sum(n): print(c["id"], "palabras distintas", len(aw), sum(n), "-> sin cambios"); new += ws; continue
+    out = []; k = 0
+    for w, m in zip(ws, n):
+        g = aw[k:k + m]; k += m
+        if all("start" in x for x in g): out.append([round(c["start"] + g[0]["start"], 3), round(c["start"] + g[-1]["end"], 3), w[2]])
         else: out.append(w)
     drift = max(abs(o[0] - w[0]) for o, w in zip(out, ws)); fixed.append((c["id"], round(drift, 2)))
     new += out

@@ -1,0 +1,731 @@
+<template>
+<style>
+  * { box-sizing: border-box; }
+
+  #root {
+    position: absolute;
+    inset: 0;
+    background-color: #16161e;
+    background-image:
+      radial-gradient(#292e42 2px, transparent 2px),
+      linear-gradient(180deg, #16161e 0%, #1a1b26 52%, #16161e 100%);
+    background-size: 28px 28px, 100% 100%;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #c0caf5;
+    overflow: hidden;
+  }
+
+  /* Resplandor ambiental azul suave detrás de la ventana */
+  #bg-glow {
+    position: absolute;
+    left: 50%;
+    top: 860px;
+    width: 920px;
+    height: 1120px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(122, 162, 247, 0.16) 0%, rgba(125, 207, 255, 0.06) 42%, transparent 72%);
+    pointer-events: none;
+  }
+
+  /* Envoltura de cámara: zoom suave hacia la barra de contexto (solo transform) */
+  #camera-wrap {
+    position: absolute;
+    inset: 0;
+    transform-origin: 540px 560px;
+    will-change: transform;
+  }
+
+  /* Pastillas superiores — tipografía EXACTA de la serie, tema Tokyo Night */
+  .tag-pill {
+    position: absolute;
+    left: 50%;
+    top: 225px;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: #16161e;
+    border: 2px solid #7aa2f7;
+    color: #c0caf5;
+    white-space: nowrap;
+    text-align: center;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(122, 162, 247, 0.22);
+    opacity: 0;
+    z-index: 10;
+  }
+
+  /* Ventana principal Tokyo Night (y=315 a y=1560, ancho 960) */
+  #ventana {
+    position: absolute;
+    left: 60px;
+    top: 315px;
+    width: 960px;
+    height: 1245px;
+    border-radius: 26px;
+    background: #1a1b26;
+    border: 2px solid #292e42;
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.72),
+      0 0 64px rgba(122, 162, 247, 0.18),
+      inset 0 1px 0 rgba(192, 202, 245, 0.06);
+    overflow: hidden;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Barra de título */
+  #win-bar {
+    height: 62px;
+    flex-shrink: 0;
+    background: #16161e;
+    border-bottom: 1.5px solid #292e42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 28px;
+  }
+  .dots {
+    position: absolute;
+    left: 28px;
+    display: flex;
+    gap: 11px;
+  }
+  .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .dot.r { background: #f7768e; }
+  .dot.y { background: #e0af68; }
+  .dot.g { background: #9ece6a; }
+
+  #win-title {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    color: #c0caf5;
+    letter-spacing: 0.02em;
+  }
+  #win-title span {
+    color: #828bb8;
+    font-weight: 500;
+  }
+
+  /* Etiqueta EJEMPLO pequeña en una esquina (es ilustrativo) */
+  #badge-ejemplo {
+    position: absolute;
+    right: 24px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e0af68;
+    background: rgba(224, 175, 104, 0.14);
+    border: 1.5px solid rgba(224, 175, 104, 0.5);
+    padding: 4px 11px;
+    border-radius: 7px;
+  }
+
+  /* Cuerpo de la ventana: padding horizontal 48px -> x=108..972 (80% title-safe) */
+  #win-body {
+    position: relative;
+    flex: 1;
+    padding: 18px 48px 18px 48px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Escenario de mascota + globos + confeti */
+  #mascota-stage {
+    position: relative;
+    height: 112px;
+    margin-bottom: 6px;
+    margin-left: 8px;
+    z-index: 4;
+    flex-shrink: 0;
+  }
+
+  #mascota-actor {
+    position: relative;
+    width: 124px;
+    height: 106px;
+    transform-origin: 50% 92%;
+  }
+
+  #mascota {
+    width: 124px;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Parpadeo pixelado sobre el ojo izquierdo */
+  #mascota-blink {
+    position: absolute;
+    left: 29px;
+    top: 59px;
+    width: 9px;
+    height: 10px;
+    background: #f27348;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Chispas pixeladas amarillas (#e0af68) — NUNCA una X roja */
+  .wand-spark {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 6;
+  }
+  #spark-1 { left: 106px; top: 14px; width: 22px; height: 22px; }
+  #spark-2 { left: 126px; top: 30px; width: 16px; height: 16px; }
+  #spark-3 { left: 114px; top: 48px; width: 14px; height: 14px; }
+
+  /* Globos de diálogo pixelados en español */
+  .speech-bubble {
+    position: absolute;
+    left: 162px;
+    top: 24px;
+    padding: 10px 18px;
+    background: #16161e;
+    border: 2px solid #e0af68;
+    border-radius: 6px;
+    color: #e0af68;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 4px 4px 0 rgba(224, 175, 104, 0.3);
+    opacity: 0;
+    transform-origin: left center;
+    z-index: 5;
+  }
+  .speech-bubble::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 10px solid #e0af68;
+  }
+  .speech-bubble.done {
+    border-color: #9ece6a;
+    color: #9ece6a;
+    box-shadow: 4px 4px 0 rgba(158, 206, 106, 0.3);
+  }
+  .speech-bubble.done::before {
+    border-right-color: #9ece6a;
+  }
+
+  /* Mini confeti pixelado para la celebración */
+  #confetti-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 220px;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 8;
+  }
+  .confetti-px {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+  }
+
+  /* Barra horizontal 'contexto' en la parte alta de la ventana (SIN números ni porcentajes) */
+  #context-panel {
+    position: relative;
+    flex-shrink: 0;
+    background: #16161e;
+    border: 2px solid #292e42;
+    border-radius: 18px;
+    padding: 16px 22px 18px 22px;
+    margin-bottom: 18px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  #ctx-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  #ctx-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #ctx-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #7aa2f7;
+    box-shadow: 0 0 10px rgba(122, 162, 247, 0.7);
+  }
+  #ctx-label {
+    font-size: 22px;
+    font-weight: 700;
+    color: #c0caf5;
+    letter-spacing: 0.04em;
+  }
+  #ctx-state {
+    font-size: 18px;
+    font-weight: 700;
+    color: #7aa2f7;
+    background: rgba(122, 162, 247, 0.14);
+    border: 1.5px solid rgba(122, 162, 247, 0.4);
+    padding: 3px 12px;
+    border-radius: 8px;
+  }
+
+  #ctx-track {
+    position: relative;
+    width: 100%;
+    height: 28px;
+    background: #24283b;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid #292e42;
+  }
+  #ctx-fill-blue {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7aa2f7 0%, #7dcfff 100%);
+    box-shadow: 0 0 18px rgba(122, 162, 247, 0.55);
+  }
+  #ctx-fill-orange {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #7aa2f7 0%, #e0af68 58%, #ff9e64 100%);
+    opacity: 0;
+    box-shadow: 0 0 22px rgba(255, 158, 100, 0.6);
+  }
+  #ctx-cyan-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(125, 207, 255, 0.55), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Área de conversación con burbujas (tú / Claude) */
+  #chat-viewport {
+    position: relative;
+    flex: 1;
+    background: #16161e;
+    border: 1.5px solid #292e42;
+    border-radius: 18px;
+    padding: 20px 22px;
+    overflow: hidden;
+  }
+
+  #chat-track {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    will-change: transform;
+  }
+
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+  }
+  .msg-row.user {
+    align-items: flex-end;
+  }
+  .msg-row.claude {
+    align-items: flex-start;
+  }
+
+  .msg-bubble {
+    position: relative;
+    max-width: 82%;
+    padding: 13px 20px;
+    border-radius: 16px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  .msg-row.user .msg-bubble {
+    background: rgba(122, 162, 247, 0.14);
+    border: 1.5px solid rgba(122, 162, 247, 0.45);
+    border-bottom-right-radius: 5px;
+  }
+  .msg-row.claude .msg-bubble {
+    background: rgba(41, 46, 66, 0.55);
+    border: 1.5px solid #292e42;
+    border-bottom-left-radius: 5px;
+  }
+
+  .msg-who {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+  .msg-row.user .msg-who { color: #7aa2f7; }
+  .msg-row.claude .msg-who { color: #bb9af7; }
+
+  .msg-text {
+    color: #c0caf5;
+    font-weight: 600;
+    position: relative;
+  }
+  .msg-check {
+    color: #9ece6a;
+    font-weight: 800;
+  }
+
+  /* Tachado animado para los mensajes viejos que se pierden */
+  .msg-strike {
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 52%;
+    height: 3px;
+    background: #ff9e64;
+    transform: scaleX(0);
+    transform-origin: left center;
+    border-radius: 2px;
+  }
+
+  /* Barra inferior decorativa de la ventana */
+  #win-footer {
+    height: 44px;
+    flex-shrink: 0;
+    background: #16161e;
+    border-top: 1.5px solid #292e42;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 16px;
+    color: #828bb8;
+  }
+  #footer-mode {
+    color: #7aa2f7;
+    font-weight: 700;
+  }
+</style>
+
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="bg-glow"></div>
+
+  <!-- Pastillas superiores EXACTAS -->
+  <div id="tag-1" class="tag-pill clip" data-start="0" data-duration="7.4">EL HISTORIAL SE LLENA</div>
+  <div id="tag-2" class="tag-pill clip" data-start="0" data-duration="7.4">LO VIEJO SE PIERDE</div>
+  <div id="tag-3" class="tag-pill clip" data-start="0" data-duration="7.4">VENTANA DE CONTEXTO</div>
+
+  <!-- Envoltura de cámara para el zoom suave hacia la barra de contexto -->
+  <div id="camera-wrap" class="clip" data-start="0" data-duration="7.4">
+    <div id="ventana">
+      <div id="win-bar">
+        <div class="dots">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+        <div id="win-title">conversación <span>— Claude</span></div>
+        <div id="badge-ejemplo" data-layout-ignore>EJEMPLO</div>
+      </div>
+
+      <div id="win-body">
+        <div id="confetti-layer">
+          <div class="confetti-px" id="cf-1" style="left:90px;top:70px;background:#7aa2f7;"></div>
+          <div class="confetti-px" id="cf-2" style="left:110px;top:65px;background:#7dcfff;"></div>
+          <div class="confetti-px" id="cf-3" style="left:130px;top:68px;background:#bb9af7;"></div>
+          <div class="confetti-px" id="cf-4" style="left:150px;top:72px;background:#9ece6a;"></div>
+          <div class="confetti-px" id="cf-5" style="left:170px;top:64px;background:#e0af68;"></div>
+          <div class="confetti-px" id="cf-6" style="left:190px;top:70px;background:#ff9e64;"></div>
+          <div class="confetti-px" id="cf-7" style="left:210px;top:66px;background:#f7768e;"></div>
+          <div class="confetti-px" id="cf-8" style="left:75px;top:66px;background:#e0af68;"></div>
+        </div>
+
+        <!-- Mascota + chispas amarillas + globos pixelados -->
+        <div id="mascota-stage">
+          <div id="mascota-actor">
+            <img id="mascota" src="assets/mascota-mago-x4.png" alt="">
+            <div id="mascota-blink"></div>
+          </div>
+
+          <!-- Chispas pixeladas amarillas (#e0af68) -->
+          <svg id="spark-1" class="wand-spark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+            <rect x="3" y="0" width="1" height="7" fill="#e0af68"/>
+            <rect x="0" y="3" width="7" height="1" fill="#e0af68"/>
+            <rect x="3" y="3" width="1" height="1" fill="#fff7d6"/>
+          </svg>
+          <svg id="spark-2" class="wand-spark" viewBox="0 0 5 5" shape-rendering="crispEdges">
+            <rect x="2" y="0" width="1" height="5" fill="#e0af68"/>
+            <rect x="0" y="2" width="5" height="1" fill="#e0af68"/>
+          </svg>
+          <svg id="spark-3" class="wand-spark" viewBox="0 0 3 3" shape-rendering="crispEdges">
+            <rect x="1" y="0" width="1" height="3" fill="#e0af68"/>
+            <rect x="0" y="1" width="3" height="1" fill="#e0af68"/>
+          </svg>
+
+          <div id="bubble-1" class="speech-bubble">¿y eso?</div>
+          <div id="bubble-2" class="speech-bubble done">¡Eso es!</div>
+        </div>
+
+        <!-- Barra horizontal 'contexto' (sin números ni porcentajes) -->
+        <div id="context-panel">
+          <div id="ctx-header">
+            <div id="ctx-label-wrap">
+              <div id="ctx-dot"></div>
+              <div id="ctx-label">contexto</div>
+            </div>
+            <div id="ctx-state">llenando…</div>
+          </div>
+          <div id="ctx-track">
+            <div id="ctx-fill-blue"></div>
+            <div id="ctx-fill-orange"></div>
+            <div id="ctx-cyan-sheen"></div>
+          </div>
+        </div>
+
+        <!-- Mensajes en burbujas (tú / Claude) -->
+        <div id="chat-viewport">
+          <div id="chat-track">
+            <div id="msg-1" class="msg-row user">
+              <div class="msg-bubble">
+                <span class="msg-who">tú:</span>
+                <span class="msg-text">crea el login<span class="msg-strike" id="st-1"></span></span>
+              </div>
+            </div>
+            <div id="msg-2" class="msg-row claude">
+              <div class="msg-bubble">
+                <span class="msg-who">Claude:</span>
+                <span class="msg-text">listo <span class="msg-check">✓</span><span class="msg-strike" id="st-2"></span></span>
+              </div>
+            </div>
+            <div id="msg-3" class="msg-row user">
+              <div class="msg-bubble">
+                <span class="msg-who">tú:</span>
+                <span class="msg-text">usa TypeScript<span class="msg-strike" id="st-3"></span></span>
+              </div>
+            </div>
+            <div id="msg-4" class="msg-row claude">
+              <div class="msg-bubble">
+                <span class="msg-who">Claude:</span>
+                <span class="msg-text">hecho <span class="msg-check">✓</span><span class="msg-strike" id="st-4"></span></span>
+              </div>
+            </div>
+            <div id="msg-5" class="msg-row user">
+              <div class="msg-bubble">
+                <span class="msg-who">tú:</span>
+                <span class="msg-text">agrega pruebas</span>
+              </div>
+            </div>
+            <div id="msg-6" class="msg-row claude">
+              <div class="msg-bubble">
+                <span class="msg-who">Claude:</span>
+                <span class="msg-text">agregadas <span class="msg-check">✓</span></span>
+              </div>
+            </div>
+            <div id="msg-7" class="msg-row user">
+              <div class="msg-bubble">
+                <span class="msg-who">tú:</span>
+                <span class="msg-text">arregla el menú</span>
+              </div>
+            </div>
+            <div id="msg-8" class="msg-row claude">
+              <div class="msg-bubble">
+                <span class="msg-who">Claude:</span>
+                <span class="msg-text">corregido <span class="msg-check">✓</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="win-footer">
+        <span id="footer-mode">CONVERSACIÓN · CONTEXTO</span>
+        <span>ilustración</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // Texto de estado determinista en la barra de contexto (seek-safe, sin cifras)
+  const ctxStateEl = document.getElementById("ctx-state");
+  function syncStateLabel() {
+    const t = tl.time();
+    if (t >= 5.05) {
+      ctxStateEl.textContent = "ventana activa";
+      ctxStateEl.style.color = "#7dcfff";
+      ctxStateEl.style.borderColor = "rgba(125, 207, 255, 0.65)";
+      ctxStateEl.style.backgroundColor = "rgba(125, 207, 255, 0.16)";
+    } else if (t >= 1.85) {
+      ctxStateEl.textContent = "llena";
+      ctxStateEl.style.color = "#ff9e64";
+      ctxStateEl.style.borderColor = "rgba(255, 158, 100, 0.55)";
+      ctxStateEl.style.backgroundColor = "rgba(255, 158, 100, 0.14)";
+    } else {
+      ctxStateEl.textContent = "llenando…";
+      ctxStateEl.style.color = "#7aa2f7";
+      ctxStateEl.style.borderColor = "rgba(122, 162, 247, 0.4)";
+      ctxStateEl.style.backgroundColor = "rgba(122, 162, 247, 0.14)";
+    }
+  }
+  tl.eventCallback("onUpdate", syncStateLabel);
+
+  // =========================================================================
+  // FASE 1 (0.0–1.8 s): EL HISTORIAL SE LLENA
+  // =========================================================================
+  tl.fromTo("#ventana",
+      { opacity: 0, y: 50, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0)
+    .fromTo("#tag-1",
+      { opacity: 0, y: -14 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.06)
+    .fromTo("#mascota-actor",
+      { opacity: 0, y: -56, scaleX: 0.92, scaleY: 1.1 },
+      { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.46, ease: "bounce.out" }, 0.12);
+
+  // Parpadeos deterministas de la mascota
+  [1.15, 3.45, 6.25].forEach((bt) => {
+    tl.set("#mascota-blink", { opacity: 1 }, bt)
+      .set("#mascota-blink", { opacity: 0 }, bt + 0.12);
+  });
+
+  // Primeros 4 mensajes apilándose (0.30–1.65 s) + barra llenándose en azul
+  tl.fromTo("#msg-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.32)
+    .to(["#ctx-fill-blue", "#ctx-fill-orange"], { width: "22%", duration: 0.28, ease: "power2.out" }, 0.34)
+    .fromTo("#msg-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.66)
+    .to(["#ctx-fill-blue", "#ctx-fill-orange"], { width: "42%", duration: 0.28, ease: "power2.out" }, 0.68)
+    .fromTo("#msg-3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 1.04)
+    .to(["#ctx-fill-blue", "#ctx-fill-orange"], { width: "62%", duration: 0.28, ease: "power2.out" }, 1.06)
+    .fromTo("#msg-4", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 1.40)
+    .to(["#ctx-fill-blue", "#ctx-fill-orange"], { width: "80%", duration: 0.28, ease: "power2.out" }, 1.42);
+
+  // =========================================================================
+  // FASE 2 (1.8–5.0 s): LO VIEJO SE PIERDE
+  // =========================================================================
+  tl.to("#tag-1", { opacity: 0, y: -10, duration: 0.16 }, 1.78)
+    .fromTo("#tag-2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 1.88)
+    // Barra llega al tope y cambia de azul a naranja
+    .to(["#ctx-fill-blue", "#ctx-fill-orange"], { width: "100%", duration: 0.42, ease: "power2.inOut" }, 1.85)
+    .to("#ctx-fill-orange", { opacity: 1, duration: 0.48, ease: "power2.inOut" }, 1.88)
+    .to("#ctx-dot", { backgroundColor: "#ff9e64", boxShadow: "0 0 12px rgba(255, 158, 100, 0.8)", duration: 0.35 }, 1.90)
+    .to("#context-panel", { borderColor: "rgba(255, 158, 100, 0.65)", duration: 0.35 }, 1.90)
+
+    // MOVIMIENTO DE CÁMARA 1: zoom suave ~1.15x hacia la barra de contexto (2.0–2.8 s)
+    .to("#camera-wrap", { scale: 1.15, y: 18, duration: 0.85, ease: "power2.inOut" }, 2.00)
+
+    // Llegan mensajes 5 y 6; los más viejos (1 y 2) se tachan, suben y se desvanecen
+    .fromTo("#msg-5", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 2.05)
+    .to("#st-1", { scaleX: 1, duration: 0.24, ease: "power2.out" }, 2.25)
+    .to("#msg-1", { opacity: 0.24, duration: 0.32, ease: "power2.out" }, 2.32)
+    .to("#chat-track", { y: -76, duration: 0.45, ease: "power2.inOut" }, 2.38)
+    .fromTo("#msg-6", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 2.58)
+    .to("#st-2", { scaleX: 1, duration: 0.24, ease: "power2.out" }, 2.74)
+    .to("#msg-2", { opacity: 0.22, duration: 0.32, ease: "power2.out" }, 2.82)
+    .to("#chat-track", { y: -152, duration: 0.45, ease: "power2.inOut" }, 2.88)
+
+    // Mascota mira lo que se pierde con globo '¿y eso?' y chispas amarillas
+    .to("#mascota-actor", { rotation: 8, y: 3, duration: 0.26, ease: "power2.out" }, 2.35)
+    .fromTo("#bubble-1", { opacity: 0, scale: 0.75, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.24, ease: "back.out(1.8)" }, 2.42)
+    .to("#bubble-1", { opacity: 0, scale: 0.85, duration: 0.18 }, 4.78);
+
+  // Chispas amarillas (#e0af68) en dos ráfagas deterministas mientras se pierde lo viejo
+  [2.45, 3.65].forEach((t, idx) => {
+    const imm = idx === 0;
+    tl.fromTo("#spark-1", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1.15, x: 14, y: -10, duration: 0.18, ease: "power2.out", immediateRender: imm }, t)
+      .to("#spark-1", { opacity: 0, scale: 0.5, x: 26, y: -18, duration: 0.22 }, t + 0.18)
+      .fromTo("#spark-2", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 20, y: 4, duration: 0.18, ease: "power2.out", immediateRender: imm }, t + 0.08)
+      .to("#spark-2", { opacity: 0, scale: 0.4, x: 34, y: 10, duration: 0.20 }, t + 0.26)
+      .fromTo("#spark-3", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 16, y: 14, duration: 0.16, ease: "power2.out", immediateRender: imm }, t + 0.14)
+      .to("#spark-3", { opacity: 0, scale: 0.4, x: 28, y: 24, duration: 0.20 }, t + 0.30);
+  });
+
+  // Llegan mensajes 7 y 8; mensajes 3 y 4 también se tachan, suben y se desvanecen
+  tl.fromTo("#msg-7", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 3.40)
+    .to("#st-3", { scaleX: 1, duration: 0.24, ease: "power2.out" }, 3.55)
+    .to("#msg-3", { opacity: 0.24, duration: 0.32, ease: "power2.out" }, 3.62)
+    .to("#chat-track", { y: -228, duration: 0.45, ease: "power2.inOut" }, 3.68)
+    .fromTo("#msg-8", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 3.95)
+    .to("#st-4", { scaleX: 1, duration: 0.24, ease: "power2.out" }, 4.10)
+    .to("#msg-4", { opacity: 0.28, duration: 0.32, ease: "power2.out" }, 4.18)
+
+    // MOVIMIENTO DE CÁMARA 2: salida suave del zoom a 1x (4.5–5.1 s)
+    .to("#camera-wrap", { scale: 1, y: 0, duration: 0.65, ease: "power2.inOut" }, 4.50);
+
+  // =========================================================================
+  // FASE 3 (5.0–7.4 s): VENTANA DE CONTEXTO + brillo cian + '¡Eso es!' + confeti
+  // =========================================================================
+  tl.to("#tag-2", { opacity: 0, y: -10, duration: 0.16 }, 4.94)
+    .fromTo("#tag-3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "back.out(1.7)" }, 5.04)
+    // Enmarcar la barra completa con brillo cian (#7dcfff)
+    .to("#context-panel", {
+      borderColor: "#7dcfff",
+      boxShadow: "0 0 36px rgba(125, 207, 255, 0.52), inset 0 0 18px rgba(125, 207, 255, 0.18)",
+      duration: 0.42,
+      ease: "power2.out"
+    }, 5.05)
+    .to("#ctx-dot", { backgroundColor: "#7dcfff", boxShadow: "0 0 14px #7dcfff", duration: 0.3 }, 5.05)
+    .fromTo("#ctx-cyan-sheen", { opacity: 0.9, x: -420 }, { opacity: 0, x: 860, duration: 0.72, ease: "power2.out" }, 5.10)
+
+    // Mascota celebra con '¡Eso es!' y salto
+    .to("#mascota-actor", { rotation: 0, y: -22, scaleY: 1.08, scaleX: 0.94, duration: 0.16, ease: "power2.out" }, 5.12)
+    .to("#mascota-actor", { y: 0, scaleY: 0.94, scaleX: 1.06, duration: 0.14, ease: "power2.in" }, 5.28)
+    .to("#mascota-actor", { y: -10, scaleY: 1.02, scaleX: 0.98, duration: 0.12, ease: "power2.out" }, 5.42)
+    .to("#mascota-actor", { y: 0, scaleY: 1, scaleX: 1, duration: 0.12, ease: "power2.in" }, 5.54)
+    .fromTo("#bubble-2", { opacity: 0, scale: 0.7, x: -8 }, { opacity: 1, scale: 1, x: 0, duration: 0.24, ease: "back.out(2)" }, 5.16);
+
+  // Mini confeti pixelado determinista
+  const confetti = [
+    { id: "#cf-1", dx: -46, dy: -62, r: 90 },
+    { id: "#cf-2", dx: -18, dy: -78, r: -120 },
+    { id: "#cf-3", dx: 18,  dy: -72, r: 140 },
+    { id: "#cf-4", dx: 48,  dy: -58, r: -90 },
+    { id: "#cf-5", dx: 74,  dy: -44, r: 110 },
+    { id: "#cf-6", dx: 96,  dy: -26, r: -140 },
+    { id: "#cf-7", dx: 36,  dy: -84, r: 180 },
+    { id: "#cf-8", dx: -64, dy: -36, r: -80 }
+  ];
+  confetti.forEach((c, idx) => {
+    const t0 = 5.14 + idx * 0.025;
+    tl.fromTo(c.id,
+      { opacity: 1, x: 0, y: 0, rotation: 0, scale: 0.7 },
+      { opacity: 1, x: c.dx, y: c.dy, rotation: c.r, scale: 1.1, duration: 0.36, ease: "power2.out", immediateRender: false }, t0)
+      .to(c.id, { opacity: 0, y: c.dy + 38, duration: 0.30, ease: "power1.in" }, t0 + 0.36);
+  });
+
+  // Desvanecer suave al final (7.05–7.4 s)
+  tl.to(["#camera-wrap", "#tag-3"], { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 7.05);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
