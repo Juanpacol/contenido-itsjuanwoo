@@ -32,7 +32,7 @@ Se aplican al narrativo, sin cambiar las palabras de Juan Pablo. Solo las que se
 - Escribe primero la última línea (que se pueda compartir y que invite a volver al inicio) y construye el guion hacia ella.
 - Ritmo: mezcla frases cortas, medianas y largas. Si cada frase va en su línea y el borde derecho queda parejo, es monótono.
 - Que viva el problema antes de la teoría: primero la situación, después la explicación.
-- Una analogía cotidiana por concepto técnico; anticipa la objeción que el espectador pensaría en ese momento.
+- Explica directo, sin analogías cotidianas ni chistes (Juan Pablo los rechazó; ver voz.md). Anticipa la objeción que el espectador pensaría en ese momento.
 - Cierra cada bloque con una frase de conclusión y, si se puede, vuelve a algo dicho antes.
 - Un ángulo propio: lo que él vivió, no lo que ya dice todo el mundo.
 - Revisión final en tres ejes: voz (¿suena a él?), ritmo, y si cada bloque da una razón para seguir viendo.

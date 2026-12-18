@@ -33,7 +33,12 @@ realmente · pues · simplemente · tipo / "ese tipo de cosas" · entonces · no
 - Frases habladas, a veces largas y con "que… que…" encadenado. En el guion se parten en dos, sin cambiar las palabras.
 - Cierra con una acción concreta, no con resumen.
 
+## Audiencia y balance
+Le habla a principiantes en inteligencia artificial y a ingenieros a la vez. Tono directo y claro, no de espectáculo. Cada concepto se dice primero simple y directo, y después, si hace falta, con su nombre técnico en una frase ("eso se llama X"). Máximo un dato técnico por bloque.
+
 ## Qué NO suena a él (no usar)
+- Analogías cotidianas (compañero nuevo, pizarra, celular sin batería, Dory) y humor de chiste o meme: las rechazó. Va directo, con la explicación tal cual. Una analogía solo entra si él la pide o la cuenta de algo que vivió.
+- Palabras técnicas tipo "contexto fresco", "ventanas de contexto", "degradando", "jerarquía" dichas sin explicar.
 - Slogans, exclamaciones y energía de "influencer" ("¡No vas a creer…!", "increíble", "revolucionario").
 - Tono de curso o de presentación formal ("a continuación", "cabe destacar").
 - Cifras o anécdotas que él no contó.
