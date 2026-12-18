@@ -1,0 +1,57 @@
+<template>
+<style>
+  #root{position:absolute;inset:0;font-family:'Inter',system-ui,sans-serif;color:#0B0B0B;overflow:hidden}
+  .escena-tag{position:absolute;left:50%;top:225px;transform:translateX(-50%);padding:10px 30px;border-radius:999px;background:rgba(11,11,11,0.84);color:#fff;white-space:nowrap;text-align:center;font-weight:800;font-size:44px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+  .ch{display:inline-block}
+  #cursor{display:inline-block;width:4px;height:40px;background:#fff;margin-left:4px;vertical-align:-4px;border-radius:2px}
+  #escena-masc{position:absolute;left:240px;top:330px;width:195px;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(255,255,255,.75))}
+  #escena-spark{position:absolute;left:445px;top:360px;width:115px;height:115px;filter:drop-shadow(0 0 10px rgba(255,255,255,.95))}
+  #escena-ico{position:absolute;left:585px;top:325px;width:205px;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
+  #escena-ok{position:absolute;left:775px;top:315px;width:80px;text-align:center;font-weight:900;font-size:88px;line-height:1;color:#E11D2E;text-shadow:0 0 14px rgba(255,255,255,.9)}
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="tag-1" class="escena-tag clip" data-start="0" data-duration="6"><span class="ch">/</span><span class="ch">i</span><span class="ch">n</span><span class="ch">i</span><span class="ch">t</span><span id="cursor"></span></div>
+  <div id="tag-2" class="escena-tag clip" data-start="0" data-duration="6">crea tu CLAUDE.md</div>
+  <img id="escena-masc" class="clip" data-start="0" data-duration="6" src="assets/mascota-mago-x4.png">
+  <svg id="escena-spark" class="clip" data-start="0" data-duration="6" viewBox="0 0 120 120" fill="none">
+    <path d="M60 10 L70 48 L108 58 L70 68 L60 106 L50 68 L12 58 L50 48 Z" fill="#E11D2E"/>
+    <circle cx="24" cy="24" r="6" fill="#0B0B0B"/>
+    <circle cx="98" cy="28" r="5" fill="#E11D2E"/>
+    <circle cx="94" cy="96" r="6" fill="#0B0B0B"/>
+  </svg>
+  <img id="escena-ico" class="clip" data-start="0" data-duration="6" src="assets/icono-claude-md-oscuro.svg">
+  <div id="escena-ok" class="clip" data-start="0" data-duration="6">✓</div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#tag-2", { opacity: 0 });
+  gsap.set(".ch", { opacity: 0 });
+  gsap.set("#escena-masc", { opacity: 0, y: 24 });
+  gsap.set("#escena-spark", { opacity: 0, scale: 0.2, rotation: -35 });
+  gsap.set("#escena-ico", { opacity: 0, scale: 0.55, y: 18 });
+  gsap.set("#escena-ok", { opacity: 0, scale: 0.4 });
+
+  // 0 - 1.2s: pastilla con '/init' escrito letra por letra
+  tl.fromTo("#tag-1", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, 0)
+    .to(".ch", { opacity: 1, duration: 0.05, stagger: 0.18 }, 0.16)
+    .to("#cursor", { opacity: 0, duration: 0.18, yoyo: true, repeat: 5, ease: "steps(1)" }, 0.1)
+    .to("#cursor", { opacity: 0, duration: 0.05 }, 1.25)
+
+    // 1.5 - 3.0s: mascota + destello de varita + icono oscuro CLAUDE.md
+    .to("#escena-masc", { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.45)
+    .to("#escena-spark", { opacity: 1, scale: 1.08, rotation: 15, duration: 0.35, ease: "back.out(2)" }, 1.75)
+    .to("#escena-ico", { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 1.95)
+    .to("#escena-spark", { opacity: 0, scale: 0.3, rotation: 55, duration: 0.35, ease: "power2.in" }, 2.55)
+    .to("#escena-masc", { y: -12, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.15)
+
+    // 3.5 - 6.0s: pastilla pasa a 'crea tu CLAUDE.md'
+    .to("#tag-1", { opacity: 0, duration: 0.14 }, 3.38)
+    .to("#tag-2", { opacity: 1, duration: 0.16 }, 3.50)
+    .to("#escena-ok", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.65)
+
+    // Salida limpia
+    .to("#root", { opacity: 0, duration: 0.25 }, 5.75);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>

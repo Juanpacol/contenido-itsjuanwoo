@@ -1,0 +1,62 @@
+<template>
+<style>
+  #root{position:absolute;inset:0;font-family:'Inter',system-ui,sans-serif;color:#0B0B0B;overflow:hidden}
+  .escena-tag{position:absolute;left:50%;top:225px;transform:translateX(-50%);padding:10px 30px;border-radius:999px;background:rgba(11,11,11,0.84);color:#fff;white-space:nowrap;text-align:center;font-weight:800;font-size:44px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+  #escena-masc{position:absolute;left:175px;top:335px;width:195px;image-rendering:pixelated;filter:drop-shadow(0 0 8px rgba(255,255,255,.75))}
+  #escena-q{position:absolute;left:375px;top:350px;width:105px;text-align:center;font-weight:900;font-size:112px;line-height:1;color:#E11D2E;text-shadow:0 0 14px rgba(255,255,255,.9)}
+  #escena-win{position:absolute;left:495px;top:328px;width:395px;height:248px;border:6px solid #0B0B0B;border-radius:20px;background:rgba(255,255,255,0.22);box-sizing:border-box;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 0 12px rgba(255,255,255,.9)}
+  .msg-blk{height:30px;border-radius:9px;background:#0B0B0B;transform-origin:left center;box-shadow:0 0 10px rgba(255,255,255,.85)}
+  .msg-blk.r{align-self:flex-end;transform-origin:right center}
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="tag-1" class="escena-tag clip" data-start="0" data-duration="7.4">historial</div>
+  <div id="tag-2" class="escena-tag clip" data-start="0" data-duration="7.4">lo viejo se pierde</div>
+  <div id="tag-3" class="escena-tag clip" data-start="0" data-duration="7.4">ventana de contexto</div>
+  <img id="escena-masc" class="clip" data-start="0" data-duration="7.4" src="assets/mascota-mago-x4.png">
+  <div id="escena-q" class="clip" data-start="0" data-duration="7.4">?</div>
+  <div id="escena-win" class="clip" data-start="0" data-duration="7.4">
+    <div id="m1" class="msg-blk" style="width:76%"></div>
+    <div id="m2" class="msg-blk r" style="width:64%"></div>
+    <div id="m3" class="msg-blk" style="width:86%"></div>
+    <div id="m4" class="msg-blk r" style="width:70%"></div>
+    <div id="m5" class="msg-blk" style="width:82%"></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  gsap.set("#tag-2, #tag-3", { opacity: 0 });
+  gsap.set("#escena-q", { opacity: 0, scale: 0.4 });
+  gsap.set(".msg-blk", { opacity: 0, scaleX: 0 });
+
+  // 0 - 1.6s: el historial se llena
+  tl.fromTo("#tag-1", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0)
+    .fromTo("#escena-masc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0)
+    .fromTo("#escena-win", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0.05)
+    .to("#m1", { opacity: 1, scaleX: 1, duration: 0.26, ease: "power3.out" }, 0.25)
+    .to("#m2", { opacity: 1, scaleX: 1, duration: 0.26, ease: "power3.out" }, 0.52)
+    .to("#m3", { opacity: 1, scaleX: 1, duration: 0.26, ease: "power3.out" }, 0.80)
+    .to("#m4", { opacity: 1, scaleX: 1, duration: 0.26, ease: "power3.out" }, 1.08)
+    .to("#m5", { opacity: 1, scaleX: 1, duration: 0.26, ease: "power3.out" }, 1.34)
+
+    // 2.2 - 4.5s: los bloques mas viejos de arriba se desvanecen y la mascota mira con '?'
+    .to("#tag-1", { opacity: 0, duration: 0.14 }, 2.15)
+    .to("#tag-2", { opacity: 1, duration: 0.16 }, 2.25)
+    .to("#escena-q", { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.35)
+    .to("#escena-masc", { x: 14, rotation: 4, duration: 0.35, ease: "power2.out" }, 2.35)
+    .to("#m1", { opacity: 0.08, y: -10, duration: 0.7, ease: "power2.inOut" }, 2.45)
+    .to("#m2", { opacity: 0.12, y: -6, duration: 0.7, ease: "power2.inOut" }, 3.15)
+    .to("#escena-q", { y: -8, duration: 0.45, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.8)
+
+    // 5.7s: pastilla cambia a 'ventana de contexto'
+    .to("#tag-2", { opacity: 0, duration: 0.14 }, 5.56)
+    .to("#tag-3", { opacity: 1, duration: 0.16 }, 5.70)
+    .to("#escena-q", { opacity: 0, scale: 0.5, duration: 0.2 }, 5.65)
+    .to("#escena-masc", { x: 0, rotation: 0, duration: 0.3, ease: "power2.out" }, 5.70)
+    .to("#escena-win", { scale: 1.04, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.inOut" }, 5.75)
+
+    // Salida limpia
+    .to("#root", { opacity: 0, duration: 0.25 }, 7.15);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
