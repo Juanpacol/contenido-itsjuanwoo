@@ -30,7 +30,9 @@ for k, g in enumerate(B.get("graficos", [])):
     os.makedirs(f"{R}/assets/graficos", exist_ok=True)
     shutil.copy2(f"{d}/{arch}", f"{R}/assets/graficos/{arch}")
     z = {"pantalla": 8, "delante": 5, "detras": 4, "encima": 60}.get(g["modo"], 4)
-    GRAF_HTML.append(f'<video id="g{k}" class="clip" src="assets/graficos/{arch}" data-start="{g["a"]:.3f}" data-duration="{g["b"] - g["a"]:.3f}" data-track-index="11" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:{z}"></video>')
+    dx, dy = (g.get("desplazar") or [0, 0])
+    desp = f"transform:translate({dx * 0.3:.1f}px,{dy * 0.3:.1f}px);" if (dx or dy) else ""   # desplazar va en px del video final (1080 de ancho); el render usa 324
+    GRAF_HTML.append(f'<video id="g{k}" class="clip" src="assets/graficos/{arch}" data-start="{g["a"]:.3f}" data-duration="{g["b"] - g["a"]:.3f}" data-track-index="11" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:{z};{desp}"></video>')
     if g["modo"] == "detras":
         c = next(c for c in B["clips"] if c["id"] == g["clip"])
         pe = f"{ROOT}/videos/{slug}/assets/personas/{c['id']}.webm"

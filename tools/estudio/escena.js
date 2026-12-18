@@ -46,7 +46,7 @@ function rebuild(){applyPal();
  GRAFS=[];GRAFS_ERR=[];(st.graficos||[]).forEach(g=>{const an=g.ancla||{},c=CLIPS.find(x=>x.id===an.clip||x.id.startsWith(an.clip+"-")),nz=t=>String(t).toLowerCase().replace(/[^a-záéíóúñ0-9]/g,"");
   const ws=c?WORDS.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur&&nz(w[2])===nz(an.palabra)):[],w=ws[an.ocurrencia|0];
   if(!w){GRAFS_ERR.push({id:g.id,error:c?"la palabra ancla no está en ese clip":"el clip ancla no existe"});return}
-  const a=Math.max(0,w[0]+(an.desfase||0)),b=Math.min(TOTAL,a+(g.dur||2));GRAFS.push({id:g.id,grafico:g.grafico,modo:g.modo||"pantalla",clip:c.id,a:+a.toFixed(3),b:+b.toFixed(3)})});
+  const a=Math.max(0,w[0]+(an.desfase||0)),b=Math.min(TOTAL,a+(g.dur||2));GRAFS.push({id:g.id,grafico:g.grafico,modo:g.modo||"pantalla",...(g.desplazar?{desplazar:g.desplazar}:{}),clip:c.id,a:+a.toFixed(3),b:+b.toFixed(3)})});
  MARKS=[...new Set([0,...CLIPS.map(c=>c.start),...TITLES.map(t=>t.a),...CVW.map(w=>w.a)])].sort((a,b)=>a-b);
  $("#v").style.filter=OPT.color.find(x=>x[0]==st.color)[3];drawTL();checkZone()}
 // recortes de persona (tools/recorte.py): ventanas con PNG transparentes para que el texto pase detrás; si no hay carpeta, no pasa nada
