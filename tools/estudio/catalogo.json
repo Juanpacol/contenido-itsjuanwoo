@@ -826,6 +826,15 @@
       "titulo": "Estilos",
       "items": [
       {
+       "n": "Manuscrita grande, fondo rojo (legible)",
+       "v": {
+        "cfont": "manuscrita",
+        "fondo": "#E11D2E",
+        "letra": "#FFFFFF",
+        "tam": 40
+       }
+      },
+      {
        "n": "Inter 800, legible (estilo de la serie)",
        "v": {
         "cfont": "inter",
