@@ -1,6 +1,8 @@
 const OPT=Object.fromEntries(Object.entries(CAT.piezas).map(([k,l])=>[k,l.map(p=>[p.id,p.nombre,p.desc,...("extra" in p?[p.extra]:[])])]));
 const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certificaciones:[.32,.385],experiencia:[.40,.53],"viñetas":[.43,.53],proyectos:[.62,.86]};
 let CVW=[],TITLES=[],MARKS=[],TRANS=[],CWI=Infinity;
+let C2=null,C4=null;
+function rolCV(){const i=CLIPS.findIndex(c=>c.tipo=="cv");if(i>=0)return i;return CLIPS.findIndex(c=>new Set(D.words.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur).map(w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,"")).filter(k=>REG[k])).size>=3)}
 function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
 const LOGO={claude:"claude",anthropic:"anthropic",aws:"aws",amazon:"aws",google:"googlecloud",cloud:"googlecloud",linkedin:"linkedin",github:"github",docker:"docker",python:"python",fastapi:"fastapi",rust:"rust",react:"react",vercel:"vercel",postgresql:"postgresql",langchain:"langchain",ollama:"ollama",typescript:"typescript",figma:"figma",instagram:"instagram",tiktok:"tiktok"};
 fetch("tarjetas.json").then(r=>r.json()).then(x=>{TARJ=x;CARDKEY=""}).catch(()=>{});
@@ -28,13 +30,13 @@ function rebuild(){applyPal();
  // palabras (texto editado por clip)
  WORDS=[];CLIPS.forEach(c=>{const ws=D.words.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur);const ed=st.clipText[c.id];
   if(ed&&ed.trim()){const nw=ed.trim().split(/\s+/);const a=ws[0][0],b=ws[ws.length-1][1],L=nw.map(x=>x.length+1),T=L.reduce((x,y)=>x+y,0);let t=a;nw.forEach((x,k)=>{const d=(b-a)*L[k]/T;WORDS.push([t,t+d,x]);t+=d})}else WORDS.push(...ws.map(w=>[...w]))});
- // CV en pantalla (clip 03)
- const VACIO={start:TOTAL+1,dur:0},c2=CLIPS[1]||VACIO,c3=CLIPS[2]||VACIO;/* videos con menos de 4 clips (toma única, listas…): los clips que faltan quedan fuera del video y no rompen el armado */CVW=[];const ks=[];WORDS.forEach(w=>{if(w[0]<c3.start||w[0]>=c3.start+c3.dur)return;const k=w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,"");if(REG[k]&&!ks.find(x=>x.k==k))ks.push({k,t:w[0]})});
- CVW.push({a:c3.start+3.2,b:ks.length?ks[0].t:c3.start+8,reg:[0,1]});ks.forEach((x,i)=>CVW.push({a:x.t,b:i+1<ks.length?ks[i+1].t:c3.start+c3.dur-0.3,reg:REG[x.k],k:x.k}));
+ // Roles de clip: el clip de CV es el marcado con tipo:"cv" en estudio-data.json o el que dice ≥3 secciones de un CV; el de antes es "tarjetas" y el de después es el cierre. Sin clip de CV no hay piezas de CV, ni títulos 2 y 3, ni cierre de CV.
+ const VACIO={start:TOTAL+1,dur:0},ICV=rolCV(),c2=ICV>0?CLIPS[ICV-1]:VACIO,c3=ICV>=0?CLIPS[ICV]:VACIO;C2=c2;C4=ICV>=0&&CLIPS[ICV+1]||VACIO;/* videos con menos de 4 clips (toma única, listas…): los clips que faltan quedan fuera del video y no rompen el armado */CVW=[];const ks=[];WORDS.forEach(w=>{if(w[0]<c3.start||w[0]>=c3.start+c3.dur)return;const k=w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,"");if(REG[k]&&!ks.find(x=>x.k==k))ks.push({k,t:w[0]})});
+ if(ICV>=0){CVW.push({a:c3.start+3.2,b:ks.length?ks[0].t:c3.start+8,reg:[0,1]});ks.forEach((x,i)=>CVW.push({a:x.t,b:i+1<ks.length?ks[i+1].t:c3.start+c3.dur-0.3,reg:REG[x.k],k:x.k}))}
  if((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")){const all=CVW.slice(),out=[];all.forEach((w,i)=>{const d=i==0?2.6:3.0,b=Math.min(w.b,w.a+d);if(b-w.a>0.8)out.push({...w,b})});CVW=out}
- TITLES=[{a:0.3,b:4.6,k:"",m:st.texts.hookM,ac:st.texts.hookA,hook:1},{a:c2.start+0.3,b:c2.start+3.6,k:st.texts.t2k,m:st.texts.t2m,ac:st.texts.t2a},{a:c3.start+0.2,b:c3.start+3.1,k:st.texts.t3k,m:st.texts.t3m,ac:st.texts.t3a}];
- if(st.title=="paso-serif"){TITLES[1].b=c3.start;TITLES[2].b=(CVW[0]||{a:c3.start+3}).a}
- {const c4=CLIPS[3]||VACIO,W4=WORDS.filter(w=>w[0]>=c4.start),nz=w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,""),ac0=(st.texts.ctaA||"CV").toLowerCase(),cw=W4.find(w=>/^coment/.test(nz(w))),kw=W4.find(w=>w[0]>=(cw?cw[0]:0)&&(nz(w)===ac0||nz(w)==="cb"||nz(w)==="cv")),sw=W4.find(w=>w[0]>=(kw?kw[0]:0)&&/^env/.test(nz(w))),sync=st.cta=="cta-comentario"&&cw,ta=st.cta=="cta-firma"?c4.start+c4.dur-1.7:st.cta=="cta-negro"?c4.start+c4.dur-2.5:sync?Math.max(c4.start,cw[0]-0.15):c4.start+0.5,tt=kw?kw[0]:ta+0.5;
+ TITLES=[{a:0.3,b:4.6,k:"",m:st.texts.hookM,ac:st.texts.hookA,hook:1}].concat(ICV<0?[]:[{a:c2.start+0.3,b:c2.start+3.6,k:st.texts.t2k,m:st.texts.t2m,ac:st.texts.t2a},{a:c3.start+0.2,b:c3.start+3.1,k:st.texts.t3k,m:st.texts.t3m,ac:st.texts.t3a}]);
+  if(ICV>=0&&st.title=="paso-serif"){TITLES[1].b=c3.start;TITLES[2].b=(CVW[0]||{a:c3.start+3}).a}
+ if(ICV>=0){const c4=C4,W4=WORDS.filter(w=>w[0]>=c4.start),nz=w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,""),ac0=(st.texts.ctaA||"CV").toLowerCase(),cw=W4.find(w=>/^coment/.test(nz(w))),kw=W4.find(w=>w[0]>=(cw?cw[0]:0)&&(nz(w)===ac0||nz(w)==="cb"||nz(w)==="cv")),sw=W4.find(w=>w[0]>=(kw?kw[0]:0)&&/^env/.test(nz(w))),sync=st.cta=="cta-comentario"&&cw,ta=st.cta=="cta-firma"?c4.start+c4.dur-1.7:st.cta=="cta-negro"?c4.start+c4.dur-2.5:sync?Math.max(c4.start,cw[0]-0.15):c4.start+0.5,tt=kw?kw[0]:ta+0.5;
  CWI=sync?WORDS.indexOf(cw):Infinity;TITLES.push({a:ta,b:c4.start+c4.dur,k:"cta",m:st.texts.ctaM||"¿QUIERES EL TEMPLATE?",ac:st.texts.ctaA||"CV",cta:1,tType:tt,tSend:sw?sw[0]:tt+1.0});if(st.title=="paso-serif")TITLES[2].b=ta}
  TITLES=TITLES.filter(x=>x.a<TOTAL);  // quita los títulos de clips que no existen
  TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
