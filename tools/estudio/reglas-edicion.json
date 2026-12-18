@@ -94,7 +94,7 @@
   },
   {
    "id": "solo-contenido-real",
-   "nombre": "Solo contenido real (capturas y grabaciones, nada inventado)",
+   "nombre": "Nada falso: la evidencia es real; los gráficos explicativos son veraces",
    "tipo": "manual",
    "origen": "knowledge/no-negociables.md #1"
   },
@@ -112,10 +112,10 @@
   },
   {
    "id": "mostrar-lo-que-nombras",
-   "nombre": "Lo que nombras se muestra en pantalla",
+   "nombre": "Lo que nombras se explica en pantalla",
    "tipo": "auto",
    "peso": "alto",
-   "origen": "knowledge/no-negociables.md #1 y #2; flujo-edicion.md (explicación técnica: una idea a la vez, con una captura real)",
+   "origen": "knowledge/no-negociables.md #1 y #2; flujo-edicion.md (explicación técnica: una idea a la vez, con apoyo visual)",
    "umbral": {
     "terminos": [
      "claude.md",
@@ -124,9 +124,9 @@
     ],
     "antes_s": 0.5,
     "despues_s": 3.0,
-    "texto": "la PRIMERA vez que dices cada término clave, hay contenido real en pantalla completa (clip de pantalla, ventana de CV o un tramo marcado en videos/<slug>/mostrar.json)"
+    "texto": "la PRIMERA vez que dices cada término clave, hay un apoyo visual a pantalla completa (captura real, esquema o gráfico explicativo) o un tramo marcado en videos/<slug>/mostrar.json"
    },
-   "nota": "Bloquea el render (video.sh) mientras falte. Para marcar contenido real ya colocado: videos/<slug>/mostrar.json {\"cubiertos\": [[ini_s, fin_s]]} en segundos del video final, o marca el clip con \"tipo\": \"pantalla\" en estudio-data.json. Para cambiar los términos de un video: {\"terminos\": [...]} en el mismo archivo."
+   "nota": "Bloquea el render (video.sh) mientras falte. El apoyo puede ser real o un gráfico explicativo creativo, siempre veraz. Para marcar uno ya colocado: videos/<slug>/mostrar.json {\"cubiertos\": [[ini_s, fin_s]]} en segundos del video final, o marca el clip con \"tipo\": \"pantalla\" en estudio-data.json. Para cambiar los términos de un video: {\"terminos\": [...]} en el mismo archivo."
   },
   {
    "id": "explicacion-una-idea",

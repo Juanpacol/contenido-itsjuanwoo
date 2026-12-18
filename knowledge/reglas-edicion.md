@@ -15,7 +15,7 @@ Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **man
 - **Zona segura de Instagram:** subtítulos y títulos entre el 9 % y el 74 % del alto del cuadro y sin encimarse. Es el mismo cálculo del aviso "fuera de zona" del Estudio.
 
 ## Reglas de peso alto (bloquean el render)
-- **Lo que nombras se muestra en pantalla (⛔):** la primera vez que dices cada término clave (por defecto `CLAUDE.md`, `/init`, «ventana de contexto») tiene que haber contenido real en pantalla completa, de 0.5 s antes a 3 s después: un clip marcado `"tipo": "pantalla"` en `estudio-data.json`, una ventana de CV, o un tramo en `videos/<slug>/mostrar.json` (`{"cubiertos": [[ini_s, fin_s]], "terminos": [...]}` en segundos del video final). Si falta, `reglas.py` sale con error y `./tools/video.sh <slug>` no renderiza (con `--sin-render` sigue; con `--forzar` renderiza igual y lo avisa). Origen: no negociables #1 y #2 y la regla de ritmo de explicación técnica.
+- **Lo que nombras se explica en pantalla (⛔):** la primera vez que dices cada término clave (por defecto `CLAUDE.md`, `/init`, «ventana de contexto») tiene que haber un apoyo visual a pantalla completa, de 0.5 s antes a 3 s después: una captura real o un gráfico explicativo creativo y veraz (esquema, diagrama, texto animado), es decir un clip marcado `"tipo": "pantalla"` en `estudio-data.json`, una ventana de CV, o un tramo en `videos/<slug>/mostrar.json` (`{"cubiertos": [[ini_s, fin_s]], "terminos": [...]}` en segundos del video final). Si falta, `reglas.py` sale con error y `./tools/video.sh <slug>` no renderiza (con `--sin-render` sigue; con `--forzar` renderiza igual y lo avisa). Origen: no negociables #1 (reformulado) y #2 y la regla de ritmo de explicación técnica.
 - **Revisión manual de peso alto:** una idea a la vez (pausa de 0.3 a 0.5 s antes de la captura y de vuelta a cámara entre capturas) y lo mostrado sin rutas personales, claves ni datos de terceros.
 - **Etiqueta corta (peso medio, manual):** el texto sobre el contenido mostrado nombra lo que se ve; no repite los subtítulos.
 
@@ -24,7 +24,7 @@ Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **man
 - **Ritmo de habla:** palabras por minuto de cada clip. No hay un rango aprobado todavía: cuando Juan Pablo lo defina, pasa a regla con umbral.
 
 ## Reglas que revisa una persona
-Cara y contenido alternan a pantalla completa sin PiP · solo contenido real · nunca cortar una frase a la mitad · se mantiene el audio original · universidad, logo y profesores ocultos · el gancho se lee grande y claro · subtítulos de una o dos palabras en caja oscura (**posible regla desactualizada**: se eligió el estilo sobrio tech-bold; confirmar).
+Cara y contenido alternan a pantalla completa sin PiP · evidencia real y gráficos explicativos veraces · nunca cortar una frase a la mitad · se mantiene el audio original · universidad, logo y profesores ocultos · el gancho se lee grande y claro · subtítulos de una o dos palabras en caja oscura (**posible regla desactualizada**: se eligió el estilo sobrio tech-bold; confirmar).
 
 ## Al revisar un video terminado
 `python3 tools/revisiones.py <slug> "mm:ss nota"` ubica cada comentario (clip, frase, piezas activas, área del sistema). Solo ubica; el arreglo lo decides tú, y lo corregido a mano se anota en `knowledge/correcciones.md`.

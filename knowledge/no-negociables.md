@@ -2,7 +2,7 @@
 
 Si algo de esto se rompe, el video está mal. En orden de prioridad.
 
-1. Solo contenido real. Capturas, grabaciones y screenshots reales. Nada de gráficos inventados, notas, porcentajes o diapositivas de relleno. Si falta material, pedírselo a Juan Pablo.
+1. Nada falso. Las capturas, grabaciones y screenshots que se muestran como evidencia son reales, y no se inventan datos, números, porcentajes, notas ni pantallas que finjan ser reales. Sí se permiten gráficos explicativos creativos (diagramas, esquemas, texto animado, ilustraciones) cuando sirven para explicar un concepto de forma más fácil y dinámica y dicen la verdad de lo que explican. Si falta una captura que hace falta como evidencia, pedírsela a Juan Pablo. (Cambio del 2026-12-18, decidido por Juan Pablo: antes decía «solo contenido real; nada de gráficos inventados».)
 2. Cara y contenido alternan a pantalla completa. Nada de PiP. Split screen sí se permite.
 3. Una sola versión por video. Se edita esa misma, no se crean v2 ni v3.
 4. Cortar tartamudeos y palabras repetidas con jump cuts y zooms pequeños. Nunca cortar una frase a la mitad.
