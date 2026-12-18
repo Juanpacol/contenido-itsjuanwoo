@@ -29,7 +29,7 @@ for k, g in enumerate(B.get("graficos", [])):
     if not arch: sys.exit(f"Falta el render del gráfico {g['grafico']}: corre python3 tools/render_grafico.py {slug}")
     os.makedirs(f"{R}/assets/graficos", exist_ok=True)
     shutil.copy2(f"{d}/{arch}", f"{R}/assets/graficos/{arch}")
-    z = {"pantalla": 8, "delante": 5, "detras": 4}.get(g["modo"], 4)
+    z = {"pantalla": 8, "delante": 5, "detras": 4, "encima": 60}.get(g["modo"], 4)
     GRAF_HTML.append(f'<video id="g{k}" class="clip" src="assets/graficos/{arch}" data-start="{g["a"]:.3f}" data-duration="{g["b"] - g["a"]:.3f}" data-track-index="11" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:{z}"></video>')
     if g["modo"] == "detras":
         c = next(c for c in B["clips"] if c["id"] == g["clip"])

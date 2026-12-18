@@ -1,0 +1,349 @@
+<template>
+<style>
+  #root {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .sticker {
+    position: absolute;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .pixel-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    shape-rendering: crispEdges;
+  }
+  #mascota-wrap {
+    position: absolute;
+    left: 52px;
+    top: 1184px;
+    width: 274px;
+    height: 235px;
+    transform-origin: 20% 85%;
+  }
+  #mascota {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+
+  <!-- Mascota pixel asomándose en esquina inferior izquierda (x 52..326, y 1184..1419) -->
+  <div id="mascota-wrap" class="clip" data-start="0" data-duration="3.4">
+    <img id="mascota" src="assets/mascota-mago-x4.png" alt="">
+  </div>
+
+  <!-- Destellos de varita junto a la mascota (x 318..430, y 1145..1260) -->
+  <div id="wand-spark-1" class="sticker clip wand-spark" data-start="0" data-duration="3.4" style="left:328px; top:1158px; width:56px; height:56px;">
+    <svg class="pixel-svg" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="0" width="1" height="9" fill="#e0af68"/>
+      <rect x="0" y="4" width="9" height="1" fill="#e0af68"/>
+      <rect x="3" y="3" width="3" height="3" fill="#e0af68"/>
+      <rect x="4" y="3" width="1" height="3" fill="#FFFFFF"/>
+      <rect x="3" y="4" width="3" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+  <div id="wand-spark-2" class="sticker clip wand-spark" data-start="0" data-duration="3.4" style="left:386px; top:1210px; width:36px; height:36px;">
+    <svg class="pixel-svg" viewBox="0 0 7 7" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="0" width="1" height="7" fill="#FFFFFF"/>
+      <rect x="0" y="3" width="7" height="1" fill="#FFFFFF"/>
+      <rect x="2" y="2" width="3" height="3" fill="#e0af68"/>
+      <rect x="3" y="3" width="1" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+  <div id="wand-spark-3" class="sticker clip wand-spark" data-start="0" data-duration="3.4" style="left:368px; top:1138px; width:20px; height:20px;">
+    <svg class="pixel-svg" viewBox="0 0 4 4" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="2" height="2" fill="#e0af68"/>
+    </svg>
+  </div>
+
+  <!-- Signos de pregunta '?' pixelados rojos #E11D2E (SVG pixel art, sin texto) -->
+  <!-- Q1: arriba izquierda grande -->
+  <div id="q-1" class="sticker clip q-mark" data-start="0" data-duration="3.4" style="left:82px; top:225px; width:126px; height:180px;">
+    <svg class="pixel-svg" viewBox="0 0 7 10" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="0" width="5" height="2" fill="#E11D2E"/>
+      <rect x="0" y="1" width="2" height="2" fill="#E11D2E"/>
+      <rect x="5" y="1" width="2" height="3" fill="#E11D2E"/>
+      <rect x="3" y="4" width="3" height="2" fill="#E11D2E"/>
+      <rect x="2" y="5" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="8" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="0" width="2" height="1" fill="#FF5A67"/>
+    </svg>
+  </div>
+
+  <!-- Q2: arriba derecha mediano -->
+  <div id="q-2" class="sticker clip q-mark" data-start="0" data-duration="3.4" style="left:860px; top:275px; width:105px; height:150px;">
+    <svg class="pixel-svg" viewBox="0 0 7 10" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="0" width="5" height="2" fill="#E11D2E"/>
+      <rect x="0" y="1" width="2" height="2" fill="#E11D2E"/>
+      <rect x="5" y="1" width="2" height="3" fill="#E11D2E"/>
+      <rect x="3" y="4" width="3" height="2" fill="#E11D2E"/>
+      <rect x="2" y="5" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="8" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="0" width="2" height="1" fill="#FF5A67"/>
+    </svg>
+  </div>
+
+  <!-- Q3: superior centro-izquierda pequeño -->
+  <div id="q-3" class="sticker clip q-mark" data-start="0" data-duration="3.4" style="left:335px; top:510px; width:77px; height:110px;">
+    <svg class="pixel-svg" viewBox="0 0 7 10" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="0" width="5" height="2" fill="#E11D2E"/>
+      <rect x="0" y="1" width="2" height="2" fill="#E11D2E"/>
+      <rect x="5" y="1" width="2" height="3" fill="#E11D2E"/>
+      <rect x="3" y="4" width="3" height="2" fill="#E11D2E"/>
+      <rect x="2" y="5" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="8" width="2" height="2" fill="#E11D2E"/>
+    </svg>
+  </div>
+
+  <!-- Q4: abajo derecha grande -->
+  <div id="q-4" class="sticker clip q-mark" data-start="0" data-duration="3.4" style="left:825px; top:1195px; width:133px; height:190px;">
+    <svg class="pixel-svg" viewBox="0 0 7 10" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="0" width="5" height="2" fill="#E11D2E"/>
+      <rect x="0" y="1" width="2" height="2" fill="#E11D2E"/>
+      <rect x="5" y="1" width="2" height="3" fill="#E11D2E"/>
+      <rect x="3" y="4" width="3" height="2" fill="#E11D2E"/>
+      <rect x="2" y="5" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="8" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="0" width="2" height="1" fill="#FF5A67"/>
+    </svg>
+  </div>
+
+  <!-- Q5: lateral derecho superior pequeño (fuera de x 200-880) -->
+  <div id="q-5" class="sticker clip q-mark" data-start="0" data-duration="3.4" style="left:938px; top:610px; width:70px; height:100px;">
+    <svg class="pixel-svg" viewBox="0 0 7 10" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="0" width="5" height="2" fill="#E11D2E"/>
+      <rect x="0" y="1" width="2" height="2" fill="#E11D2E"/>
+      <rect x="5" y="1" width="2" height="3" fill="#E11D2E"/>
+      <rect x="3" y="4" width="3" height="2" fill="#E11D2E"/>
+      <rect x="2" y="5" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="8" width="2" height="2" fill="#E11D2E"/>
+    </svg>
+  </div>
+
+  <!-- Q6: lateral izquierdo medio-bajo pequeño (x 58..128, fuera de x 200-880) -->
+  <div id="q-6" class="sticker clip q-mark" data-start="0" data-duration="3.4" style="left:58px; top:630px; width:70px; height:100px;">
+    <svg class="pixel-svg" viewBox="0 0 7 10" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="0" width="5" height="2" fill="#E11D2E"/>
+      <rect x="0" y="1" width="2" height="2" fill="#E11D2E"/>
+      <rect x="5" y="1" width="2" height="3" fill="#E11D2E"/>
+      <rect x="3" y="4" width="3" height="2" fill="#E11D2E"/>
+      <rect x="2" y="5" width="2" height="2" fill="#E11D2E"/>
+      <rect x="2" y="8" width="2" height="2" fill="#E11D2E"/>
+    </svg>
+  </div>
+
+  <!-- Estrellas pixeladas de 4 puntas de distintos tamaños -->
+  <!-- S1: arriba centro-derecha blanca grande -->
+  <div id="star-1" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:585px; top:210px; width:88px; height:88px;">
+    <svg class="pixel-svg" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="0" width="1" height="11" fill="#FFFFFF"/>
+      <rect x="0" y="5" width="11" height="1" fill="#FFFFFF"/>
+      <rect x="4" y="2" width="3" height="7" fill="#FFFFFF"/>
+      <rect x="2" y="4" width="7" height="3" fill="#FFFFFF"/>
+      <rect x="3" y="3" width="5" height="5" fill="#FFFFFF"/>
+      <rect x="4" y="4" width="3" height="3" fill="#e0af68"/>
+    </svg>
+  </div>
+
+  <!-- S2: arriba izquierda azul mediana -->
+  <div id="star-2" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:270px; top:295px; width:64px; height:64px;">
+    <svg class="pixel-svg" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="0" width="1" height="9" fill="#7aa2f7"/>
+      <rect x="0" y="4" width="9" height="1" fill="#7aa2f7"/>
+      <rect x="3" y="2" width="3" height="5" fill="#7aa2f7"/>
+      <rect x="2" y="3" width="5" height="3" fill="#7aa2f7"/>
+      <rect x="4" y="4" width="1" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- S3: arriba derecha amarilla mediana -->
+  <div id="star-3" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:725px; top:485px; width:72px; height:72px;">
+    <svg class="pixel-svg" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="0" width="1" height="9" fill="#e0af68"/>
+      <rect x="0" y="4" width="9" height="1" fill="#e0af68"/>
+      <rect x="3" y="2" width="3" height="5" fill="#e0af68"/>
+      <rect x="2" y="3" width="5" height="3" fill="#e0af68"/>
+      <rect x="4" y="4" width="1" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- S4: lateral izquierdo (x 55..119, y 885..949 — fuera de x 200..880) -->
+  <div id="star-4" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:55px; top:885px; width:64px; height:64px;">
+    <svg class="pixel-svg" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="0" width="1" height="9" fill="#FFFFFF"/>
+      <rect x="0" y="4" width="9" height="1" fill="#FFFFFF"/>
+      <rect x="3" y="2" width="3" height="5" fill="#FFFFFF"/>
+      <rect x="2" y="3" width="5" height="3" fill="#FFFFFF"/>
+      <rect x="4" y="4" width="1" height="1" fill="#7aa2f7"/>
+    </svg>
+  </div>
+
+  <!-- S5: lateral derecho (x 950..1014, y 920..984 — fuera de x 200..880) -->
+  <div id="star-5" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:950px; top:920px; width:64px; height:64px;">
+    <svg class="pixel-svg" viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="0" width="1" height="9" fill="#e0af68"/>
+      <rect x="0" y="4" width="9" height="1" fill="#e0af68"/>
+      <rect x="3" y="2" width="3" height="5" fill="#e0af68"/>
+      <rect x="2" y="3" width="5" height="3" fill="#e0af68"/>
+      <rect x="4" y="4" width="1" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- S6: abajo centro-derecha azul grande -->
+  <div id="star-6" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:560px; top:1285px; width:80px; height:80px;">
+    <svg class="pixel-svg" viewBox="0 0 11 11" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="0" width="1" height="11" fill="#7aa2f7"/>
+      <rect x="0" y="5" width="11" height="1" fill="#7aa2f7"/>
+      <rect x="4" y="2" width="3" height="7" fill="#7aa2f7"/>
+      <rect x="2" y="4" width="7" height="3" fill="#7aa2f7"/>
+      <rect x="3" y="3" width="5" height="5" fill="#7aa2f7"/>
+      <rect x="5" y="5" width="1" height="1" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- S7: abajo derecha pequeña blanca -->
+  <div id="star-7" class="sticker clip p-star" data-start="0" data-duration="3.4" style="left:705px; top:1190px; width:48px; height:48px;">
+    <svg class="pixel-svg" viewBox="0 0 7 7" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="0" width="1" height="7" fill="#FFFFFF"/>
+      <rect x="0" y="3" width="7" height="1" fill="#FFFFFF"/>
+      <rect x="2" y="2" width="3" height="3" fill="#FFFFFF"/>
+    </svg>
+  </div>
+
+  <!-- Chispas / cuadritos pixelados amarillos #e0af68 (y acentos) -->
+  <div id="px-1" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:230px; top:205px; width:22px; height:22px; background:#e0af68;"></div>
+  <div id="px-2" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:470px; top:350px; width:18px; height:18px; background:#e0af68;"></div>
+  <div id="px-3" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:790px; top:220px; width:20px; height:20px; background:#7aa2f7;"></div>
+  <div id="px-4" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:970px; top:480px; width:24px; height:24px; background:#e0af68;"></div>
+  <div id="px-5" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:115px; top:520px; width:20px; height:20px; background:#e0af68;"></div>
+  <div id="px-6" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:92px; top:1045px; width:18px; height:18px; background:#e0af68;"></div>
+  <div id="px-7" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:968px; top:1085px; width:22px; height:22px; background:#e0af68;"></div>
+  <div id="px-8" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:485px; top:1205px; width:20px; height:20px; background:#e0af68;"></div>
+  <div id="px-9" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:670px; top:1355px; width:24px; height:24px; background:#e0af68;"></div>
+  <div id="px-10" class="sticker clip p-spark" data-start="0" data-duration="3.4" style="left:985px; top:1340px; width:18px; height:18px; background:#FFFFFF;"></div>
+
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // 1) ENTRADA (0.0 - 0.9s): pops escalonados y mascota asomándose
+  tl.fromTo("#mascota-wrap",
+    { opacity: 0, x: -45, y: 40, rotation: -8, scale: 0.78 },
+    { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, duration: 0.48, ease: "back.out(1.9)" },
+    0.04
+  );
+
+  // Destellos de varita aparecen justo al terminar de asomarse la mascota
+  tl.fromTo(".wand-spark",
+    { opacity: 0, scale: 0 },
+    { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)", stagger: 0.08 },
+    0.34
+  );
+
+  // Signos de pregunta '?' rojos con pop escalonado y ángulos ligeros deterministas
+  const qConfig = [
+    { id: "#q-1", rot: -10, t: 0.08, dy: -10 },
+    { id: "#q-2", rot: 12,  t: 0.18, dy: 9 },
+    { id: "#q-3", rot: -7,  t: 0.28, dy: -8 },
+    { id: "#q-4", rot: 9,   t: 0.36, dy: -11 },
+    { id: "#q-5", rot: 14,  t: 0.44, dy: 8 },
+    { id: "#q-6", rot: -12, t: 0.50, dy: -9 }
+  ];
+  qConfig.forEach(q => {
+    tl.fromTo(q.id,
+      { opacity: 0, scale: 0, rotation: q.rot - 14 },
+      { opacity: 1, scale: 1, rotation: q.rot, duration: 0.36, ease: "back.out(2.2)" },
+      q.t
+    );
+  });
+
+  // Estrellas pixeladas de 4 puntas con pop escalonado
+  const starConfig = [
+    { id: "#star-1", t: 0.12, dy: -10, rot: 8 },
+    { id: "#star-2", t: 0.22, dy: 8,   rot: -10 },
+    { id: "#star-3", t: 0.32, dy: -9,  rot: 10 },
+    { id: "#star-4", t: 0.40, dy: 9,   rot: -8 },
+    { id: "#star-5", t: 0.46, dy: -8,  rot: 12 },
+    { id: "#star-6", t: 0.54, dy: -10, rot: -9 },
+    { id: "#star-7", t: 0.60, dy: 7,   rot: 8 }
+  ];
+  starConfig.forEach(s => {
+    tl.fromTo(s.id,
+      { opacity: 0, scale: 0, rotation: -20 },
+      { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "back.out(2.4)" },
+      s.t
+    );
+  });
+
+  // Chispas / cuadritos pixelados
+  tl.fromTo(".p-spark",
+    { opacity: 0, scale: 0 },
+    { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2.5)", stagger: 0.045 },
+    0.20
+  );
+
+  // 2) FLOTADO SUAVE (0.9 - 2.8s): determinista, sin repeat:-1
+  tl.to("#mascota-wrap",
+    { y: -10, rotation: 2.5, duration: 0.92, yoyo: true, repeat: 1, ease: "sine.inOut" },
+    0.90
+  );
+
+  // Parpadeo / pulso suave en destellos de varita
+  tl.to("#wand-spark-1",
+    { scale: 1.18, rotation: 12, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" },
+    0.92
+  );
+  tl.to("#wand-spark-2",
+    { scale: 0.72, opacity: 0.65, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" },
+    1.05
+  );
+  tl.to("#wand-spark-3",
+    { y: -8, opacity: 0.55, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut" },
+    0.98
+  );
+
+  qConfig.forEach((q, idx) => {
+    tl.to(q.id,
+      { y: q.dy, rotation: q.rot + (idx % 2 === 0 ? 5 : -5), duration: 0.92, yoyo: true, repeat: 1, ease: "sine.inOut" },
+      0.90 + idx * 0.02
+    );
+  });
+
+  starConfig.forEach((s, idx) => {
+    tl.to(s.id,
+      { y: s.dy, rotation: s.rot, scale: 1.08, duration: 0.90, yoyo: true, repeat: 1, ease: "sine.inOut" },
+      0.92 + idx * 0.02
+    );
+  });
+
+  const sparkOffsets = [-8, 7, -6, 8, -7, 6, -8, 7, -6, 8];
+  for (let i = 1; i <= 10; i++) {
+    tl.to("#px-" + i,
+      { y: sparkOffsets[i - 1], opacity: 0.65, duration: 0.88, yoyo: true, repeat: 1, ease: "sine.inOut" },
+      0.94 + (i % 4) * 0.03
+    );
+  }
+
+  // 3) SALIDA (2.8 - 3.4s): desvanecido rápido y encogimiento suave
+  tl.to("#mascota-wrap",
+    { opacity: 0, y: 26, scale: 0.88, duration: 0.48, ease: "power2.in" },
+    2.86
+  );
+  tl.to(".q-mark, .p-star, .wand-spark, .p-spark",
+    { opacity: 0, scale: 0.6, duration: 0.42, ease: "power2.in", stagger: 0.012 },
+    2.80
+  );
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
