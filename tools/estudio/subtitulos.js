@@ -1,6 +1,9 @@
 // ---------- subtítulos ----------
 const STOP=new Set("si tus para es un una más y en te voy a lo que de la el los las con por del al tu mi me se le nos cuales cual tienes tiene tengo tener puedes puede puedo como cuando donde entonces también tambien esto esta este eso esa ese pues muy mucho mucha ya hay son ser está estás".split(" "));
 const clean=s=>s.replace(/[^\wáéíóúñü]/gi,"");
+// Para la palabra de las pantallas: quita solo la puntuación de los bordes y conserva los puntos internos (CLAUDE.md, package.json).
+const cleanCC=s=>s.replace(/^[^\wáéíóúñü]+|[^\wáéíóúñü]+$/gi,"");
+const fmtCC=s=>s.split(" ").map(w=>/\.|^[A-ZÁÉÍÓÚÑ]{2,}$/.test(w)?w:w.toLowerCase()).join(" ");
 function keyW(g){let b=g[0];for(const w of g)if(!STOP.has(clean(w[2]).toLowerCase())&&clean(w[2]).length>clean(b[2]).length)b=w;return b}
 const BASE={pop:"font-family:'Archivo Black','Arial Black',sans-serif;text-transform:uppercase",clean:"font:700 26px system-ui,sans-serif;text-transform:none",bold:"font-family:'Arial Black',sans-serif;font-weight:900;text-transform:uppercase",impacto:"font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.02em"};
 function capHTML(gi,t){const s=st.sub,n=s=="caption-kinetic-slam"||s=="cine"?1:s=="actual"?2:s=="entorno"?4:s=="minimal"?6:s=="tech-bold"?3:s=="una-palabra"||s=="palabra-color"||s=="palabra-gigante"?1:3;const i0=Math.floor(gi/n)*n;const g=WORDS.slice(i0,Math.min(i0+n,CWI)).filter(w=>clipAt(w[0])==clipAt(WORDS[gi][0]));const kw=keyW(g);const act=WORDS[gi];

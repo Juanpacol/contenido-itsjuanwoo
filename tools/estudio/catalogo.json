@@ -784,7 +784,7 @@
        "dur",
        "Cuánto dura",
        0.4,
-       2.5,
+       4.5,
        0.05,
        " s"
       ],
@@ -825,6 +825,15 @@
      "presets": {
       "titulo": "Estilos",
       "items": [
+      {
+       "n": "Inter 800, legible (estilo de la serie)",
+       "v": {
+        "cfont": "inter",
+        "fondo": "#0B0B0B",
+        "letra": "#FFFFFF",
+        "tam": 34
+       }
+      },
        {
         "n": "Manuscrita azul (thelondonfounder)",
         "v": {
