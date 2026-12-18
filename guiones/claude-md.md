@@ -1,6 +1,6 @@
 # Video 1 de la serie "Claude Code": qué es un CLAUDE.md
 
-Estado: narrativo aprobado en lo directo (sin analogías); faltan los dos puntos pendientes. El técnico es solo un borrador; no se afina hasta que apruebe el narrativo.
+Estado: grabado; el guion narrativo refleja las 9 tomas. El técnico es solo un borrador; no se afina hasta que apruebe el narrativo.
 
 Mensaje en una frase: después de verlo, la persona sabe qué es un CLAUDE.md, para qué sirve (instrucciones escritas que Claude lee al empezar cada sesión) y que debe crear el suyo.
 
@@ -21,27 +21,35 @@ Otros puntos a confirmar:
 Una sola pregunta que el video responde (3 s): "¿Por qué a Claude se le olvida todo lo que le dices?"
 Alternativa verificable en la documentación oficial: "Claude no se olvida de ti. Empieza cada sesión de cero."
 
-## Guion narrativo (directo, sin analogías ni humor; versión elegida por Juan Pablo)
-**1. Gancho (4 s)**
-¿Por qué a Claude se le olvida todo lo que le dices?
+## Guion narrativo (versión grabada por Juan Pablo, 9 tomas, unos 118 s)
+**1. Gancho (toma 01)**
+¿Alguna vez te has puesto a pensar por qué a Claude se le olvida todo lo que le dices?
 
-**2. Respuesta (12 s)**
-Cada vez que abres Claude, no sabe quién eres ni qué estabas haciendo. Empieza cada sesión de cero. Y si la conversación se alarga mucho, también se le empiezan a perder cosas. (Técnico, una línea: eso es la ventana de contexto.)
+**2. Presentación de la serie (toma 02)**
+Vamos a comenzar esta serie hablando de uno de los temas más básicos e importantes que tenemos que conocer de Claude Code. En este caso son los archivos CLAUDE.md. ¿Qué responden a esta pregunta?
 
-**3. Siguiente pregunta (6 s)**
-Entonces, ¿cómo le explicas cómo quieres que trabaje sin repetírselo todos los días?
+**3. Problema (toma 03)**
+Cada vez que abres una sesión nueva de Claude, no sabe ni quién eres ni qué estás haciendo. Y cuando comienzas a preguntarle muchas cosas, el historial se llena y Claude tiende a olvidar cosas que ya le habías preguntado. Eso se llama ventana de contexto.
 
-**4. Qué es (10 s)**
-Con un archivo que se llama CLAUDE.md. Es un archivo de texto que dejas en tu proyecto, donde le escribes cómo quieres que actúe.
+**4. Siguiente pregunta (toma 04)**
+Entonces, ¿cómo le explicas a Claude lo que quieres que haga sin que se lo tengas que decir todos los días?
 
-**5. Cómo funciona (10 s)**
-Claude lo lee solo, al empezar cada sesión. Así, aunque arranque de cero, ya sabe qué hacer. (Para ingenieros: puede estar por proyecto o para todos tus proyectos.)
+**5. Qué es (toma 05)**
+Esto lo logras con un archivo CLAUDE.md, que es un archivo de texto que haces en tu proyecto y le escribes cómo quieres que actúe.
 
-**6. Qué va dentro (9 s)**
-Cómo se llama tu proyecto, cómo quieres que escriba el código y qué cosas nunca debe hacer. Ese tipo de cosas.
+**6. Cómo funciona (toma 06)**
+Claude lee este archivo al comenzar la sesión; no importa que no hayas tenido ninguna conversación anterior. Lo puedes configurar a nivel de proyecto o, si tienes varios proyectos, aplicar la misma convención a todos.
 
-**7. Cierre (8 s)**
-Crea el tuyo hoy. Si no sabes por dónde empezar, escribe /init y Claude te arma uno.
+**7. Qué va dentro (toma 07)**
+Tres cosas: de qué va el proyecto, qué quieres implementar y qué cosas no debe hacer por ninguna razón. Es un archivo no determinista: en algunos puntos no se va a cumplir al 100 %. Eso lo vemos en otro episodio.
+
+**8. /init (toma 08)**
+Si no sabes cómo crearlo, usa /init en tu sesión de Claude Code: resume lo que ya trabajaste y arma un CLAUDE.md condensado con la información necesaria del proyecto.
+
+**9. Cierre con loop (toma 09)**
+Crea el tuyo hoy. Si no, mañana Claude vuelve a empezar de cero.
+
+(Texto limpiado del dictado; los nombres mal transcritos «Cloud» y «.indy/.end» se corrigen a Claude y CLAUDE.md. El «Cloud, Cloud» repetido se corta en el Estudio.)
 
 Pendiente por confirmar: si queda la línea "Claude no recuerda. Lee." (se quitó por sonar a eslogan) y si "se le empiezan a perder cosas" suena a él. Los bloques 3, 5 (alcance) y 7 (/init) no los dijo él.
 
