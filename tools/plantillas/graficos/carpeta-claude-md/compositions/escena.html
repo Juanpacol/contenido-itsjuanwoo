@@ -1,0 +1,194 @@
+<template>
+<style>
+  #root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: transparent;
+  }
+  #zona-segura {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 592px;
+    overflow: hidden;
+  }
+  #grupo {
+    position: absolute;
+    left: 240px;
+    top: 222px;
+    width: 600px;
+    height: 348px;
+    transform-origin: 50% 62%;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.92)) drop-shadow(0 0 3px rgba(255, 255, 255, 0.95));
+  }
+  #dibujo {
+    width: 600px;
+    height: 348px;
+    display: block;
+    shape-rendering: crispEdges;
+    image-rendering: pixelated;
+  }
+  .titulo-hoja {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-weight: 800;
+    font-size: 6.2px;
+    fill: #0B0B0B;
+    letter-spacing: 0.02em;
+    shape-rendering: geometricPrecision;
+  }
+  .linea-texto {
+    transform-box: fill-box;
+    transform-origin: left center;
+  }
+  .chispa, #destello {
+    transform-box: fill-box;
+    transform-origin: center center;
+  }
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="zona-segura" class="clip" data-start="0" data-duration="3.6">
+    <div id="grupo">
+      <svg id="dibujo" viewBox="0 0 100 58" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <defs>
+          <!-- Recorte para que la hoja salga desde dentro de la carpeta -->
+          <clipPath id="clip-hoja">
+            <rect x="20" y="0" width="60" height="44" />
+          </clipPath>
+        </defs>
+
+        <!-- 1. Parte trasera de la carpeta y pestaña (contorno #0B0B0B de 1 unidad = 6 px) -->
+        <g id="carpeta-atras">
+          <!-- Contorno pestaña y espalda -->
+          <rect x="17" y="20" width="23" height="1" fill="#0B0B0B" />
+          <rect x="16" y="21" width="1" height="4" fill="#0B0B0B" />
+          <rect x="40" y="21" width="1" height="3" fill="#0B0B0B" />
+          <rect x="41" y="24" width="43" height="1" fill="#0B0B0B" />
+          <rect x="15" y="25" width="1" height="29" fill="#0B0B0B" />
+          <rect x="84" y="25" width="1" height="29" fill="#0B0B0B" />
+          <rect x="16" y="54" width="68" height="1" fill="#0B0B0B" />
+
+          <!-- Relleno pestaña oscura #c9923f -->
+          <rect x="17" y="21" width="23" height="4" fill="#c9923f" />
+          <!-- Detalle claro en pestaña -->
+          <rect x="18" y="22" width="18" height="1" fill="#e0af68" />
+
+          <!-- Relleno espalda carpeta #c9923f y sombra interior #a8782f -->
+          <rect x="16" y="25" width="68" height="29" fill="#c9923f" />
+          <rect x="18" y="27" width="64" height="25" fill="#a8782f" />
+        </g>
+
+        <!-- 2. Hoja del archivo CLAUDE.md (sale desde dentro) -->
+        <g clip-path="url(#clip-hoja)">
+          <g id="hoja-inner">
+            <!-- Contorno 6 px (#0B0B0B) -->
+            <rect x="24" y="6" width="52" height="1" fill="#0B0B0B" />
+            <rect x="23" y="7" width="1" height="36" fill="#0B0B0B" />
+            <rect x="76" y="7" width="1" height="36" fill="#0B0B0B" />
+            <rect x="24" y="43" width="52" height="1" fill="#0B0B0B" />
+
+            <!-- Papel crema #fdf3d8 -->
+            <rect x="24" y="7" width="52" height="36" fill="#fdf3d8" />
+            <!-- Sombra sutil derecha de la hoja -->
+            <rect x="74" y="8" width="2" height="35" fill="#efe0ba" />
+            <!-- Línea divisoria bajo el encabezado -->
+            <rect x="28" y="15" width="44" height="1" fill="#d9c698" />
+
+            <!-- Encabezado CLAUDE.md -->
+            <text x="50" y="13.2" text-anchor="middle" class="titulo-hoja">CLAUDE.md</text>
+
+            <!-- 3 líneas de texto en #0B0B0B -->
+            <rect class="linea-texto" x="28" y="17" width="40" height="2" fill="#0B0B0B" />
+            <rect class="linea-texto" x="28" y="20" width="33" height="2" fill="#0B0B0B" />
+            <rect class="linea-texto" x="28" y="23" width="25" height="2" fill="#0B0B0B" />
+          </g>
+        </g>
+
+        <!-- 3. Bolsillo frontal de la carpeta (manila #e0af68, contorno 6 px #0B0B0B) -->
+        <g id="carpeta-frente">
+          <!-- Contorno exterior 1 unidad = 6 px -->
+          <rect x="16" y="28" width="68" height="1" fill="#0B0B0B" />
+          <rect x="15" y="29" width="1" height="25" fill="#0B0B0B" />
+          <rect x="84" y="29" width="1" height="25" fill="#0B0B0B" />
+          <rect x="16" y="54" width="68" height="1" fill="#0B0B0B" />
+
+          <!-- Relleno manila principal #e0af68 -->
+          <rect x="16" y="29" width="68" height="25" fill="#e0af68" />
+          <!-- Borde superior iluminado -->
+          <rect x="16" y="29" width="68" height="2" fill="#ecc485" />
+          <!-- Sombras pixel art #c9923f y #a8782f -->
+          <rect x="16" y="51" width="68" height="2" fill="#c9923f" />
+          <rect x="16" y="53" width="68" height="1" fill="#a8782f" />
+          <rect x="82" y="31" width="2" height="22" fill="#c9923f" />
+          <rect x="16" y="31" width="1" height="20" fill="#c9923f" />
+          <!-- Pliegue horizontal sutil de carpeta -->
+          <rect x="20" y="35" width="60" height="1" fill="#c9923f" />
+        </g>
+
+        <!-- 4. Dos chispas amarillas #ffe14d -->
+        <g id="chispa-1" class="chispa">
+          <!-- Contorno #0B0B0B -->
+          <rect x="10" y="9" width="1" height="5" fill="#0B0B0B" />
+          <rect x="8" y="11" width="5" height="1" fill="#0B0B0B" />
+          <rect x="9" y="10" width="3" height="3" fill="#0B0B0B" />
+          <!-- Relleno #ffe14d -->
+          <rect x="10" y="10" width="1" height="3" fill="#ffe14d" />
+          <rect x="9" y="11" width="3" height="1" fill="#ffe14d" />
+        </g>
+
+        <g id="chispa-2" class="chispa">
+          <!-- Contorno #0B0B0B -->
+          <rect x="88" y="14" width="1" height="5" fill="#0B0B0B" />
+          <rect x="86" y="16" width="5" height="1" fill="#0B0B0B" />
+          <rect x="87" y="15" width="3" height="3" fill="#0B0B0B" />
+          <!-- Relleno #ffe14d -->
+          <rect x="88" y="15" width="1" height="3" fill="#ffe14d" />
+          <rect x="87" y="16" width="3" height="1" fill="#ffe14d" />
+        </g>
+
+        <!-- 5. Un destello blanco -->
+        <g id="destello">
+          <rect x="79" y="4" width="1" height="5" fill="#FFFFFF" />
+          <rect x="77" y="6" width="5" height="1" fill="#FFFFFF" />
+          <rect x="78" y="5" width="3" height="3" fill="#FFFFFF" />
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // Estado inicial determinista
+  gsap.set("#grupo", { opacity: 0, y: -42, scale: 0.6 });
+  gsap.set("#hoja-inner", { y: 24 });
+  gsap.set(".linea-texto", { scaleX: 0 });
+  gsap.set(".chispa", { opacity: 0, scale: 0.2 });
+  gsap.set("#destello", { opacity: 0, scale: 0.2 });
+
+  // 0.0 - 0.5 s: la carpeta cae/aparece con pop (back.out) y pequeño rebote
+  tl.to("#grupo", { opacity: 1, y: 4, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 0)
+    .to("#grupo", { y: 0, duration: 0.14, ease: "sine.out" }, 0.36);
+
+  // 0.5 - 1.1 s: la hoja CLAUDE.md sube desde la carpeta y se detiene asomando ~55%
+  tl.to("#hoja-inner", { y: 0, duration: 0.6, ease: "back.out(1.25)" }, 0.5)
+    .to("#chispa-1", { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, 0.92)
+    .to("#chispa-2", { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, 1.0)
+    .to("#destello", { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 1.04);
+
+  // 1.1 - 3.0 s: flotado muy leve (±6 px) y las 3 líneas aparecen como escritas
+  tl.to("#grupo", { y: -6, duration: 0.62, ease: "sine.inOut" }, 1.1)
+    .to("#grupo", { y: 6, duration: 0.64, ease: "sine.inOut" }, 1.72)
+    .to("#grupo", { y: 0, duration: 0.64, ease: "sine.inOut" }, 2.36)
+    .to(".linea-texto", { scaleX: 1, duration: 0.36, stagger: 0.22, ease: "power2.out" }, 1.24)
+    .to(".chispa", { opacity: 0.72, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.5)
+    .to("#destello", { opacity: 0.65, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.85);
+
+  // 3.0 - 3.6 s: salida con desvanecido rápido
+  tl.to("#grupo", { opacity: 0, y: -12, scale: 0.95, duration: 0.48, ease: "power2.in" }, 3.0);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>

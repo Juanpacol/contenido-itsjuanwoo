@@ -1,7 +1,7 @@
 {
  "id": "ventana-contexto-tokyo",
- "nombre": "Ventana de contexto (pantalla completa, Tokyo Night)",
+ "nombre": "Ventana de contexto con preguntas y olvido (pantalla completa, Tokyo Night)",
  "modo": "pantalla",
- "duracion": 7.4,
+ "duracion": 10.4,
  "formato": "mp4"
 }
