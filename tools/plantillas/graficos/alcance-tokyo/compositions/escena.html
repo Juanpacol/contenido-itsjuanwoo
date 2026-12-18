@@ -1,0 +1,848 @@
+<template>
+<style>
+  * { box-sizing: border-box; }
+
+  #root {
+    position: absolute;
+    inset: 0;
+    background-color: #16161e;
+    background-image:
+      radial-gradient(#292e42 2px, transparent 2px),
+      linear-gradient(180deg, #16161e 0%, #1a1b26 52%, #16161e 100%);
+    background-size: 28px 28px, 100% 100%;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #c0caf5;
+    overflow: hidden;
+  }
+
+  /* Resplandor ambiental azul suave detrás de la ventana */
+  #bg-glow {
+    position: absolute;
+    left: 50%;
+    top: 900px;
+    width: 920px;
+    height: 1120px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(122, 162, 247, 0.16) 0%, rgba(125, 207, 255, 0.06) 42%, transparent 72%);
+    pointer-events: none;
+  }
+
+  /* Pastillas superiores — tipografía EXACTA de la serie, tema Tokyo Night */
+  .tag-pill {
+    position: absolute;
+    left: 50%;
+    top: 225px;
+    transform: translateX(-50%);
+    padding: 10px 30px;
+    border-radius: 999px;
+    background: #16161e;
+    border: 2px solid #7aa2f7;
+    color: #c0caf5;
+    white-space: nowrap;
+    text-align: center;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(122, 162, 247, 0.22);
+    opacity: 0;
+    z-index: 10;
+  }
+
+  /* Ventana principal Tokyo Night (y=315 a y=1560, ancho 960) */
+  #ventana {
+    position: absolute;
+    left: 60px;
+    top: 315px;
+    width: 960px;
+    height: 1245px;
+    border-radius: 26px;
+    background: #1a1b26;
+    border: 2px solid #292e42;
+    box-shadow:
+      0 30px 90px rgba(0, 0, 0, 0.72),
+      0 0 64px rgba(122, 162, 247, 0.18),
+      inset 0 1px 0 rgba(192, 202, 245, 0.06);
+    overflow: hidden;
+    transform-origin: center center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Barra de título */
+  #win-bar {
+    height: 62px;
+    flex-shrink: 0;
+    background: #16161e;
+    border-bottom: 1.5px solid #292e42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0 28px;
+  }
+  .dots {
+    position: absolute;
+    left: 28px;
+    display: flex;
+    gap: 11px;
+  }
+  .dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+  .dot.r { background: #f7768e; }
+  .dot.y { background: #e0af68; }
+  .dot.g { background: #9ece6a; }
+  #win-title {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    color: #c0caf5;
+    letter-spacing: 0.02em;
+  }
+  #win-title span {
+    color: #828bb8;
+    font-weight: 500;
+  }
+
+  /* Cuerpo de la ventana: posicionamiento exacto para SVG y transición */
+  #win-body {
+    position: relative;
+    flex: 1;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    overflow: hidden;
+  }
+
+  /* Mascota + globos + etiqueta EJEMPLO en cabecera interna */
+  #mascota-actor {
+    position: absolute;
+    left: 60px;
+    top: 32px;
+    width: 124px;
+    height: 106px;
+    transform-origin: 50% 92%;
+    z-index: 6;
+  }
+  #mascota {
+    width: 124px;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+  #mascota-blink {
+    position: absolute;
+    left: 29px;
+    top: 59px;
+    width: 9px;
+    height: 10px;
+    background: #f27348;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Chispas pixeladas amarillas (#e0af68) */
+  .wand-spark {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 7;
+  }
+  #spark-1 { left: 164px; top: 44px; width: 22px; height: 22px; }
+  #spark-2 { left: 184px; top: 58px; width: 16px; height: 16px; }
+  #spark-3 { left: 172px; top: 74px; width: 14px; height: 14px; }
+
+  /* Globos de diálogo pixelados en español */
+  .speech-bubble {
+    position: absolute;
+    left: 212px;
+    top: 52px;
+    padding: 10px 20px;
+    background: #16161e;
+    border: 2px solid #7dcfff;
+    border-radius: 6px;
+    color: #c0caf5;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 4px 4px 0 rgba(122, 162, 247, 0.35);
+    opacity: 0;
+    transform-origin: left center;
+    z-index: 6;
+  }
+  .speech-bubble::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 10px solid #7dcfff;
+  }
+  .speech-bubble.done {
+    border-color: #9ece6a;
+    color: #9ece6a;
+    box-shadow: 4px 4px 0 rgba(158, 206, 106, 0.3);
+  }
+  .speech-bubble.done::before {
+    border-right-color: #9ece6a;
+  }
+
+  /* Etiqueta EJEMPLO */
+  #badge-ejemplo {
+    position: absolute;
+    right: 52px;
+    top: 56px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e0af68;
+    background: rgba(224, 175, 104, 0.14);
+    border: 1.5px solid rgba(224, 175, 104, 0.5);
+    padding: 6px 14px;
+    border-radius: 8px;
+    z-index: 6;
+  }
+
+  /* =========================================================
+     ESCENA 1: Carpeta grande mi-proyecto/ con su CLAUDE.md
+     ========================================================= */
+  #s1-folder {
+    position: absolute;
+    left: 78px;
+    top: 185px;
+    width: 800px;
+    height: 615px;
+    background: #16161e;
+    border: 2px solid #7aa2f7;
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 36px rgba(122, 162, 247, 0.16);
+    overflow: hidden;
+    transform-origin: center center;
+    z-index: 4;
+  }
+  .folder-bar {
+    background: #1f2335;
+    border-bottom: 1.5px solid #292e42;
+    padding: 18px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .folder-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .folder-icon {
+    width: 30px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .folder-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7aa2f7;
+  }
+  .folder-sub {
+    font-size: 18px;
+    font-weight: 500;
+    color: #828bb8;
+  }
+
+  #s1-body {
+    padding: 24px 28px;
+  }
+  .s1-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    color: #9aa5ce;
+    padding: 8px 14px;
+    margin-bottom: 6px;
+  }
+  .s1-branch {
+    color: #828bb8;
+  }
+
+  /* Tarjeta destacada CLAUDE.md dentro de mi-proyecto/ */
+  #s1-claude-card {
+    margin-top: 16px;
+    background: rgba(125, 207, 255, 0.08);
+    border: 2px solid #7dcfff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 0 28px rgba(125, 207, 255, 0.16);
+    position: relative;
+    overflow: hidden;
+  }
+  #s1-claude-flash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(125, 207, 255, 0.35), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .claude-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .claude-file-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #7dcfff;
+  }
+  .cyan-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #7dcfff;
+    box-shadow: 0 0 10px #7dcfff;
+  }
+  .check-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #9ece6a;
+    background: rgba(158, 206, 106, 0.12);
+    border: 1.5px solid rgba(158, 206, 106, 0.5);
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .s1-md-line {
+    font-size: 21px;
+    line-height: 1.6;
+    color: #c0caf5;
+  }
+  .s1-md-h { color: #bb9af7; font-weight: 700; }
+  .s1-md-b { color: #7dcfff; font-weight: 700; }
+
+  #s1-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    top: 842px;
+    font-size: 23px;
+    font-weight: 600;
+    color: #828bb8;
+    background: #16161e;
+    border: 1.5px solid #292e42;
+    padding: 12px 26px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  /* =========================================================
+     ESCENA 2: ~/.claude/ arriba -> líneas cian -> 3 proyectos
+     ========================================================= */
+  #global-folder {
+    position: absolute;
+    left: 148px;
+    top: 172px;
+    width: 660px;
+    height: 236px;
+    background: #16161e;
+    border: 2px solid #7aa2f7;
+    border-radius: 20px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 34px rgba(122, 162, 247, 0.2);
+    overflow: hidden;
+    opacity: 0;
+    z-index: 4;
+  }
+  #global-folder .folder-bar {
+    padding: 14px 22px;
+  }
+  #global-folder .folder-name {
+    font-size: 26px;
+    color: #7dcfff;
+  }
+  #global-body {
+    padding: 18px 22px;
+  }
+  #global-claude-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(125, 207, 255, 0.11);
+    border: 2px solid #7dcfff;
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 0 24px rgba(125, 207, 255, 0.16);
+  }
+  #global-claude-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #7dcfff;
+  }
+  #global-claude-desc {
+    font-size: 18px;
+    font-weight: 600;
+    color: #9aa5ce;
+  }
+
+  /* Líneas animadas SVG (trazo cian #7dcfff que se dibuja, con punta) */
+  #fan-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 956px;
+    height: 1139px;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .fan-path {
+    fill: none;
+    stroke: #7dcfff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(125, 207, 255, 0.75));
+  }
+  .fan-head {
+    fill: #7dcfff;
+    opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(125, 207, 255, 0.85));
+  }
+
+  /* Tres carpetas de proyecto alineadas abajo */
+  .proj-card {
+    position: absolute;
+    top: 615px;
+    width: 266px;
+    height: 288px;
+    background: #16161e;
+    border: 2px solid #292e42;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+  }
+  #proj-1 { left: 52px; }
+  #proj-2 { left: 345px; }
+  #proj-3 { left: 638px; }
+
+  .proj-head {
+    background: #1f2335;
+    border-bottom: 1.5px solid #292e42;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .proj-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #7aa2f7;
+  }
+  .proj-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .proj-files {
+    font-size: 17px;
+    color: #828bb8;
+    line-height: 1.65;
+  }
+  .proj-recv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(158, 206, 106, 0.11);
+    border: 1.5px solid #9ece6a;
+    border-radius: 11px;
+    padding: 11px 12px;
+    opacity: 0;
+    transform-origin: center center;
+  }
+  .proj-recv-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #c0caf5;
+  }
+  .proj-check {
+    font-size: 22px;
+    font-weight: 800;
+    color: #9ece6a;
+    line-height: 1;
+  }
+
+  /* Etiqueta pequeña: 'se suman, no se reemplazan' en #828bb8 */
+  #sum-note {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    top: 938px;
+    font-size: 23px;
+    font-weight: 600;
+    color: #828bb8;
+    background: #16161e;
+    border: 1.5px solid #292e42;
+    padding: 12px 26px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    z-index: 5;
+  }
+
+  /* Barra inferior decorativa de la ventana */
+  #win-footer {
+    height: 44px;
+    flex-shrink: 0;
+    background: #16161e;
+    border-top: 1.5px solid #292e42;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 16px;
+    color: #828bb8;
+  }
+  #footer-mode {
+    color: #7aa2f7;
+    font-weight: 700;
+  }
+</style>
+
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="bg-glow"></div>
+
+  <!-- Pastillas superiores EXACTAS -->
+  <div id="tag-1" class="tag-pill clip" data-start="0" data-duration="7.2">A NIVEL DE PROYECTO</div>
+  <div id="tag-2" class="tag-pill clip" data-start="0" data-duration="7.2">EN TODOS TUS PROYECTOS</div>
+
+  <!-- Ventana Tokyo Night -->
+  <div id="ventana" class="clip" data-start="0" data-duration="7.2">
+    <div id="win-bar">
+      <div class="dots">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+      </div>
+      <div id="win-title">CLAUDE.md <span>— alcance</span></div>
+    </div>
+
+    <div id="win-body">
+      <!-- Mascota pixel con sombrero -->
+      <div id="mascota-actor">
+        <img id="mascota" src="assets/mascota-mago-x4.png" alt="">
+        <div id="mascota-blink"></div>
+      </div>
+
+      <!-- Chispas pixeladas amarillas (#e0af68) -->
+      <svg id="spark-1" class="wand-spark" viewBox="0 0 7 7" shape-rendering="crispEdges">
+        <rect x="3" y="0" width="1" height="7" fill="#e0af68"/>
+        <rect x="0" y="3" width="7" height="1" fill="#e0af68"/>
+        <rect x="3" y="3" width="1" height="1" fill="#fff7d6"/>
+      </svg>
+      <svg id="spark-2" class="wand-spark" viewBox="0 0 5 5" shape-rendering="crispEdges">
+        <rect x="2" y="0" width="1" height="5" fill="#e0af68"/>
+        <rect x="0" y="2" width="5" height="1" fill="#e0af68"/>
+      </svg>
+      <svg id="spark-3" class="wand-spark" viewBox="0 0 3 3" shape-rendering="crispEdges">
+        <rect x="1" y="0" width="1" height="3" fill="#e0af68"/>
+        <rect x="0" y="1" width="3" height="1" fill="#e0af68"/>
+      </svg>
+
+      <!-- Globos pixelados -->
+      <div id="bubble-1" class="speech-bubble">¡lo leo!</div>
+      <div id="bubble-2" class="speech-bubble done">¡para todos!</div>
+
+      <!-- Etiqueta EJEMPLO -->
+      <div id="badge-ejemplo" data-layout-ignore>EJEMPLO</div>
+
+      <!-- ESCENA 1: Carpeta mi-proyecto/ -->
+      <div id="s1-folder">
+        <div class="folder-bar">
+          <div class="folder-title-wrap">
+            <svg class="folder-icon" viewBox="0 0 30 24" fill="none">
+              <path d="M2 5C2 3.34 3.34 2 5 2H11.5L14 5H25C26.66 5 28 6.34 28 8V19C28 20.66 26.66 22 25 22H5C3.34 22 2 20.66 2 19V5Z" fill="#7aa2f7"/>
+            </svg>
+            <div class="folder-name">mi-proyecto/</div>
+          </div>
+          <div class="folder-sub">carpeta del proyecto</div>
+        </div>
+        <div id="s1-body">
+          <div class="s1-tree-row"><span class="s1-branch">├──</span><span>src/</span></div>
+          <div class="s1-tree-row"><span class="s1-branch">├──</span><span>package.json</span></div>
+          <div class="s1-tree-row"><span class="s1-branch">├──</span><span>tests/</span></div>
+
+          <div id="s1-claude-card">
+            <div id="s1-claude-flash"></div>
+            <div class="claude-card-head">
+              <div class="claude-file-label">
+                <span class="cyan-dot"></span>
+                <span>CLAUDE.md</span>
+              </div>
+              <div class="check-pill">✓ activo aquí</div>
+            </div>
+            <div class="s1-md-line s1-md-h"># Convenciones</div>
+            <div class="s1-md-line"><span class="s1-md-b">- </span>TypeScript estricto</div>
+            <div class="s1-md-line"><span class="s1-md-b">- </span>Commits en español</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1-caption">aplica a este proyecto</div>
+
+      <!-- ESCENA 2: ~/.claude/ arriba -->
+      <div id="global-folder">
+        <div class="folder-bar">
+          <div class="folder-title-wrap">
+            <svg class="folder-icon" viewBox="0 0 30 24" fill="none">
+              <path d="M2 5C2 3.34 3.34 2 5 2H11.5L14 5H25C26.66 5 28 6.34 28 8V19C28 20.66 26.66 22 25 22H5C3.34 22 2 20.66 2 19V5Z" fill="#7dcfff"/>
+            </svg>
+            <div class="folder-name">~/.claude/</div>
+          </div>
+          <div class="folder-sub">nivel de usuario</div>
+        </div>
+        <div id="global-body">
+          <div id="global-claude-row">
+            <div id="global-claude-name">
+              <span class="cyan-dot"></span>
+              <span>CLAUDE.md</span>
+            </div>
+            <div id="global-claude-desc">convenciones globales</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Líneas animadas cian con puntas hacia las 3 carpetas -->
+      <svg id="fan-svg" viewBox="0 0 956 1139">
+        <path id="fan-1" class="fan-path" d="M 478 408 C 478 515, 185 495, 185 596" />
+        <polygon id="head-1" class="fan-head" points="185,608 176,593 194,593" />
+
+        <path id="fan-2" class="fan-path" d="M 478 408 L 478 596" />
+        <polygon id="head-2" class="fan-head" points="478,608 469,593 487,593" />
+
+        <path id="fan-3" class="fan-path" d="M 478 408 C 478 515, 771 495, 771 596" />
+        <polygon id="head-3" class="fan-head" points="771,608 762,593 780,593" />
+      </svg>
+
+      <!-- Tres carpetas de proyecto alineadas abajo -->
+      <div id="proj-1" class="proj-card">
+        <div class="proj-head">
+          <svg class="folder-icon" viewBox="0 0 30 24" fill="none">
+            <path d="M2 5C2 3.34 3.34 2 5 2H11.5L14 5H25C26.66 5 28 6.34 28 8V19C28 20.66 26.66 22 25 22H5C3.34 22 2 20.66 2 19V5Z" fill="#7aa2f7"/>
+          </svg>
+          <div class="proj-name">tienda/</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-files">
+            <div>├── src/</div>
+            <div>└── package.json</div>
+          </div>
+          <div id="recv-1" class="proj-recv">
+            <span class="proj-recv-name">CLAUDE.md</span>
+            <span class="proj-check">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="proj-2" class="proj-card">
+        <div class="proj-head">
+          <svg class="folder-icon" viewBox="0 0 30 24" fill="none">
+            <path d="M2 5C2 3.34 3.34 2 5 2H11.5L14 5H25C26.66 5 28 6.34 28 8V19C28 20.66 26.66 22 25 22H5C3.34 22 2 20.66 2 19V5Z" fill="#7aa2f7"/>
+          </svg>
+          <div class="proj-name">blog/</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-files">
+            <div>├── posts/</div>
+            <div>└── config.json</div>
+          </div>
+          <div id="recv-2" class="proj-recv">
+            <span class="proj-recv-name">CLAUDE.md</span>
+            <span class="proj-check">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="proj-3" class="proj-card">
+        <div class="proj-head">
+          <svg class="folder-icon" viewBox="0 0 30 24" fill="none">
+            <path d="M2 5C2 3.34 3.34 2 5 2H11.5L14 5H25C26.66 5 28 6.34 28 8V19C28 20.66 26.66 22 25 22H5C3.34 22 2 20.66 2 19V5Z" fill="#7aa2f7"/>
+          </svg>
+          <div class="proj-name">app/</div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-files">
+            <div>├── lib/</div>
+            <div>└── tests/</div>
+          </div>
+          <div id="recv-3" class="proj-recv">
+            <span class="proj-recv-name">CLAUDE.md</span>
+            <span class="proj-check">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etiqueta pequeña en #828bb8 -->
+      <div id="sum-note">se suman, no se reemplazan</div>
+    </div>
+
+    <div id="win-footer">
+      <span id="footer-mode">NORMAL · CLAUDE.md</span>
+      <span>UTF-8 · Markdown</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // Inicializar trazos SVG deterministas para las 3 flechas cian
+  const fanIds = ["fan-1", "fan-2", "fan-3"];
+  fanIds.forEach((id) => {
+    const p = document.getElementById(id);
+    const len = p.getTotalLength();
+    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 });
+  });
+
+  // =========================================================
+  // ESCENA 1 (0.0 – 2.6 s): A NIVEL DE PROYECTO
+  // =========================================================
+  tl.fromTo("#ventana",
+      { opacity: 0, y: 45, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0)
+    .fromTo("#tag-1",
+      { opacity: 0, y: -14 },
+      { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.06)
+    .fromTo("#mascota-actor",
+      { opacity: 0, y: -48, scaleX: 0.92, scaleY: 1.1 },
+      { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.46, ease: "bounce.out" }, 0.14)
+    .fromTo("#s1-folder",
+      { opacity: 0, y: 24, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out" }, 0.18)
+    .fromTo("#bubble-1",
+      { opacity: 0, scale: 0.75, x: -8 },
+      { opacity: 1, scale: 1, x: 0, duration: 0.26, ease: "back.out(1.8)" }, 0.42)
+    .fromTo("#s1-caption",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.50);
+
+  // Destello suave sobre CLAUDE.md + chispas amarillas en Escena 1
+  tl.fromTo("#s1-claude-flash",
+      { opacity: 0.9, x: -320 },
+      { opacity: 0, x: 760, duration: 0.65, ease: "power2.out" }, 1.05)
+    .fromTo("#spark-1", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1.15, x: 14, y: -10, duration: 0.18, ease: "power2.out" }, 1.10)
+    .to("#spark-1", { opacity: 0, scale: 0.5, x: 26, y: -18, duration: 0.2 }, 1.28)
+    .fromTo("#spark-2", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 20, y: 4, duration: 0.18, ease: "power2.out" }, 1.18)
+    .to("#spark-2", { opacity: 0, scale: 0.4, x: 34, y: 10, duration: 0.18 }, 1.36)
+    .fromTo("#spark-3", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 16, y: 14, duration: 0.16, ease: "power2.out" }, 1.24)
+    .to("#spark-3", { opacity: 0, scale: 0.4, x: 28, y: 24, duration: 0.18 }, 1.40);
+
+  // Parpadeos deterministas de la mascota
+  [1.75, 4.60, 6.20].forEach((bt) => {
+    tl.set("#mascota-blink", { opacity: 1 }, bt)
+      .set("#mascota-blink", { opacity: 0 }, bt + 0.12);
+  });
+
+  // =========================================================
+  // TRANSICIÓN SUAVE (2.50 – 3.20 s)
+  // La carpeta de la escena 1 se encoge y se coloca como una de las tres
+  // =========================================================
+  tl.to("#tag-1", { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, 2.52)
+    .to("#bubble-1", { opacity: 0, scale: 0.8, duration: 0.18, ease: "power2.in" }, 2.50)
+    .to("#s1-caption", { opacity: 0, y: 10, duration: 0.2, ease: "power2.in" }, 2.52)
+    // Encoger y desplazar mi-proyecto/ exactamente hacia la posición de #proj-1 (tienda/)
+    .to("#s1-folder", {
+      x: -293,
+      y: 265,
+      scale: 0.34,
+      opacity: 0,
+      duration: 0.56,
+      ease: "power2.inOut"
+    }, 2.58);
+
+  // =========================================================
+  // ESCENA 2 (2.8 – 7.2 s): EN TODOS TUS PROYECTOS
+  // =========================================================
+  tl.fromTo("#tag-2",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 2.76)
+    .fromTo("#global-folder",
+      { opacity: 0, y: -22, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "power3.out" }, 2.86)
+    // #proj-1 aparece justo donde aterriza #s1-folder
+    .fromTo("#proj-1",
+      { opacity: 0, scale: 0.94 },
+      { opacity: 1, scale: 1, duration: 0.30, ease: "power2.out" }, 2.94)
+    .fromTo("#proj-2",
+      { opacity: 0, y: 20, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out" }, 3.06)
+    .fromTo("#proj-3",
+      { opacity: 0, y: 20, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out" }, 3.18);
+
+  // Líneas animadas cian (#7dcfff) que se dibujan desde ~/.claude/ hacia las 3 carpetas
+  const lineStarts = [3.40, 3.62, 3.84];
+  const headIds = ["#head-1", "#head-2", "#head-3"];
+  const recvIds = ["#recv-1", "#recv-2", "#recv-3"];
+  const projIds = ["#proj-1", "#proj-2", "#proj-3"];
+
+  fanIds.forEach((fid, idx) => {
+    const t0 = lineStarts[idx];
+    const pSel = "#" + fid;
+    tl.set(pSel, { opacity: 1 }, t0)
+      .to(pSel, { strokeDashoffset: 0, duration: 0.52, ease: "power2.inOut" }, t0)
+      .fromTo(headIds[idx],
+        { opacity: 0, scale: 0.4, transformOrigin: "center center" },
+        { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, t0 + 0.46)
+      // Cada carpeta recibe CLAUDE.md con ✓ verde
+      .fromTo(recvIds[idx],
+        { opacity: 0, scale: 0.82, y: -8 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(1.8)" }, t0 + 0.52)
+      .to(projIds[idx],
+        { borderColor: "#7aa2f7", duration: 0.25, ease: "power2.out" }, t0 + 0.52);
+  });
+
+  // Mascota celebra con globo '¡para todos!' + etiqueta 'se suman, no se reemplazan'
+  tl.fromTo("#bubble-2",
+      { opacity: 0, scale: 0.72, x: -8 },
+      { opacity: 1, scale: 1, x: 0, duration: 0.26, ease: "back.out(2)" }, 4.58)
+    .to("#mascota-actor", { y: -16, scaleY: 1.06, scaleX: 0.95, duration: 0.15, ease: "power2.out" }, 4.56)
+    .to("#mascota-actor", { y: 0, scaleY: 1, scaleX: 1, duration: 0.18, ease: "bounce.out" }, 4.71)
+    .fromTo("#sum-note",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 4.72);
+
+  // Chispas finales sutiles sobre la mascota
+  tl.fromTo("#spark-1", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1.15, x: 14, y: -10, duration: 0.18, ease: "power2.out", immediateRender: false }, 4.62)
+    .to("#spark-1", { opacity: 0, scale: 0.5, x: 26, y: -18, duration: 0.2 }, 4.80)
+    .fromTo("#spark-2", { opacity: 0, scale: 0.4, x: 0, y: 0 }, { opacity: 1, scale: 1, x: 20, y: 4, duration: 0.18, ease: "power2.out", immediateRender: false }, 4.70)
+    .to("#spark-2", { opacity: 0, scale: 0.4, x: 34, y: 10, duration: 0.18 }, 4.88);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>

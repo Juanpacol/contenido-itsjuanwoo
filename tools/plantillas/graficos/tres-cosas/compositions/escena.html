@@ -1,0 +1,286 @@
+<template>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  #root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  #zona-segura {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 591px;
+    overflow: hidden;
+  }
+  #contenedor {
+    position: absolute;
+    left: 170px;
+    top: 226px;
+    width: 740px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #cabecera {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 20px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    background: rgba(11, 11, 11, 0.84);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    color: #e0af68;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1;
+    transform-origin: left center;
+  }
+  .punto-cabecera {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: #e0af68;
+    flex-shrink: 0;
+  }
+  #lista {
+    width: 740px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .fila {
+    width: 740px;
+    height: 84px;
+    padding: 0 22px;
+    border-radius: 18px;
+    background: rgba(11, 11, 11, 0.84);
+    border: 2px solid rgba(255, 255, 255, 0.26);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transform-origin: left center;
+  }
+  .fila-roja {
+    border-color: rgba(225, 29, 46, 0.55);
+  }
+  .insignia {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .insignia-amarilla {
+    background: #e0af68;
+    color: #0B0B0B;
+  }
+  .insignia-roja {
+    background: #E11D2E;
+    color: #FFFFFF;
+  }
+  .icono-pixel {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: block;
+    shape-rendering: crispEdges;
+    image-rendering: pixelated;
+  }
+  .texto-fila {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    line-height: 1;
+    white-space: nowrap;
+  }
+</style>
+<div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+  <div id="zona-segura" class="clip" data-start="0" data-duration="8">
+    <div id="contenedor">
+      <div id="cabecera">
+        <span class="punto-cabecera"></span>
+        <span>3 COSAS</span>
+      </div>
+
+      <div id="lista">
+        <!-- Fila 1: DE QUÉ VA (icono pixel: documento/lupa) -->
+        <div id="fila-1" class="fila">
+          <div class="insignia insignia-amarilla">1</div>
+          <svg class="icono-pixel" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <!-- Contorno documento -->
+            <rect x="2" y="1" width="8" height="1" fill="#0B0B0B"/>
+            <rect x="1" y="2" width="1" height="12" fill="#0B0B0B"/>
+            <rect x="2" y="14" width="9" height="1" fill="#0B0B0B"/>
+            <rect x="10" y="2" width="1" height="2" fill="#0B0B0B"/>
+            <rect x="11" y="3" width="1" height="11" fill="#0B0B0B"/>
+            <!-- Papel crema -->
+            <rect x="2" y="2" width="8" height="12" fill="#fdf3d8"/>
+            <rect x="10" y="4" width="1" height="10" fill="#efe0ba"/>
+            <!-- Esquina doblada -->
+            <rect x="9" y="2" width="1" height="2" fill="#e0af68"/>
+            <rect x="10" y="3" width="1" height="1" fill="#c9923f"/>
+            <!-- Líneas de texto -->
+            <rect x="4" y="4" width="4" height="1" fill="#0B0B0B"/>
+            <rect x="4" y="6" width="5" height="1" fill="#0B0B0B"/>
+            <rect x="4" y="8" width="3" height="1" fill="#0B0B0B"/>
+            <!-- Lupa pixel superpuesta abajo-derecha -->
+            <rect x="9" y="8" width="4" height="1" fill="#0B0B0B"/>
+            <rect x="8" y="9" width="1" height="3" fill="#0B0B0B"/>
+            <rect x="13" y="9" width="1" height="3" fill="#0B0B0B"/>
+            <rect x="9" y="12" width="4" height="1" fill="#0B0B0B"/>
+            <rect x="9" y="9" width="4" height="3" fill="#e0af68"/>
+            <rect x="10" y="10" width="2" height="1" fill="#fdf3d8"/>
+            <!-- Mango de la lupa -->
+            <rect x="13" y="12" width="2" height="2" fill="#0B0B0B"/>
+            <rect x="14" y="13" width="2" height="2" fill="#0B0B0B"/>
+            <rect x="13" y="13" width="1" height="1" fill="#c9923f"/>
+            <rect x="14" y="14" width="1" height="1" fill="#e0af68"/>
+          </svg>
+          <span class="texto-fila">DE QUÉ VA</span>
+        </div>
+
+        <!-- Fila 2: QUÉ IMPLEMENTAR (icono pixel: chispa/cohete) -->
+        <div id="fila-2" class="fila">
+          <div class="insignia insignia-amarilla">2</div>
+          <svg class="icono-pixel" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <!-- Cohete pixel apuntando arriba-derecha -->
+            <!-- Punta y cuerpo contorno -->
+            <rect x="11" y="1" width="3" height="1" fill="#0B0B0B"/>
+            <rect x="9" y="2" width="2" height="1" fill="#0B0B0B"/>
+            <rect x="14" y="2" width="1" height="3" fill="#0B0B0B"/>
+            <rect x="7" y="3" width="2" height="1" fill="#0B0B0B"/>
+            <rect x="13" y="5" width="1" height="2" fill="#0B0B0B"/>
+            <rect x="5" y="4" width="2" height="1" fill="#0B0B0B"/>
+            <rect x="12" y="7" width="1" height="2" fill="#0B0B0B"/>
+            <rect x="4" y="5" width="1" height="2" fill="#0B0B0B"/>
+            <rect x="10" y="9" width="2" height="1" fill="#0B0B0B"/>
+            <rect x="6" y="10" width="4" height="1" fill="#0B0B0B"/>
+            <!-- Cuerpo crema/blanco -->
+            <rect x="11" y="2" width="3" height="3" fill="#e0af68"/>
+            <rect x="9" y="3" width="4" height="3" fill="#fdf3d8"/>
+            <rect x="7" y="4" width="5" height="4" fill="#fdf3d8"/>
+            <rect x="5" y="5" width="6" height="5" fill="#fdf3d8"/>
+            <!-- Ventana -->
+            <rect x="9" y="5" width="2" height="2" fill="#0B0B0B"/>
+            <rect x="9" y="5" width="1" height="1" fill="#ffe14d"/>
+            <!-- Aletas -->
+            <rect x="3" y="6" width="2" height="2" fill="#e0af68"/>
+            <rect x="8" y="11" width="2" height="2" fill="#e0af68"/>
+            <!-- Llama/chispa -->
+            <rect x="3" y="10" width="3" height="3" fill="#ffe14d"/>
+            <rect x="2" y="12" width="2" height="2" fill="#e0af68"/>
+            <rect x="4" y="11" width="1" height="1" fill="#FFFFFF"/>
+          </svg>
+          <span class="texto-fila">QUÉ IMPLEMENTAR</span>
+        </div>
+
+        <!-- Fila 3: QUÉ NO HACER (icono pixel: prohibido en rojo #E11D2E) -->
+        <div id="fila-3" class="fila fila-roja">
+          <div class="insignia insignia-roja">3</div>
+          <svg class="icono-pixel" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <!-- Anillo rojo #E11D2E -->
+            <rect x="5" y="1" width="6" height="2" fill="#E11D2E"/>
+            <rect x="3" y="2" width="2" height="2" fill="#E11D2E"/>
+            <rect x="11" y="2" width="2" height="2" fill="#E11D2E"/>
+            <rect x="2" y="3" width="2" height="2" fill="#E11D2E"/>
+            <rect x="12" y="3" width="2" height="2" fill="#E11D2E"/>
+            <rect x="1" y="5" width="2" height="6" fill="#E11D2E"/>
+            <rect x="13" y="5" width="2" height="6" fill="#E11D2E"/>
+            <rect x="2" y="11" width="2" height="2" fill="#E11D2E"/>
+            <rect x="12" y="11" width="2" height="2" fill="#E11D2E"/>
+            <rect x="3" y="12" width="2" height="2" fill="#E11D2E"/>
+            <rect x="11" y="12" width="2" height="2" fill="#E11D2E"/>
+            <rect x="5" y="13" width="6" height="2" fill="#E11D2E"/>
+            <!-- Barra diagonal de prohibido -->
+            <rect x="4" y="4" width="2" height="2" fill="#E11D2E"/>
+            <rect x="5" y="5" width="2" height="2" fill="#E11D2E"/>
+            <rect x="6" y="6" width="2" height="2" fill="#E11D2E"/>
+            <rect x="7" y="7" width="2" height="2" fill="#E11D2E"/>
+            <rect x="8" y="8" width="2" height="2" fill="#E11D2E"/>
+            <rect x="9" y="9" width="2" height="2" fill="#E11D2E"/>
+            <rect x="10" y="10" width="2" height="2" fill="#E11D2E"/>
+          </svg>
+          <span class="texto-fila">QUÉ NO HACER</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+
+  // Estado inicial determinista
+  gsap.set("#cabecera", { opacity: 0, x: -36, scale: 0.88 });
+  gsap.set("#fila-1", { opacity: 0, x: -72, scale: 0.92 });
+  gsap.set("#fila-2", { opacity: 0, x: -72, scale: 0.92 });
+  gsap.set("#fila-3", { opacity: 0, x: -72, scale: 0.92 });
+
+  // 0.0 - 0.5 s: cabecera '3 COSAS'
+  tl.to("#cabecera", {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    duration: 0.42,
+    ease: "back.out(1.7)"
+  }, 0.0);
+
+  // 1.6 s: fila 1 'DE QUÉ VA'
+  tl.to("#fila-1", {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    duration: 0.42,
+    ease: "back.out(1.6)"
+  }, 1.6);
+
+  // 3.4 s: fila 2 'QUÉ IMPLEMENTAR'
+  tl.to("#fila-2", {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    duration: 0.42,
+    ease: "back.out(1.6)"
+  }, 3.4);
+
+  // 5.3 s: fila 3 'QUÉ NO HACER'
+  tl.to("#fila-3", {
+    opacity: 1,
+    x: 0,
+    scale: 1,
+    duration: 0.42,
+    ease: "back.out(1.6)"
+  }, 5.3);
+
+  // 7.4 - 8.0 s: salida con desvanecido
+  tl.to("#contenedor", {
+    opacity: 0,
+    y: -10,
+    duration: 0.55,
+    ease: "power2.in"
+  }, 7.4);
+
+  window.__timelines["escena"] = tl;
+</script>
+</template>
