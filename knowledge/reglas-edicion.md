@@ -14,6 +14,11 @@ Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **man
 - **Texto gancho:** el título de gancho existe, tiene texto y un estilo elegido (no-negociables.md).
 - **Zona segura de Instagram:** subtítulos y títulos entre el 9 % y el 74 % del alto del cuadro y sin encimarse. Es el mismo cálculo del aviso "fuera de zona" del Estudio.
 
+## Reglas de peso alto (bloquean el render)
+- **Lo que nombras se muestra en pantalla (⛔):** la primera vez que dices cada término clave (por defecto `CLAUDE.md`, `/init`, «ventana de contexto») tiene que haber contenido real en pantalla completa, de 0.5 s antes a 3 s después: un clip marcado `"tipo": "pantalla"` en `estudio-data.json`, una ventana de CV, o un tramo en `videos/<slug>/mostrar.json` (`{"cubiertos": [[ini_s, fin_s]], "terminos": [...]}` en segundos del video final). Si falta, `reglas.py` sale con error y `./tools/video.sh <slug>` no renderiza (con `--sin-render` sigue; con `--forzar` renderiza igual y lo avisa). Origen: no negociables #1 y #2 y la regla de ritmo de explicación técnica.
+- **Revisión manual de peso alto:** una idea a la vez (pausa de 0.3 a 0.5 s antes de la captura y de vuelta a cámara entre capturas) y lo mostrado sin rutas personales, claves ni datos de terceros.
+- **Etiqueta corta (peso medio, manual):** el texto sobre el contenido mostrado nombra lo que se ve; no repite los subtítulos.
+
 ## Reglas que solo informan
 - **Cadencia de cortes:** objetivo de uno cada 1 a 2 s en tomas de cara. No es fallo, porque los clips de pantalla del CV no se cortan así.
 - **Ritmo de habla:** palabras por minuto de cada clip. No hay un rango aprobado todavía: cuando Juan Pablo lo defina, pasa a regla con umbral.

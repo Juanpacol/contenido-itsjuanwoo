@@ -99,6 +99,23 @@ def main():
     if abs(capY - titleY * S) < z["separacion_px"]: av.append("títulos y subtítulos muy cerca: se pueden encimar")
     out.append(("zona-segura", estado(not av), f"subtítulos en y={subY}px, títulos en y={titleY}px" + (": " + "; ".join(av) if av else ""), []))
 
+    # lo que nombras se muestra (peso alto): la primera vez que dices cada término clave debe haber contenido real en pantalla
+    u = reg["mostrar-lo-que-nombras"]["umbral"]
+    fm = os.path.join(V, "mostrar.json"); mj = json.load(open(fm)) if os.path.exists(fm) else {}
+    terminos = mj.get("terminos", u["terminos"]); cub = [tuple(x) for x in mj.get("cubiertos", [])]
+    cub += [(c["start"], c["start"] + c["dur"]) for c in clips if c.get("tipo") in ("pantalla", "cv", "recurso")]
+    fb0 = os.path.join(V, "render", "bake.json")
+    if os.path.exists(fb0): cub += [(w["a"], w["b"]) for w in json.load(open(fb0)).get("cvw", [])]
+    tk = [(w[0], norm(w[2])) for w in P if norm(w[2])]; falta, vistos = [], []
+    for term in terminos:
+        seq = [norm(x) for x in re.split(r"[\s]+", term) if norm(x)]
+        for k in range(len(tk) - len(seq) + 1):
+            if [t for _, t in tk[k:k + len(seq)]] == seq:
+                t0 = tk[k][0]; vistos.append(term)
+                if not any(a - 0 <= t0 + u["antes_s"] and t0 - u["despues_s"] <= b and a <= t0 + u["despues_s"] for a, b in cub): falta.append(f"{t0:.1f}s «{term}» sin contenido en pantalla")
+                break
+    out.append(("mostrar-lo-que-nombras", estado(not falta), f"{len(vistos)} términos nombrados, {len(falta)} sin contenido real en pantalla", falta))
+
     # cadencia de cortes (info)
     det = []
     for c in clips:
@@ -128,8 +145,9 @@ def main():
         print(json.dumps([{"id": i, "estado": e, "detalle": d, "casos": c} for i, e, d, c in out] + ([{"id": "notas-guardadas", "estado": "manual", "detalle": f"{len(aplican)} nota(s) con alcance aplican a este video", "casos": lineas_notas}] if aplican else []), ensure_ascii=False, indent=1)); return
     print(f"Reglas de edición — {slug} (solo lectura)\n")
     if sin_seleccion: print("(este video aún no tiene selección guardada: se usan los valores por defecto del Estudio)\n")
+    bloquea = [i for i, e, d, c in out if e == "AVISO" and reg[i].get("peso") == "alto"]
     for i, e, d, c in out:
-        print(f"[{e:6}] {reg[i]['nombre']}\n         {d}")
+        print(f"[{e:6}] {'⛔ ' if reg[i].get('peso') == 'alto' else ''}{reg[i]['nombre']}\n         {d}")
         for x in c: print("           ·", x)
     man = [r for r in reg.values() if r["tipo"] == "manual"]
     print("\nPara revisar tú (no se pueden comprobar con datos):")
@@ -138,6 +156,7 @@ def main():
         print("\nNotas tuyas que aplican a este video (guardadas con revisiones.py):")
         for l in lineas_notas: print(" ☐", l)
     print("\nSi algo se corrige a mano, anótalo en knowledge/correcciones.md.")
+    if bloquea: print("\n⛔ Regla de peso alto sin cumplir: " + ", ".join(bloquea) + ". video.sh no renderiza hasta resolverla (o usa --forzar)."); sys.exit(1)
 
 if __name__ == "__main__":
     main()

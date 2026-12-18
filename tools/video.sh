@@ -1,6 +1,6 @@
 #!/bin/sh
 # Un solo comando para sacar un video del Estudio a MP4.
-# Uso: ./tools/video.sh <slug> [--sin-render] [-o nombre.mp4]
+# Uso: ./tools/video.sh <slug> [--sin-render] [--forzar] [-o nombre.mp4]
 #   1. Cortes: solo si cortes.json o los datos cambiaron (y realinea subtítulos con WhisperX si está).
 #   2. Sincroniza clips cortados, proxies del Estudio y clips del render.
 #   3. Hornea el Estudio sin abrir ventana (Chrome sin interfaz) con la selección guardada.
@@ -9,12 +9,13 @@
 # La selección que se hornea es videos/<slug>/estudio-seleccion.json (la que guarda el Estudio).
 set -e
 cd "$(dirname "$0")/.."
-slug="$1"; [ -n "$slug" ] || { echo "Uso: ./tools/video.sh <slug> [--sin-render] [-o nombre.mp4]"; exit 2; }
+slug="$1"; [ -n "$slug" ] || { echo "Uso: ./tools/video.sh <slug> [--sin-render] [--forzar] [-o nombre.mp4]"; exit 2; }
 shift
 SIN_RENDER=0; OUT=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --sin-render) SIN_RENDER=1 ;;
+    --forzar) FORZAR=1 ;;
     -o) shift; OUT="$1" ;;
     *) echo "Opción desconocida: $1"; exit 2 ;;
   esac
@@ -69,6 +70,10 @@ echo "hyperframes check: $CHK"
 case "$CHK" in *" 0 error(s)"*|"0 error(s)"*) ;; *) echo "hyperframes check encontró errores. Corre: cd $B/render && npx hyperframes check"; exit 1 ;; esac
 
 [ "$SIN_RENDER" = 1 ] && { echo "Listo sin render (--sin-render)."; exit 0; }
+if ! python3 tools/calidad/reglas.py "$slug" >/tmp/reglas_$slug.txt 2>&1; then
+  grep -B1 -A4 "AVISO" /tmp/reglas_$slug.txt | grep -A5 "⛔" | head -12
+  [ "$FORZAR" = 1 ] && echo "Sigo por --forzar." || { echo "No se renderiza: regla de peso alto sin cumplir (python3 tools/calidad/reglas.py $slug). Resuélvela o usa --forzar."; exit 1; }
+fi
 
 echo "== 5/5 Render"
 marca render
