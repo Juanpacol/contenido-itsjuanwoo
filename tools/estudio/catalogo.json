@@ -114,7 +114,15 @@
  "piezas": {
   "sub": [
    {
+    "id": "ninguno",
+    "nombre": "Ninguno",
+    "desc": "Apaga esta categoría",
+    "sin_miniatura": "no dibuja nada"
+   },
+   {
     "id": "palabra-pastilla",
+    "param_color_texto": "pptexto",
+    "calibracion": {"alto_px":80,"palabras":3,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Pastilla de color",
     "desc": "La palabra dentro de una caja de color con letra blanca; cambia el color a tu gusto (en el reel salen rojo, azul, rosa y morado). (de @sam.john.creates)",
     "extra": 1,
@@ -191,6 +199,8 @@
    },
    {
     "id": "palabra-gigante",
+    "param_color_texto": "gcolor",
+    "calibracion": {"alto_px":121,"palabras":1,"mayusculas":false,"color_texto":"#E11D2E"},
     "nombre": "Palabra gigante con sombra",
     "desc": "Una sola palabra a la vez, enorme, en sans negra con sombra suave, un poco a la izquierda o a la derecha de forma alterna; sale sobre tu cámara al decirla. (de @sam.john.creates)",
     "extra": 1,
@@ -229,6 +239,8 @@
    },
    {
     "id": "palabra-color",
+    "param_color_texto": "color",
+    "calibracion": {"alto_px":72,"palabras":1,"mayusculas":false,"color_texto":"#E11D2E"},
     "nombre": "Una palabra en bloque de color",
     "desc": "Solo la palabra que dices, en sans muy gruesa y apretada, color de marca, sin sombra ni caja. (de @thelondonfounder)",
     "extra": 1,
@@ -267,102 +279,119 @@
    },
    {
     "id": "dinamico",
+    "calibracion": {"alto_px":92,"palabras":3,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Dinámico (palabra clave + entrada)",
     "desc": "Tres palabras que van apareciendo con un pop corto al decirse; la clave en serif cursiva amarilla y las cifras en amarillo grueso; la altura varía un poco entre grupos y se queda fija sobre el CV.",
     "extra": 1
    },
    {
     "id": "tech-bold",
+    "calibracion": {"alto_px":80,"palabras":3,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Tech blanco",
     "desc": "Sans blanca semi-gruesa, letras juntas, una frase corta al pecho. (de @allenvert)",
     "extra": 1
    },
    {
     "id": "una-palabra",
+    "calibracion": {"alto_px":108,"palabras":1,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Una palabra grande",
     "desc": "Una sola palabra a la vez, grande y blanca, que cambia con cada palabra dicha. (de @allenvert · camino)",
     "extra": 1
    },
    {
     "id": "minimal",
+    "calibracion": {"alto_px":71,"palabras":6,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Minimal limpio",
     "desc": "Sans pequeña, dos líneas, sin caja, solo sombra suave.",
     "extra": 1
    },
    {
     "id": "entorno",
+    "calibracion": {"alto_px":114,"palabras":4,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Entorno (sans + serif cursiva)",
     "desc": "Blanco sencillo; la palabra clave en Instrument Serif cursiva del color del entorno.",
     "extra": 1
    },
    {
     "id": "actual",
+    "calibracion": {"alto_px":80,"palabras":2,"mayusculas":true,"color_texto":"#060606"},
     "nombre": "Caja oscura + amarilla",
     "desc": "1–2 palabras en caja; clave amarilla.",
     "extra": 1
    },
    {
     "id": "caption-highlight",
+    "calibracion": {"alto_px":91,"palabras":3,"mayusculas":true,"color_texto":"#FFFFFF"},
     "nombre": "Barrido rojo TikTok",
     "desc": "Fondo rojo en la palabra activa.",
     "extra": 1
    },
    {
     "id": "caption-pill-karaoke",
+    "calibracion": {"alto_px":61,"palabras":3,"mayusculas":true,"color_texto":"#111111"},
     "nombre": "Cápsula karaoke",
     "desc": "Cápsula blanca; activa en rojo.",
     "extra": 1
    },
    {
     "id": "caption-kinetic-slam",
+    "calibracion": {"alto_px":142,"palabras":1,"mayusculas":true,"color_texto":"#DBDBDB"},
     "nombre": "Una palabra gigante",
     "desc": "Una palabra que entra alterna.",
     "extra": 0
    },
    {
     "id": "caption-editorial-emphasis",
+    "calibracion": {"alto_px":128,"palabras":3,"mayusculas":false,"color_texto":"#FFFFFF"},
     "nombre": "Editorial",
     "desc": "Clave grande en serif cursiva roja.",
     "extra": 1
    },
    {
     "id": "arco",
+    "calibracion": {"alto_px":100,"palabras":3,"mayusculas":false,"color_texto":"#FFF6C8"},
     "nombre": "Arco",
     "desc": "Minúscula pálida en arco sobre la cabeza.",
     "extra": 0
    },
    {
     "id": "cine",
+    "calibracion": {"alto_px":88,"palabras":1,"mayusculas":false,"color_texto":"#F6EAD2"},
     "nombre": "Cine",
     "desc": "Una palabra con sombra a media altura, tono cálido.",
     "extra": 0
    },
    {
     "id": "caption-clip-wipe",
+    "calibracion": {"alto_px":104,"palabras":3,"mayusculas":true,"color_texto":"#FFFFFF"},
     "nombre": "Revelado con barrido",
     "desc": "Se descubre de izquierda a derecha.",
     "extra": 0
    },
    {
     "id": "caption-gradient-fill",
+    "calibracion": {"alto_px":92,"palabras":3,"mayusculas":true,"color_texto":"#EF7C3D"},
     "nombre": "Degradado",
     "desc": "Amarillo a rojo con rebote.",
     "extra": 0
    },
    {
     "id": "caption-neon-glow",
+    "calibracion": {"alto_px":102,"palabras":3,"mayusculas":true,"color_texto":"#FCF1FF"},
     "nombre": "Neón",
     "desc": "Brillo cian y magenta.",
     "extra": 0
    },
    {
     "id": "caption-glitch-rgb",
+    "calibracion": {"alto_px":93,"palabras":3,"mayusculas":true,"color_texto":"#FFFFFF"},
     "nombre": "Glitch RGB",
     "desc": "Aberración de color.",
     "extra": 0
    },
    {
     "id": "caption-matrix-decode",
+    "calibracion": {"alto_px":97,"palabras":3,"mayusculas":true,"color_texto":"#66FF66"},
     "nombre": "Decodificación",
     "desc": "Letras que se revelan.",
     "extra": 0
@@ -392,7 +421,14 @@
   ],
   "title": [
    {
+    "id": "ninguno",
+    "nombre": "Ninguno",
+    "desc": "Apaga esta categoría",
+    "sin_miniatura": "no dibuja nada"
+   },
+   {
     "id": "crece",
+    "calibracion": {"alto_linea_px":138,"lineas":5,"centro":0.337,"entrada":"por_lineas"},
     "nombre": "Letras que crecen",
     "desc": "El título se escribe letra por letra, muy rápido (30 por segundo) y la palabra crece para llenar el ancho a cada letra. (de @sam.john.creates)",
     "extra": 1,
@@ -484,6 +520,7 @@
    },
    {
     "id": "apilado",
+    "calibracion": {"alto_linea_px":133,"lineas":6,"centro":0.343,"entrada":"por_lineas"},
     "nombre": "Gancho que se apila",
     "desc": "El gancho se escribe palabra por palabra al decirlo y se apila en bloque (sans muy gruesa, minúscula, interlineado apretado), con un clic por palabra. (de @thelondonfounder)",
     "extra": 1,
@@ -530,84 +567,98 @@
    },
    {
     "id": "paso-serif",
+    "calibracion": {"alto_linea_px":88,"lineas":3,"centro":0.257,"entrada":"de_golpe"},
     "nombre": "Paso en serif",
     "desc": "Encabezado del paso arriba (“1. Tu formato”) que se queda toda la sección; gancho blanco + cursiva amarilla. (de @allenvert)",
     "extra": 1
    },
    {
     "id": "dos-lineas",
+    "calibracion": {"alto_linea_px":112,"lineas":3,"centro":0.273,"entrada":"por_lineas"},
     "nombre": "Dos líneas: sans + serif grande",
     "desc": "Línea corta en sans blanca y la palabra clave grande en serif cursiva del color del entorno; se escribe letra por letra. (de @heigijeong · ElevenLabs)",
     "extra": 1
    },
    {
     "id": "nota",
+    "calibracion": {"alto_linea_px":96,"lineas":2,"centro":0.219,"entrada":"progresiva"},
     "nombre": "Nota escrita",
     "desc": "Texto fino en cursiva que se escribe letra por letra con cursor _.",
     "extra": 1
    },
    {
     "id": "kicker-serif",
+    "calibracion": {"alto_linea_px":115,"lineas":3,"centro":0.279,"entrada":"de_golpe"},
     "nombre": "Etiqueta espaciada + serif grande",
     "desc": "— TIP 1 — y título grande en serif cursiva del color del entorno.",
     "extra": 1
    },
    {
     "id": "actual-titulos",
+    "calibracion": {"alto_linea_px":104,"lineas":3,"centro":0.284,"entrada":"de_golpe"},
     "nombre": "Píldora roja + cursiva",
     "desc": "Etiqueta roja y título con acento en cursiva.",
     "extra": 1
    },
    {
     "id": "lt-kicker-name",
+    "calibracion": {"alto_linea_px":87,"lineas":3,"centro":0.272,"entrada":"de_golpe"},
     "nombre": "Etiqueta + título grueso",
     "desc": "Kicker rojo, título pesado y línea.",
     "extra": 1
    },
    {
     "id": "lt-accent-underline",
+    "calibracion": {"alto_linea_px":100,"lineas":3,"centro":0.274,"entrada":"de_golpe"},
     "nombre": "Subrayado de acento",
     "desc": "Sube y se dibuja una línea.",
     "extra": 1
    },
    {
     "id": "lt-bold-block",
+    "calibracion": {"alto_linea_px":87,"lineas":3,"centro":0.284,"entrada":"de_golpe"},
     "nombre": "Bloque oscuro",
     "desc": "Bloque que entra y texto que golpea.",
     "extra": 0
    },
    {
     "id": "lt-side-rule",
+    "calibracion": {"alto_linea_px":87,"lineas":3,"centro":0.274,"entrada":"de_golpe"},
     "nombre": "Barra lateral",
     "desc": "Barra vertical roja.",
     "extra": 0
    },
    {
     "id": "lt-color-block",
+    "calibracion": {"alto_linea_px":87,"lineas":3,"centro":0.285,"entrada":"de_golpe"},
     "nombre": "Bloque rojo",
     "desc": "Bloque de color con rebote.",
     "extra": 0
    },
    {
     "id": "lt-dark-card",
+    "calibracion": {"alto_linea_px":87,"lineas":3,"centro":0.289,"entrada":"de_golpe"},
     "nombre": "Tarjeta oscura",
     "desc": "Tarjeta carbón con subrayado.",
     "extra": 0
    },
    {
     "id": "hw-title",
+    "calibracion": {"alto_linea_px":145,"lineas":2,"centro":0.24,"entrada":"de_golpe"},
     "nombre": "Escrito a mano",
     "desc": "Manuscrito que se revela.",
     "extra": 0
    },
    {
     "id": "yt-prism-title",
+    "calibracion": {"alto_linea_px":87,"lineas":3,"centro":0.269,"entrada":"de_golpe"},
     "nombre": "Prisma",
     "desc": "Franjas rojo/azul.",
     "extra": 0
    },
    {
     "id": "texto-detras",
+    "calibracion": {"alto_linea_px":39,"lineas":1,"centro":0.166,"entrada":"progresiva"},
     "nombre": "Texto detrás de ti",
     "desc": "Palabra grande en cursiva gruesa gris claro con sombra: una letra nueva cada 0,1 s, la última se repite (THISSSS) y se desliza a la izquierda. Con un recorte tuyo (tools/recorte.py) pasa detrás de tu cuerpo. (de @sam.john.creates)",
     "extra": 1,
@@ -1266,6 +1317,12 @@
   ],
   "cv": [
    {
+    "id": "ninguno",
+    "nombre": "Ninguno",
+    "desc": "Apaga esta categoría",
+    "sin_miniatura": "no dibuja nada"
+   },
+   {
     "id": "difuminado-alterna",
     "nombre": "Difuminado, vuelve a cámara",
     "desc": "Tu video se difumina y el CV entra como hoja, sin zoom, unos 3 s por parte; entre una y otra vuelves a tu cámara.",
@@ -1540,6 +1597,12 @@
    }
   ],
   "cta": [
+   {
+    "id": "ninguno",
+    "nombre": "Ninguno",
+    "desc": "Apaga esta categoría",
+    "sin_miniatura": "no dibuja nada"
+   },
    {
     "id": "cta-comentario",
     "nombre": "Comentario que se escribe",

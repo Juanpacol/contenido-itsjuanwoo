@@ -149,3 +149,24 @@ El servidor escribe a disco por trozos (nunca el archivo entero en memoria), ace
 - `python3 tools/recortar_bordes.py <slug> [--aplicar]` mide el silencio del inicio y del final de cada toma en el audio y lo quita. Sin esto, cada unión suma el silencio del final de una toma más el del inicio de la siguiente y el corte se nota. Mueve al borde de la voz las palabras que Whisper ubicó antes de que se dijeran, para que el corte no las borre de los subtítulos. No toca el audio.
 - Si cambias `cortes.json` y los subtítulos no se rehacen, borra `estudio-data-cortado.json` (el firmado de cada clip lo reutiliza).
 - `.venv-whisperx/bin/python tools/alinear_original.py <slug>` ajusta con el audio los tiempos de `estudio-data.json` (útil cuando una palabra aparece lejos de donde se dice). Si WhisperX no ubica alguna palabra del clip, lo deja como estaba.
+
+## Formato de receta (v2)
+Los referentes (`recetas/index.json`) y las recetas propias (`recetas-propias.json`) usan un solo formato; `python3 tools/receta_esquema.py validar` lo comprueba y `migrar` pasa una receta v1 a v2 (rellena con los valores por defecto del Estudio lo que ella no declara). Solo lee, salvo `migrar --escribir`.
+- `esquema: 2`, `id`, `nombre`, `origen` (`"referente"` o `"propia"`) y `fuente` opcional (el link, `"video <slug>"` o `"archivo"`).
+- `piezas` trae **siempre** las 9 categorías (`sub, title, trans, face, cv, cta, tarj, stk, sfx`) y los 7 ajustes (`base, color, pal, logos, recurso, subY, titleY`). En una categoría, `null` significa **apagada**; en `face` y `sfx`, `null` y `[]` también. Los ajustes no aceptan `null`. `tlf` es opcional (si falta, al aplicar todo queda vacío).
+- Al aplicar, el Estudio traduce `null` a la pieza «ninguna» de cada categoría (`NULO` en `nucleo.js` y en `receta_esquema.py`):
+
+| categoría | `null` se guarda como |
+|---|---|
+| sub, title, cv, cta | `"ninguno"` |
+| trans | `"corte-limpio"` |
+| face, sfx | `[]` |
+| tarj | `"ninguna"` |
+| stk | `"ninguno"` |
+
+- Aplicar una receta **completa** fija también `pal`, `logos`, `subY` y `titleY` (pisa la altura ajustada a mano); los botones «Solo …» no los tocan.
+- `colores` (opcional): `{<parámetro del catálogo>: "acento"|"fondo"|"texto"|"tinta"}`; se resuelve con la paleta del video (`--kw`, `--card`, `--cardT`, `--deep`). Lo ajustado a mano (`st.tlf`) gana.
+- `tiempos` (opcional): `escini` (`gancho_inicio`, `gancho_fin` o `frase_clave` con `palabra` y `clip`, más `desfase_s`) y `momentos` (`cada_n_planos` o `frases`). Si un ancla no se encuentra, se omite y sale en los avisos de gráficos.
+- `reglas_medibles` (opcional): `ritmo_plano_s`, `pausa_max_s`, `color_unico`; `reglas.py` las informa como «info».
+- **Tipo de clip:** el selector de la pestaña Efectos («Tipo de cada clip») guarda `st.tipoClip[id]` = `cara`, `pantalla` o `b-roll`. Un clip de pantalla no recibe los efectos de cara (zoom, encogimiento, viñeta, temblor); el b-roll sí.
+- Pruebas: `python3 tools/calidad/prueba_receta.py` y `node tools/calidad/adaptacion_receta.mjs` (proyecto sintético fuera de `videos/`).

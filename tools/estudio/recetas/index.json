@@ -16,7 +16,20 @@
     "whoosh",
     "impacto"
    ],
-   "cta": "cta-visor"
+   "cta": "cta-visor",
+   "tarj": "ninguna",
+   "stk": "ninguno",
+   "base": "pop",
+   "color": "natural",
+   "pal": "hibrida",
+   "logos": "si",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "subY": 1150,
+   "titleY": 300
   },
   "reglas": [
    "Gancho en el primer segundo: una línea blanca sans y el tema en cursiva amarilla, con una aclaración pequeña entre corchetes.",
@@ -106,7 +119,11 @@
    "whoosh": "earshot/allenvert/whoosh-hoja.wav",
    "pop": "earshot/allenvert/pop-aparece.wav",
    "impacto": "earshot/allenvert/golpe-grave.wav"
-  }
+  },
+  "esquema": 2,
+  "origen": "referente",
+  "nombre": "@allenvert",
+  "fuente": "https://www.instagram.com/reel/Dgs_2S1IDz-/"
  },
  {
   "id": "allenvert-camino",
@@ -127,7 +144,19 @@
     "tarjeta"
    ],
    "cta": "cta-visor",
-   "tarj": "evidencia"
+   "tarj": "evidencia",
+   "stk": "ninguno",
+   "base": "pop",
+   "color": "natural",
+   "pal": "hibrida",
+   "logos": "si",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "subY": 1150,
+   "titleY": 300
   },
   "sfxMap": {
    "whoosh": "earshot/allenvert/whoosh-hoja.wav",
@@ -179,7 +208,11 @@
     "Ritmo constante: un cambio visual cada 2,7 s sin que el fondo se mueva.",
     "El cierre con su foto y usuario como firma."
    ]
-  }
+  },
+  "esquema": 2,
+  "origen": "referente",
+  "nombre": "@@allenvert",
+  "fuente": "https://www.instagram.com/reel/DgJsDBaown4/"
  },
  {
   "id": "pikacodes-ia",
@@ -199,7 +232,20 @@
     "campanita",
     "cristal"
    ],
-   "cta": "cta-negro"
+   "cta": "cta-negro",
+   "tarj": "ninguna",
+   "stk": "ninguno",
+   "base": "pop",
+   "color": "natural",
+   "pal": "hibrida",
+   "logos": "si",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "subY": 1150,
+   "titleY": 300
   },
   "sfxMap": {
    "whoosh": "earshot/pikacodes/swish-corte.wav",
@@ -253,6 +299,13 @@
     "Sin etiqueta de usuario ni botón: el remate es el sticker. Los textos y la imagen se cambian en st.texts (negL1, negL2, negImg, stickerN).",
     "Pendiente por probar: sticker animado real (GIF o webm), frase de invitación, 3 a 3,5 s de duración, y stickers de reacción dentro del video."
    ]
+  },
+  "esquema": 2,
+  "origen": "referente",
+  "nombre": "@@pikacodes",
+  "fuente": "https://www.instagram.com/reel/Dg8qfejo-E5/",
+  "reglas_medibles": {
+   "ritmo_plano_s": 2.2
   }
  },
  {
@@ -273,7 +326,21 @@
     "latigazo",
     "obturador",
     "tarjeta"
-   ]
+   ],
+   "cv": "resaltado-colores",
+   "cta": "cta-visor",
+   "stk": "ninguno",
+   "base": "pop",
+   "color": "natural",
+   "pal": "hibrida",
+   "logos": "si",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "subY": 1150,
+   "titleY": 300
   },
   "reglas": [
    "Gancho de 0 a 5,7 s: cada palabra aparece cuando se dice y se apila; se va de golpe en el primer corte.",
@@ -326,6 +393,13 @@
     "La palabra sola obliga a mirar; las pantallas de color cortan el ritmo justo antes de la idea clave.",
     "Prueba visual: los libros, videos y perfiles que nombra aparecen al instante."
    ]
+  },
+  "esquema": 2,
+  "origen": "referente",
+  "nombre": "@thelondonfounder",
+  "fuente": "https://www.instagram.com/reels/DgQUyjfO_Ys/",
+  "reglas_medibles": {
+   "ritmo_plano_s": 1.68
   }
  },
  {
@@ -345,7 +419,22 @@
     "subida-corta",
     "golpe-seco",
     "whoosh-papel"
-   ]
+   ],
+   "title": "kicker-serif",
+   "cv": "resaltado-colores",
+   "cta": "cta-visor",
+   "tarj": "ninguna",
+   "base": "pop",
+   "color": "natural",
+   "pal": "hibrida",
+   "logos": "si",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "subY": 1150,
+   "titleY": 300
   },
   "reglas": [
    "Apertura de 0 a 7,7 s en pantallas de papel crema: 'OKKK AYYY' en bloque gigante, una caja de texto que se escribe con cursor ('SHOWING'), un título 'how I make' sobre negro y '& graphics' con círculo, cuadrado y triángulo al lado.",
@@ -402,6 +491,13 @@
     "La palabra gigante sobre cámara obliga a mirar justo lo que dice.",
     "Prueba visual: muestra el proceso real en pantalla en vez de contarlo."
    ]
+  },
+  "esquema": 2,
+  "origen": "referente",
+  "nombre": "@sam.john.creates",
+  "fuente": "https://www.instagram.com/reel/Deb92wnISDm/",
+  "reglas_medibles": {
+   "ritmo_plano_s": 0.9
   }
  },
  {
@@ -422,7 +518,23 @@
     "golpe-seco",
     "click-palabra"
    ],
-   "stk": "rebote"
+   "stk": "rebote",
+   "sub": "tech-bold",
+   "title": "kicker-serif",
+   "cv": "resaltado-colores",
+   "cta": "cta-visor",
+   "tarj": "ninguna",
+   "base": "pop",
+   "color": "natural",
+   "pal": "hibrida",
+   "logos": "si",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "subY": 1150,
+   "titleY": 300
   },
   "reglas": [
    "Alterna video real y pantalla gráfica de color casi en cada plano: 19 planos en 40,7 s, 2,14 s por plano, sin destellos.",
@@ -451,6 +563,13 @@
    "Collage de muñeca de papel con borde blanco tipo sticker (4,8 a 8,9 s): depende de recortes e ilustraciones propias.",
    "Match-cut por cambio de fondo (7,4 s): requiere el recorte de la persona sobre un fondo que cambia.",
    "Banda transportadora con bandeja, carpeta con tarjetas y cursor, maleta, casillero y taza que se rompe: ilustraciones que no tenemos."
-  ]
+  ],
+  "esquema": 2,
+  "origen": "referente",
+  "nombre": "@anyway.julia",
+  "fuente": "https://www.instagram.com/share/F2NiNx3RZ",
+  "reglas_medibles": {
+   "ritmo_plano_s": 2.14
+  }
  }
 ]

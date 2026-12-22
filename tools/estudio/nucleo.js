@@ -4,8 +4,8 @@ let D,CLIPS,WORDS,TOTAL;
 // Subtítulos conectados al laboratorio: tipografía y color vienen de los valores del catálogo (famS, pesoS, estS, colS); 0 o vacío = lo que cada estilo ya hacía
 const fS=(peso,px)=>`${TL().estS?TL().estS+" ":""}${TL().pesoS||peso} ${(Number(px)*(TL().escS||1)).toFixed(1)}px '${TL().famS}',system-ui,sans-serif`,cS=()=>TL().colS?`color:${TL().colS};`:"";
 const CL=i=>CLIPS[i]||{id:"(sin clip)",start:TOTAL+1,dur:0,src:""};
-const DEF={sub:"tech-bold",base:"pop",subY:1150,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",tarj:"ninguna",sfx:["whoosh"],sfxMap:{},logos:"si",
- recurso:["tarjeta-recurso","contador-seccion","etiquetas-recurso"],texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{},graficos:[]};
+const DEF={sub:"tech-bold",base:"pop",subY:1150,subN:null,subEsc:1,subCentro:null,titEsc:1,titCentro:null,title:"kicker-serif",titleY:300,trans:"corte-limpio",face:["push-in"],cv:"resaltado-colores",color:"natural",stk:"ninguno",pal:"hibrida",cta:"cta-visor",tarj:"ninguna",sfx:["whoosh"],sfxMap:{},logos:"si",
+ recurso:["tarjeta-recurso","contador-seccion","etiquetas-recurso"],texts:{hookM:"TU HOJA DE VIDA",hookA:"para conseguir entrevistas",t2k:"TIP #1",t2m:"SIN FORMATO",t2a:"Canva",t3k:"ASÍ SE VE",t3m:"UN CV",t3a:"optimizado"},clipText:{},graficos:[],tipoClip:{},tlfRol:{}};
 // Catálogo y valores por defecto de las piezas: viven en catalogo.json (se lee una vez, de forma síncrona, antes de todo lo demás)
 const CAT=(()=>{const x=new XMLHttpRequest();x.open("GET","/_estudio/catalogo.json",false);x.send();return JSON.parse(x.responseText)})();
 // Mis estilos: variantes que Juan Pablo eligió en el laboratorio (tools/laboratorio). Opcional; si no hay archivo, no pasa nada.
@@ -17,7 +17,17 @@ const pieza=(c,id)=>(CAT.piezas[c]||[]).find(p=>p.id==id);
 const esPantalla=()=>!!(pieza("trans",st.trans)||{}).pantalla;
 // Piezas que dibujan algo propio: cada archivo piezas-*.js registra aquí su función por id
 const PIEZAS={sub:{},title:{},trans:{}};
-const TL=()=>Object.assign({},TLF0,st.tlf||{});
+// Qué guarda st cuando una categoría de una receta vale null (apagada). Igual que NULO en tools/receta_esquema.py.
+const NULO={sub:"ninguno",title:"ninguno",trans:"corte-limpio",face:[],cv:"ninguno",cta:"ninguno",tarj:"ninguna",stk:"ninguno",sfx:[]};
+const normalizarPiezas=P=>{const o=structuredClone(P);for(const k in NULO)if(o[k]===null)o[k]=structuredClone(NULO[k]);return o};
+// Tipo de cada clip: lo marca el selector del Estudio (st.tipoClip); sin marca, el tipo del clip en estudio-data.json. Los de pantalla no reciben efectos de cara.
+const tipoClip=c=>(st.tipoClip&&st.tipoClip[c.id])||(c.tipo=="pantalla"?"pantalla":"cara");
+// Colores por rol de la paleta del video (variables CSS que applyPal fija en #st) y tiempos relativos ya resueltos a segundos (los llena rebuild)
+const ROL_VAR={acento:"--kw",fondo:"--card",texto:"--cardT",tinta:"--deep"};
+let TREL={};
+const colRol=()=>{const r=st.tlfRol||{},el=document.getElementById("st"),o={};if(!el||!Object.keys(r).length)return o;const cs=getComputedStyle(el);for(const k in r){const x=cs.getPropertyValue(ROL_VAR[r[k]]||"").trim();if(x)o[k]=x}return o};
+// Prioridad: valores del catálogo < color por rol < tiempos de la receta < lo ajustado a mano (st.tlf)
+const TL=()=>Object.assign({},TLF0,colRol(),TREL,st.tlf||{});
 const _cv=document.createElement("canvas").getContext("2d");
 // tamaño de letra para que el texto más largo mida "frac" del ancho de la pantalla (324 px), medido con la fuente real
 function ajusteAncho(lineas,peso,frac,esp,fam){_cv.font=`${peso} 100px ${fam||"Inter"}`;const w=Math.max(...lineas.map(l=>_cv.measureText(l).width+esp*100*l.length),1);return 324*frac/(w/100)}
