@@ -25,6 +25,9 @@ Prueba todas las fuentes instaladas en este equipo y ordena por parecido de form
 - La tipografía exacta del creador no se puede saber; se elige la libre más cercana.
 - No compara sonido ni movimiento todavía.
 
+## Capturas de la interfaz del Estudio
+`node tools/calidad/captura_estudio.mjs [carpeta]` guarda una imagen de la pantalla completa por pestaña (por defecto en `referencias/ui-capturas`, fuera de git), sobre un proyecto sintético. Sirve para comparar antes y después de un cambio de interfaz. `--verificar` es la comprobación de la suite.
+
 ## Prueba anti-parpadeo de subtítulos
 `node tools/calidad/parpadeo.mjs <puerto> [estilo ...]` simula 15 s de reproducción con cada estilo de `piezas.sub` y cuenta las reescrituras de `#cap` con HTML idéntico al anterior. Esperado: 0 en todos (sale con código 1 si no). Correrla cada vez que se agregue un estilo de subtítulo nuevo. Origen: el Estudio reescribía el grupo de palabras completo en cada palabra y reiniciaba animaciones (`caption-clip-wipe`: 24 de 38 escrituras idénticas).
 

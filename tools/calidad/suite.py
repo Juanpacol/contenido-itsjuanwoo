@@ -316,6 +316,11 @@ def main():
     else:
         rc, out = ejecutar(["node", "tools/calidad/calibrar_subtitulos.mjs", "--verificar"], 400)
         registrar("subtítulos con parámetros (escala, centro, palabras) medidos en el navegador", rc == 0 and ("omitido" in out or "receta con parametros.sub" in out), "" if rc == 0 else next((l for l in out.split("\n") if "FALLA" in l), out.strip().split("\n")[-1])[:110])
+    # 5d) capturas de la interfaz del Estudio: las 9 pestañas cargan sin errores de consola y salen estables (no corre con --rapida)
+    if RAPIDA: registrar("capturas de la interfaz del Estudio (una por pestaña)", True, "omitida: --rapida")
+    else:
+        rc, out = ejecutar(["node", "tools/calidad/captura_estudio.mjs", "--verificar"], 300)
+        registrar("capturas de la interfaz del Estudio (una por pestaña)", rc == 0 and "estables en dos tomas" in out, "" if rc == 0 else out[-300:])
     # 6) casos de calidad contra la línea base
     if not RAPIDA and not SIN_VIDEOS:
         base = json.load(open(BASE_F)) if os.path.exists(BASE_F) else {}; nueva = {}; reg = []
