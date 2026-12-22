@@ -104,7 +104,7 @@ async function vigilarRender(unaVez) {
 async function cargarEstado() {
   if (!$("#estado")) $("#nav").insertAdjacentHTML("beforebegin", `<div id="estado" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px;font-size:12px"></div>`);
   EST = await fetch("/api/estado").then(r => r.json()).catch(() => null); if (!EST) return;
-  const chip = (txt, ok, tip) => `<span title="${tip}" style="padding:3px 8px;border-radius:999px;border:1px solid ${ok ? "#245a33" : "#4d3b00"};background:${ok ? "#0f1f14" : "#1c1606"};color:${ok ? "#86e0a0" : "#f3d27a"}">${ok ? "✓" : "•"} ${txt}</span>`;
+  const chip = (txt, ok, tip) => `<span title="${tip}" style="padding:3px 8px;border-radius:999px;border:1px solid ${ok ? "var(--ui-lima-ring)" : "var(--ui-warn-ring)"};background:${ok ? "var(--ui-lima-bg)" : "var(--ui-warn-bg)"};color:${ok ? "var(--ui-lima)" : "var(--ui-warn)"}">${ok ? "✓" : "•"} ${txt}</span>`;
   $("#estado").innerHTML = [
     chip("Cortes", EST.cortes != "pendiente", EST.cortes == "pendiente" ? "Hay cortes guardados que aún no se aplican: se aplican al renderizar." : "Los cortes guardados ya están aplicados."),
     chip("Estilo", !!EST.estilo, EST.estilo ? "Guardado " + new Date(EST.estilo).toLocaleString() : "Aún no guardas tu selección."),
