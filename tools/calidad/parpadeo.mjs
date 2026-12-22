@@ -10,7 +10,7 @@ import { tmpdir } from "node:os"; import { join, dirname } from "node:path"; imp
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const [port, ...pedidos] = process.argv.slice(2);
 const cat = JSON.parse(readFileSync(join(AQUI, "../estudio/catalogo.json"), "utf8"));
-const estilos = pedidos.length ? pedidos : cat.piezas.sub.map(p => p.id);
+const estilos = pedidos.length ? pedidos : cat.piezas.sub.filter(p => p.id !== "ninguno").map(p => p.id);
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const perfil = mkdtempSync(join(tmpdir(), "pad-"));
 const chrome = spawn(process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${perfil}`, "--no-first-run", "--mute-audio", "--window-size=1280,900", "about:blank"], { stdio: "ignore" });

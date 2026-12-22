@@ -59,6 +59,14 @@ def main():
         r3 = cli("borrar", "mia-prueba"); vacio = json.loads(open(td + "/rp.json").read()) == []
         good = r1 == 0 and "CONTENIDO PRIVADO" not in contenido and "clipText" not in contenido and r2 == 1 and n_tras_mala == 1 and r3 == 0 and vacio
         registrar("recetas propias: guarda solo estilo, rechaza piezas que no existen y borra", good, "" if good else f"códigos {r1}/{r2}/{r3}, texto privado guardado: {'CONTENIDO PRIVADO' in contenido}")
+    # 2b-bis) formato de receta v2: esquema, migración, conservación, receta_propia, reglas medibles y zona segura (corre también con --rapida y --sin-videos)
+    rc, out = ejecutar([sys.executable, "tools/calidad/prueba_receta.py"])
+    registrar("recetas v2: esquema, migración, receta propia, reglas medibles y zona segura", rc == 0, "" if rc == 0 else next((l for l in out.split("\n") if l.startswith("FALLA")), out.strip().split("\n")[-1])[:110])
+    rc, out = ejecutar([sys.executable, "tools/receta_esquema.py", "validar"])
+    registrar("recetas de referentes y propias cumplen el formato v2", rc == 0, out.strip().split("\n")[-1][:90])
+    # 2b-ter) medidas.json por capas: cruces, pausas, origen e intermedios (reel sintético, sin red; corre también con --rapida y --sin-videos)
+    rc, out = ejecutar([sys.executable, "tools/calidad/prueba_medidas.py"])
+    registrar("medidas.json por capas: cruces, pausas, origen, intermedios y scripts importables", rc == 0, "" if rc == 0 else next((l for l in out.split("\n") if l.startswith("FALLA")), out.strip().split("\n")[-1])[:110])
     # 2c) propuesta de cortes: encuentra lo que debe, no inventa en texto normal, respeta lo ya cortado y NUNCA escribe cortes.json
     try:
         import importlib.util, hashlib
@@ -298,6 +306,16 @@ def main():
             n = out.count("\nok ") + (1 if out.startswith("ok ") else 0)
             registrar("anti-parpadeo de los estilos de subtítulo", rc == 0 and "Sin parpadeo" in out, "" if rc == 0 else out.strip().split("\n")[-1][:100])
         finally: srv.kill()
+    # 5b) adaptación de las recetas en el navegador (proyecto sintético fuera de videos/); necesita Chrome, por eso no corre con --rapida
+    if RAPIDA: registrar("adaptación de las recetas v2 en el navegador", True, "omitida: --rapida")
+    else:
+        rc, out = ejecutar(["node", "tools/calidad/adaptacion_receta.mjs"], 400)
+        registrar("adaptación de las recetas v2 en el navegador (6 recetas, 3 escenarios)", rc == 0 and "todo en orden" in out, "" if rc == 0 else (next((l for l in out.split("\n") if l.startswith("FALLA") or l.startswith("adaptacion_receta")), out.strip().split("\n")[-1]))[:110])
+    # 5c) subtítulos con parámetros: cada estilo calibrado, escala y centro pedidos se cumplen y una receta con parametros.sub se aplica (Chrome y macOS con swift; no corre con --rapida)
+    if RAPIDA: registrar("subtítulos con parámetros (escala, centro, palabras) medidos en el navegador", True, "omitida: --rapida")
+    else:
+        rc, out = ejecutar(["node", "tools/calidad/calibrar_subtitulos.mjs", "--verificar"], 400)
+        registrar("subtítulos con parámetros (escala, centro, palabras) medidos en el navegador", rc == 0 and ("omitido" in out or "receta con parametros.sub" in out), "" if rc == 0 else next((l for l in out.split("\n") if "FALLA" in l), out.strip().split("\n")[-1])[:110])
     # 6) casos de calidad contra la línea base
     if not RAPIDA and not SIN_VIDEOS:
         base = json.load(open(BASE_F)) if os.path.exists(BASE_F) else {}; nueva = {}; reg = []
