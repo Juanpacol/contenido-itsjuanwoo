@@ -1,1 +1,55 @@
-[]
+[
+ {
+  "esquema": 2,
+  "id": "mia-claude-code",
+  "nombre": "Claude Code",
+  "origen": "propia",
+  "fuente": "video claude-md",
+  "creado": "2026-12-22",
+  "nota": "",
+  "resumen": "Subtítulos: Tech blanco · Títulos: Letras que crecen · Transición: Corte a pantalla de color · CV: Zoom a la zona · 1 sonidos",
+  "piezas": {
+   "sub": "tech-bold",
+   "base": "pop",
+   "subY": 1250,
+   "title": "crece",
+   "titleY": 230,
+   "trans": "corte-color",
+   "face": [
+    "push-in"
+   ],
+   "cv": "resaltado-colores",
+   "color": "natural",
+   "pal": "hibrida",
+   "stk": "ninguno",
+   "cta": "cta-visor",
+   "tarj": "ninguna",
+   "sfx": [
+    "whoosh"
+   ],
+   "logos": "no",
+   "recurso": [
+    "tarjeta-recurso",
+    "contador-seccion",
+    "etiquetas-recurso"
+   ],
+   "tlf": {
+    "fondo": "#E11D2E",
+    "letra": "#FFFFFF",
+    "dur": 3.9,
+    "color": "#FFFFFF",
+    "lmax": 14,
+    "gancho": 40,
+    "canc": 0.62,
+    "crv": 30,
+    "destello": 0,
+    "momentos": [
+     11.75
+    ],
+    "cfont": "manuscrita",
+    "tam": 40,
+    "csal": 1
+   }
+  }
+ }
+]
