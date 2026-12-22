@@ -38,13 +38,13 @@ try {
   let controles = {};
   const tomar = async () => {
     await cdp("Page.navigate", { url: `http://127.0.0.1:${puerto}/estudio.html?cortado=1` });
-    let listo = false; for (let i = 0; i < 100 && !listo; i++) { await espera(200); listo = await ev("typeof TOTAL!=='undefined'&&TOTAL>0&&typeof RECETAS!=='undefined'&&RECETAS.length>0&&document.querySelectorAll('#nav a').length>0").catch(() => false) }
+    let listo = false; for (let i = 0; i < 100 && !listo; i++) { await espera(200); listo = await ev("typeof TOTAL!=='undefined'&&TOTAL>0&&typeof RECETAS!=='undefined'&&RECETAS.length>0&&document.querySelectorAll('#nav a').length>0&&window.MARCO_LISTO===true").catch(() => false) }
     if (!listo) throw new Error("el Estudio no cargó el proyecto sintético");
     // sin autoguardado, sin bucle de dibujo y sin animaciones: la captura no depende del instante
     await ev("autosave=()=>{};window.requestAnimationFrame=()=>0;document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}</style>');document.fonts.ready.then(()=>1)");
     await espera(1500);
     const claves = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#nav a')].map(a=>a.dataset.k))")), fotos = {};
-    const FIRMA = "JSON.stringify([...new Set([...document.querySelectorAll('header button,header [data-fase],#tr button,#panel button,#panel input,#panel select,#panel textarea,#panel [data-key]')].flatMap(e=>e.id?['#'+e.id]:Object.keys(e.dataset).map(k=>'data-'+k)))].sort())";
+    const FIRMA = "JSON.stringify([...new Set([...document.querySelectorAll('header button,header [data-fase],#tr button,#tlz button,#panel button,#panel input,#panel select,#panel textarea,#panel [data-key]')].flatMap(e=>e.id?['#'+e.id]:Object.keys(e.dataset).map(k=>'data-'+k)))].sort())";
     controles = {};
     for (const k of claves) {
       await ev(`document.querySelector('#nav a[data-k="${k}"]').click();document.querySelector('#panel').scrollTop=0;1`);
