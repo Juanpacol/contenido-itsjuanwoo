@@ -1,0 +1,26 @@
+/* Tema del marco del Estudio (solo oscuro). El cuadro de 324×576 y las piezas tienen su CSS en estudio.html:
+   aquí no se escribe nada que caiga dentro de #st, así este archivo no cambia el video horneado. */
+:root{
+  /* marca */
+  --r:#E11D2E;--y:#FFE14D;
+  /* superficies por elevación */
+  --ui-bg:#0b0b0e;--ui-surface:#141418;--ui-surface-2:#1b1b21;--ui-surface-3:#24242c;--ui-input:#0f0f12;--ui-glass:rgba(22,22,28,.72);
+  /* anillos en vez de bordes */
+  --ui-ring:rgba(255,255,255,.07);--ui-ring-2:rgba(255,255,255,.16);
+  /* texto (todos ≥4,5:1 sobre las superficies) */
+  --ui-text:#f4f4f6;--ui-text-2:#a8a8b3;--ui-text-3:#8f8f9a;
+  /* acentos por función */
+  --ui-lila:#D8C8FF;--ui-celeste:#7EC8F2;--ui-lima:#D9F25C;--ui-coral:#FF9E8A;
+  --ui-degradado:linear-gradient(120deg,#7EC8F2,#D8C8FF 52%,#FF9E8A);
+  /* forma y movimiento */
+  --ui-radio-s:12px;--ui-radio-m:16px;--ui-radio-l:28px;--ui-pill:999px;
+  --ui-sombra:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.28);
+  --ui-curva:cubic-bezier(.44,0,.56,1);--ui-t1:.2s;--ui-t2:.3s;--ui-t3:.5s;
+  --ui-fuente:"Inter",system-ui,-apple-system,sans-serif;
+}
+.vidrio{background:var(--ui-glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px var(--ui-ring)}
+.pastilla{border-radius:var(--ui-pill)}
+.tarjeta{background:var(--ui-surface);border-radius:var(--ui-radio-m);box-shadow:0 0 0 1px var(--ui-ring),var(--ui-sombra)}
+.entra{animation:ui-entra var(--ui-t3) var(--ui-curva) both}
+@keyframes ui-entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){header *,#left>:not(#st),#left>:not(#st) *,#tlw *,#right *{animation:none!important;transition:none!important}}
