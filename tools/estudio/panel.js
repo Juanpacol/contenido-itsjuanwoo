@@ -68,9 +68,9 @@ function panelHTML(T_){let h="";
 return h}
 const COMB={color:["color","paleta"],final:["mezcla","textos","avisos","render"]};
 function renderPanel(){const P=$("#panel");let h=(COMB[tab]||[tab]).map(panelHTML).join("");
- h=`<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;color:var(--ui-text-3);font-size:12px">★ favorito (va primero en todos los videos) · ✕ ocultar <button class="btn ${verOcultos?'on':''}" id="verOc">${verOcultos?'Esconder ocultos':'Ver ocultos ('+PREF.ocultos.length+')'}</button></div>`+h;
+ h=`<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;color:var(--ui-text-3);font-size:12px"><button class="btn" id="ayuda" title="Ayuda y atajos" aria-pressed="${document.body.classList.contains("con-ayuda")}">?</button> ★ favorito (va primero en todos los videos) · ✕ ocultar <button class="btn ${verOcultos?'on':''}" id="verOc">${verOcultos?'Esconder ocultos':'Ver ocultos ('+PREF.ocultos.length+')'}</button></div>`+h;
  const GUIA={cortes:"Marca lo que sobra (pausas, muletillas, errores). Al reproducir se salta; se corta de verdad al renderizar.",recetas:"“Aplicar todo” pone el estilo del creador en tu video y lo reproduce desde el inicio.",estilo:"Clic en un estilo: salta a una parte con subtítulos y la reproduce.",titulos:"Clic en un estilo: salta al título “TIP #1” y lo reproduce. El gancho del inicio usa el mismo estilo.",trans:"Clic en una transición: salta 1 s antes del cambio del clip 01 al 02 y la reproduce.",efectos:"Clic en un efecto: “sobre ti” salta a una toma tuya; “sobre el CV” salta al recorrido del CV.",color:"Clic en un color o en un modo de paleta: salta a una toma o a un título para ver el cambio.",final:"Corrige textos, revisa la zona segura de Instagram y guarda tu selección para Claude.",paleta:"Clic en un modo: salta a un título para ver los colores aplicados.",sonido:"Activa “Sonido” bajo el video. Los botones ▶ suenan al instante.",textos:"",avisos:"",render:""};
- if(GUIA[tab])h=`<div style="background:var(--ui-surface);border:1px solid var(--ui-ring);border-radius:8px;padding:7px 10px;margin:6px 0 4px;color:var(--ui-text-2)">👁 ${GUIA[tab]}</div>`+h;
+ if(GUIA[tab])h=`<div class="ayuda">👁 ${GUIA[tab]}</div>`+h;
  P.innerHTML=h;
  P.querySelectorAll("[data-oir]").forEach(b=>b.onclick=()=>oirFile(b.dataset.oir));
  P.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{const[f,e]=b.dataset.ver.split("|");veredicto(f,e)});
@@ -78,6 +78,7 @@ function renderPanel(){const P=$("#panel");let h=(COMB[tab]||[tab]).map(panelHTM
  P.querySelectorAll("[data-usar]").forEach(b=>b.onclick=()=>{const rs=Object.keys(SFXF).filter(k=>sfxFile(k)==b.dataset.usar),en=rs.every(k=>st.sfx.includes(k));st.sfx=en?st.sfx.filter(k=>!rs.includes(k)):[...new Set([...st.sfx,...rs])];commit()});
  P.querySelectorAll("[data-fav]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePref("favoritos",e.dataset.fav)});
  P.querySelectorAll("[data-oc]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePref("ocultos",e.dataset.oc)});
+ P.querySelector("#ayuda").onclick=()=>{document.body.classList.toggle("con-ayuda");renderPanel()};
  P.querySelectorAll("#verOc").forEach(e=>e.onclick=()=>{verOcultos=!verOcultos;renderPanel()});
  P.querySelectorAll(".c").forEach(el=>el.onclick=()=>{const k=el.dataset.key,val=el.dataset.v;if(el.dataset.m=="1")st[k]=st[k].includes(val)?st[k].filter(x=>x!=val):[...st[k],val];else st[k]=val;commit();lastCap=lastTtl=lastCv="";
   preview(k,el.querySelector(".t").textContent)});

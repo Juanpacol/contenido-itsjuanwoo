@@ -75,3 +75,7 @@ textarea{height:90px}
 #fases button:hover,#fases button.on{color:var(--ui-text)}
 #fases .n{background:var(--ui-coral);color:#2a0f0a;border-radius:var(--ui-pill);padding:0 6px;margin-left:6px;font-size:10px;font-weight:700}
 header h1{margin-right:auto}
+
+/* ---------- ayuda bajo pedido (botón ?) ---------- */
+body:not(.con-ayuda) :is(.ayuda,.atajos,#left>div:last-child){display:none}
+.ayuda{background:var(--ui-surface);border:1px solid var(--ui-ring);border-radius:var(--ui-radio-s);padding:8px 12px;margin:6px 0 4px;color:var(--ui-text-2)}
