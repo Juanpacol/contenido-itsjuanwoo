@@ -14,16 +14,8 @@
 .fn .pie{position:absolute;left:22px;right:22px;bottom:46px;display:flex;justify-content:space-between;font:400 7px "JetBrains Mono",monospace;letter-spacing:.1em;color:#888;text-transform:uppercase}
 @font-face{font-family:"Inter";src:url(assets/fonts/Inter-Variable.ttf);font-weight:100 900}
 #st{--kw:#FFE14D;--acc:#E11D2E;--bloque:#E11D2E;--pill:#E11D2E;--card:#1c1c1c;--cardT:#fff;--deep:#111}
-:root{--r:#E11D2E;--y:#FFE14D;--bg:#0c0c0d;--p:#151517;--l:#2a2a2e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eee;font:13px/1.45 system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:48px 1fr}
-header{display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--l)}
-header h1{font-size:15px;margin:0 auto 0 0}header h1 b{color:var(--r)}
-.btn{background:#1d1d20;color:#eee;border:1px solid #333;border-radius:8px;padding:6px 11px;cursor:pointer;font-weight:600;font-size:12px}
-.btn:hover{border-color:#666}.btn.p{background:var(--r);border-color:var(--r);color:#fff}.btn.on{background:#fff;color:#111}
-.btn.warn{background:#3a2a00;border-color:#a07a00;color:#ffd24d}.btn.ok{background:#12301a;border-color:#2c7a43;color:#7be39b}
-main{display:grid;grid-template-columns:372px 1fr;min-height:0}
-#left{border-right:1px solid var(--l);padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:auto}
-#st{position:relative;width:324px;height:576px;background:#000;overflow:hidden;border-radius:12px;flex:none}
+*{box-sizing:border-box}
+#st{position:relative;width:324px;height:576px;background:#000;overflow:hidden;border-radius:12px;flex:none;font:13px/1.45 system-ui,sans-serif;color:#eee}
 #inner{position:absolute;inset:0;transform-origin:50% 40%}
 #v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #cvw{position:absolute;inset:0;background:#0a0a0a;display:none;overflow:hidden}
@@ -37,27 +29,6 @@ main{display:grid;grid-template-columns:372px 1fr;min-height:0}
 #zone{display:none;z-index:9}#zone.on{display:block}
 #zone .safe{position:absolute;left:4%;right:16%;top:9%;bottom:26%;border:1.5px dashed #ff4d5e}
 #zone .ui{position:absolute;color:#fff;font:600 11px system-ui;text-shadow:0 1px 3px #000;opacity:.9}
-#tr{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
-#time{font:12px ui-monospace,monospace;color:#bbb;min-width:110px;text-align:center}
-#right{display:grid;grid-template-rows:auto auto auto 1fr;min-height:0}
-#tlw{padding:10px 14px 4px;border-bottom:1px solid var(--l)}
-#tl{width:100%;height:92px;display:block;cursor:pointer;background:#111114;border-radius:8px}
-.leg{display:flex;gap:12px;font-size:11px;color:#999;margin-top:4px}.leg i{display:inline-block;width:10px;height:6px;border-radius:2px;margin-right:4px}
-nav{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--l);flex-wrap:wrap}
-nav a{padding:6px 12px;border-radius:8px;cursor:pointer;color:#bbb}nav a.on{background:#232327;color:#fff}
-nav a .n{background:#a07a00;color:#fff;border-radius:9px;padding:0 6px;margin-left:5px;font-size:10px}
-#panel{overflow:auto;padding:12px 14px 40px}
-h3{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:#8a8a8f;text-transform:uppercase}
-.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:10px 11px;cursor:pointer;position:relative}
-.c:hover{border-color:#555}.c.on{border-color:var(--r);background:#1d1114}
-.c .t{font-weight:650}.c .d{color:#9a9aa0;font-size:12px;margin-top:2px}
-.c .b{display:inline-block;margin-top:6px;font-size:9px;padding:1px 6px;border-radius:8px;background:var(--r);color:#fff}
-.row{display:flex;gap:10px;align-items:center;margin:6px 0}.row label{min-width:170px;color:#bbb}
-input[type=range]{flex:1}input[type=text],textarea{width:100%;background:#0f0f11;color:#eee;border:1px solid #333;border-radius:8px;padding:7px;font:13px system-ui}
-textarea{height:90px}
-.av{background:#1c1606;border:1px solid #4d3b00;border-radius:8px;padding:8px 10px;margin:6px 0;color:#f3d27a}
-.av.okk{background:#0f1f14;border-color:#245a33;color:#86e0a0}
 @keyframes blk{50%{opacity:0}}@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 @keyframes slamL{from{transform:translateX(-120%)}to{transform:none}}@keyframes slamR{from{transform:translateX(120%)}to{transform:none}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
