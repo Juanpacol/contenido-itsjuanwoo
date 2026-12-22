@@ -12,6 +12,11 @@
   /* acentos por función */
   --ui-lila:#D8C8FF;--ui-celeste:#7EC8F2;--ui-lima:#D9F25C;--ui-coral:#FF9E8A;
   --ui-degradado:linear-gradient(120deg,#7EC8F2,#D8C8FF 52%,#FF9E8A);
+  --ui-on-lila:#16121f;--ui-mini:#808080;
+  /* estados: texto, anillo y fondo */
+  --ui-lima-ring:rgba(217,242,92,.34);--ui-lima-bg:rgba(217,242,92,.12);
+  --ui-warn:#FFD54A;--ui-warn-ring:rgba(255,213,74,.34);--ui-warn-bg:rgba(255,213,74,.14);
+  --ui-danger:#ff9aa4;--ui-danger-ring:rgba(225,29,46,.45);--ui-danger-bg:rgba(225,29,46,.16);
   /* forma y movimiento */
   --ui-radio-s:12px;--ui-radio-m:16px;--ui-radio-l:28px;--ui-pill:999px;
   --ui-sombra:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.28);
@@ -43,12 +48,12 @@ main{display:grid;grid-template-columns:372px 1fr;grid-template-rows:auto 1fr;gr
 #tlw{grid-area:tlw;min-width:0;padding:10px 14px 4px;border-bottom:1px solid var(--ui-ring)}
 #tl{width:100%;height:92px;display:block;cursor:pointer;background:var(--ui-input);border-radius:var(--ui-radio-s)}
 .leg{display:flex;gap:12px;font-size:11px;color:var(--ui-text-3);margin-top:4px}.leg i{display:inline-block;width:10px;height:6px;border-radius:2px;margin-right:4px}
-#right{grid-area:right;display:grid;grid-template-rows:auto 1fr;min-height:0;min-width:0}
+#right{grid-area:right;display:flex;flex-direction:column;min-height:0;min-width:0}
 nav{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--ui-ring);flex-wrap:wrap}
 nav a{padding:6px 13px;border-radius:var(--ui-pill);cursor:pointer;color:var(--ui-text-2);transition:background var(--ui-t1) var(--ui-curva),color var(--ui-t1) var(--ui-curva)}
 nav a:hover{color:var(--ui-text);background:var(--ui-surface)}nav a.on{background:var(--ui-surface-3);color:var(--ui-text);box-shadow:0 0 0 1px var(--ui-ring)}
 nav a .n{background:var(--ui-coral);color:#2a0f0a;border-radius:var(--ui-pill);padding:0 6px;margin-left:5px;font-size:10px;font-weight:700}
-#panel{overflow:auto;padding:12px 14px 40px}
+#panel{flex:1;min-height:0;overflow:auto;padding:12px 14px 40px}
 h3{margin:18px 0 8px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ui-text-3);text-transform:uppercase}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .c{background:var(--ui-surface);border:1px solid var(--ui-ring);border-radius:var(--ui-radio-m);padding:11px 12px;cursor:pointer;position:relative;transition:background var(--ui-t1) var(--ui-curva),border-color var(--ui-t1) var(--ui-curva),transform var(--ui-t1) var(--ui-curva)}
