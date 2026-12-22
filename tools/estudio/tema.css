@@ -52,7 +52,6 @@ main{display:grid;grid-template-columns:372px 1fr;grid-template-rows:auto 1fr;gr
 nav{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--ui-ring);flex-wrap:wrap}
 nav a{padding:6px 13px;border-radius:var(--ui-pill);cursor:pointer;color:var(--ui-text-2);transition:background var(--ui-t1) var(--ui-curva),color var(--ui-t1) var(--ui-curva)}
 nav a:hover{color:var(--ui-text);background:var(--ui-surface)}nav a.on{background:var(--ui-surface-3);color:var(--ui-text);box-shadow:0 0 0 1px var(--ui-ring)}
-nav a .n{background:var(--ui-coral);color:#2a0f0a;border-radius:var(--ui-pill);padding:0 6px;margin-left:5px;font-size:10px;font-weight:700}
 #panel{flex:1;min-height:0;overflow:auto;padding:12px 14px 40px}
 h3{margin:18px 0 8px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ui-text-3);text-transform:uppercase}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
@@ -67,3 +66,12 @@ input[type=text],textarea{width:100%;background:var(--ui-input);color:var(--ui-t
 textarea{height:90px}
 .av{background:rgba(255,158,138,.10);border:1px solid rgba(255,158,138,.30);border-radius:var(--ui-radio-s);padding:9px 12px;margin:6px 0;color:#ffc3b6}
 .av.okk{background:rgba(217,242,92,.08);border-color:rgba(217,242,92,.28);color:#e3f79a}
+
+/* ---------- fases ---------- */
+[hidden]{display:none!important}
+#fases{position:relative;display:grid;grid-template-columns:repeat(3,104px);padding:3px;margin-right:auto;border-radius:var(--ui-pill);background:var(--ui-input);box-shadow:0 0 0 1px var(--ui-ring)}
+#fases i{position:absolute;top:3px;bottom:3px;left:3px;width:104px;border-radius:var(--ui-pill);background:var(--ui-surface-3);box-shadow:0 0 0 1px var(--ui-ring-2);transform:translateX(calc(var(--fase,0)*100%));transition:transform var(--ui-t2) var(--ui-curva)}
+#fases button{position:relative;border:0;background:none;color:var(--ui-text-2);font:600 12px var(--ui-fuente);padding:5px 0;border-radius:var(--ui-pill);cursor:pointer}
+#fases button:hover,#fases button.on{color:var(--ui-text)}
+#fases .n{background:var(--ui-coral);color:#2a0f0a;border-radius:var(--ui-pill);padding:0 6px;margin-left:6px;font-size:10px;font-weight:700}
+header h1{margin-right:auto}
