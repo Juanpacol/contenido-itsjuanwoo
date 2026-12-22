@@ -44,6 +44,41 @@ def eventos_visuales(bake, cortes):
             quitado += r[1] - r[0]
     return sorted(ev), bake["total"]
 
+def zona_segura(sel, z):
+    """Zona segura de Reels/TikTok (mismo cálculo que checkZone del Estudio). sel trae subY y titleY (los valores por defecto del Estudio son 1150 y 300).
+    Devuelve (subY, titleY, lista de problemas)."""
+    top, bot = 576 * z["arriba"], 576 * z["abajo"]
+    st_sub = sel.get("sub"); subY = sel["subY"]; titleY = sel["titleY"]
+    capY = (160 if st_sub == "arco" else 260 if st_sub == "cine" else subY) * S; av = []
+    if capY < top: av.append("subtítulos arriba, bajo la barra de Reels")
+    if capY + 46 > bot: av.append("subtítulos bajan hasta el nombre de usuario y la descripción")
+    if titleY * S < top: av.append("títulos tocan la barra superior")
+    if titleY * S + 110 > bot: av.append("títulos bajan demasiado")
+    if abs(capY - titleY * S) < z["separacion_px"]: av.append("títulos y subtítulos muy cerca: se pueden encimar")
+    return subY, titleY, av
+
+def reglas_de_receta(rm, clips, words, cortes, sel):
+    """Lo que la receta declara como medible (reglas_medibles), comparado con este video. Solo informa: devuelve tuplas (id, "info", detalle, lista)."""
+    out = []
+    en = lambda c: [w for w in words if c["start"] <= w[0] < c["start"] + c["dur"]]
+    if rm.get("ritmo_plano_s") is not None:
+        det = []
+        for c in clips:
+            q = ((cortes.get("clips", {}).get(c["id"], {}) or {}).get("quitar", []))
+            det.append(f"{c['id']}: {len(q)} cortes en {c['dur']:.0f} s = uno cada {c['dur'] / (len(q) + 1):.1f} s")
+        out.append(("receta-ritmo-plano", "info", f"la receta pide un plano cada {rm['ritmo_plano_s']} s", det))
+    if rm.get("pausa_max_s") is not None:
+        mx = rm["pausa_max_s"]; largas = []
+        for c in clips:
+            W = en(c)
+            for a, b in zip(W, W[1:]):
+                if b[0] - a[1] > mx: largas.append((a[1], b[0] - a[1]))
+        out.append(("receta-pausa-max", "info", f"{len(largas)} pausas de más de {mx} s entre palabras (tope de la receta)", [f"{t:.1f}s pausa de {d:.2f} s" for t, d in largas][:12]))
+    if rm.get("color_unico"):
+        hexes = sorted({v.lower() for v in (sel.get("tlf") or {}).values() if isinstance(v, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", v)})
+        out.append(("receta-color-unico", "info", "la receta usa un solo color" + (f": hay {len(hexes)} distintos en los ajustes, revisa" if len(hexes) > 1 else ": ok"), hexes if len(hexes) > 1 else []))
+    return out
+
 def main():
     slug = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
     V = os.path.join(RAIZ, "videos", slug)
@@ -89,21 +124,15 @@ def main():
     out.append(("texto-gancho", estado(ok), f"texto «{gancho}», estilo de título: {sel.get('title')}", []))
 
     # zona segura (mismo cálculo que checkZone del Estudio)
-    z = reg["zona-segura"]["umbral"]; top, bot = 576 * z["arriba"], 576 * z["abajo"]
-    st_sub = sel.get("sub"); subY = sel.get("subY", 1210); titleY = sel.get("titleY", 528)
-    capY = (160 if st_sub == "arco" else 260 if st_sub == "cine" else subY) * S; av = []
-    if capY < top: av.append("subtítulos arriba, bajo la barra de Reels")
-    if capY + 46 > bot: av.append("subtítulos bajan hasta el nombre de usuario y la descripción")
-    if titleY * S < top: av.append("títulos tocan la barra superior")
-    if titleY * S + 110 > bot: av.append("títulos bajan demasiado")
-    if abs(capY - titleY * S) < z["separacion_px"]: av.append("títulos y subtítulos muy cerca: se pueden encimar")
+    z = reg["zona-segura"]["umbral"]
+    subY, titleY, av = zona_segura(sel, z)
     out.append(("zona-segura", estado(not av), f"subtítulos en y={subY}px, títulos en y={titleY}px" + (": " + "; ".join(av) if av else ""), []))
 
     # lo que nombras se muestra (peso alto): la primera vez que dices cada término clave debe haber contenido real en pantalla
     u = reg["mostrar-lo-que-nombras"]["umbral"]
     fm = os.path.join(V, "mostrar.json"); mj = json.load(open(fm)) if os.path.exists(fm) else {}
     terminos = mj.get("terminos", u["terminos"]); cub = [tuple(x) for x in mj.get("cubiertos", [])]
-    cub += [(c["start"], c["start"] + c["dur"]) for c in clips if c.get("tipo") in ("pantalla", "cv", "recurso")]
+    cub += [(c["start"], c["start"] + c["dur"]) for c in clips if c.get("tipo") in ("pantalla", "cv", "recurso") or (sel.get("tipoClip") or {}).get(c["id"]) == "pantalla"]
     fb0 = os.path.join(V, "render", "bake.json")
     if os.path.exists(fb0):
         b0 = json.load(open(fb0)); cub += [(w["a"], w["b"]) for w in b0.get("cvw", [])]
@@ -133,9 +162,24 @@ def main():
         out.append(("visuales-por-minuto", "info", f"{len(ev)} cambios en {tot:.0f} s = {len(ev) / (tot / 60):.1f} por minuto; el tramo más largo sin ninguno dura {hueco[0]:.0f} s (desde {hueco[1]:.0f} s)",
                     [f"{k}: {n}" for k, n in sorted(por_tipo.items())]))
     else: out.append(("visuales-por-minuto", "info", "sin render/bake.json (hornea el video para medirlo)", []))
+    # pausas entre palabras (info): tope tomado de un referente; solo informa
+    mx = reg["pausa-entre-frases"]["umbral"]["max_s"]; largas = []
+    for c in clips:
+        W = en(c)
+        for a, b in zip(W, W[1:]):
+            if b[0] - a[1] > mx: largas.append((a[1], b[0] - a[1]))
+    out.append(("pausa-entre-frases", "info", f"{len(largas)} pausas de más de {mx} s entre palabras (las de respiro son a propósito)", [f"{t:.1f}s pausa de {d:.2f} s" for t, d in largas][:12]))
     # ritmo (info)
     det = [f"{c['id']}: {len(en(c)) / (c['dur'] / 60):.0f} pal/min" for c in clips if c["dur"] > 5]
     out.append(("ritmo-palabras", "info", f"total {len(P) / (datos['total'] / 60):.0f} pal/min", det))
+    # lo que la receta aplicada declara como medible (reglas_medibles): solo informa, nunca falla
+    try:
+        rutas = [os.path.join(RAIZ, "tools/estudio/recetas/index.json"), os.environ.get("RECETAS_PROPIAS_ARCHIVO") or os.path.join(RAIZ, "tools/estudio/recetas-propias.json")]
+        rec = next((r for ruta in rutas if os.path.exists(ruta) for r in json.load(open(ruta)) if r.get("id") == sel.get("receta")), None)
+        if rec and rec.get("reglas_medibles"):
+            for i, e, d, c in reglas_de_receta(rec["reglas_medibles"], clips, P, cortes, sel):
+                reg[i] = {"nombre": "Receta «" + rec.get("nombre", rec["id"]) + "»: " + i.replace("receta-", "").replace("-", " "), "tipo": "auto"}; out.append((i, e, d, c))
+    except Exception as ex: reg["receta-error"] = {"nombre": "Receta: reglas medibles", "tipo": "auto"}; out.append(("receta-error", "info", f"no se pudieron leer las reglas medibles de la receta: {str(ex)[:80]}", []))
 
     # notas guardadas con alcance (tools/revisiones.py --guardar): perfil = siempre; pieza = si esa pieza está en este video; video = solo este
     nf = os.environ.get("NOTAS_ARCHIVO", os.path.join(RAIZ, "tools/estudio/notas.json")); notas = json.load(open(nf)) if os.path.exists(nf) else []

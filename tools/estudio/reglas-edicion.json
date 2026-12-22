@@ -69,6 +69,16 @@
    }
   },
   {
+   "id": "pausa-entre-frases",
+   "nombre": "Pausa máxima entre palabras en el video cortado",
+   "tipo": "info",
+   "origen": "reel de @santanacut_ («corta con máximo 0.30 s entre frases»); cifra tomada de ahí, NO medida en tus videos",
+   "umbral": {
+    "max_s": 0.3,
+    "texto": "se informan las pausas de más de 0.30 s entre palabras seguidas de un mismo clip, con su tiempo; no es fallo: las pausas de respiro (explicación técnica y momento emocional, flujo-edicion.md) se conservan a propósito"
+   }
+  },
+  {
    "id": "ritmo-palabras",
    "nombre": "Ritmo de habla",
    "tipo": "info",

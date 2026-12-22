@@ -21,6 +21,7 @@ Estados: **ok**, **AVISO** (incumple un umbral), **info** (solo informa) y **man
 
 ## Reglas que solo informan
 - **Cadencia de cortes:** objetivo de uno cada 1 a 2 s en tomas de cara. No es fallo, porque los clips de pantalla del CV no se cortan así.
+- **Pausa entre palabras:** informa las pausas de más de 0.30 s dentro de un clip ya cortado. La cifra viene del reel de @santanacut_ («máximo 0.30 s entre frases»), no está medida en tus videos. No es fallo: las pausas de respiro de explicación técnica y momento emocional se conservan. Si te sirve, se sube a AVISO.
 - **Ritmo de habla:** palabras por minuto de cada clip. No hay un rango aprobado todavía: cuando Juan Pablo lo defina, pasa a regla con umbral.
 
 ## Reglas que revisa una persona

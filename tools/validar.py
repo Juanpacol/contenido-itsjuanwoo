@@ -8,6 +8,7 @@
   - avisos (no cortan): piezas de recetas que no existen en el catálogo del Estudio
 Uso: python3 tools/validar.py <slug>"""
 import json, os, re, subprocess, sys
+from receta_esquema import errores_receta
 
 slug = sys.argv[1]
 B = f"videos/{slug}"
@@ -86,10 +87,9 @@ for k, v in catalogo["piezas"].items():
             avisos.append(f"Catálogo: {k}:{p['id']} no tiene miniatura. Genérala con `node tools/calidad/miniaturas.mjs <puerto> {k}` o agrega \"sin_miniatura\": \"motivo\".")
 rec = json.load(open("tools/estudio/recetas/index.json"))
 for r in (rec if isinstance(rec, list) else rec.get("recetas", [])):
-    for k, v in r.get("piezas", {}).items():
-        for x in (v if isinstance(v, list) else [v]):
-            if k in cat and x not in cat[k]:
-                avisos.append(f"La receta {r['id']} usa {k}={x}, que no está en el catálogo del Estudio.")
+    for e in errores_receta(r, catalogo):  # formato v2 (tools/receta_esquema.py): un id que no existe en el catálogo sigue siendo aviso; el resto es error
+        if "no existe en el catálogo" in e: avisos.append(f"La receta {r.get('id')}: {e}.")
+        else: errores.append(f"La receta {r.get('id')}: {e}.")
 
 for a in avisos:
     print("Aviso:", a)
