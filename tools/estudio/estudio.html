@@ -38,7 +38,8 @@
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-2px,2px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-2px,-1px)}}
 @keyframes glitchj{0%,100%{transform:none}25%{transform:translateX(-5px) skewX(4deg)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}}
 </style>
-<header><h1>Estudio de reels <b>·</b> itsjuanwoo <span style="color:#777;font-weight:400">· CV v2</span></h1>
+<header class="vidrio"><h1>Estudio de reels <b>·</b> itsjuanwoo</h1>
+<div id="fases"></div>
 <button class="btn" id="zoneWarn">✓ Todo en zona</button><button class="btn" id="undo">↶ Deshacer</button><button class="btn" id="redo">↷ Rehacer</button><button class="btn p" id="save">Guardar para Claude</button></header>
 <main>
 <div id="left">
@@ -59,9 +60,9 @@
  <div id="tr"><button class="btn" id="loop">Loop</button><button class="btn on" id="snd">Sonido</button><button class="btn" id="zn">Zona</button></div>
  <div style="color:#777;font-size:11px;text-align:center;max-width:324px">Vista previa sobre tus clips reales. Los cortes se marcan en la pestaña Cortes y el video sale desde Final.</div>
 </div>
-<div id="right">
  <div id="tlw"><canvas id="tl" height="92"></canvas>
   <div class="leg"><span><i style="background:#ddd"></i>palabras</span><span><i style="background:#ff4d8d"></i>títulos</span><span><i style="background:#3ccf6e"></i>CV en pantalla</span><span><i style="background:#ffc83d"></i>transiciones</span><span><i style="background:#555"></i>clips</span></div></div>
+<div id="right">
  <nav id="nav"></nav>
  <div id="panel"></div>
 </div>
