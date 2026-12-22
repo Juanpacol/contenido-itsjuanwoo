@@ -4,6 +4,7 @@ videos/*
 *.mov
 node_modules/
 .venv-earshot/
+.venv-scenedetect/
 referencias/*
 !referencias/.gitkeep
 .venv-whisperx/

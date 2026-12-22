@@ -59,17 +59,21 @@ def medir(img):
             "x_centro": round(float(xs.min() + xs.max()) / 2 / w, 3), "y_centro": round(float(ys.min() + ys.max()) / 2 / h, 3),
             "lineas": [{"alto_frac": round((b - a) / h, 3)} for a, b in lineas]}
 
+def medir_tramos(v, tramos):
+    res = []
+    for t in tramos:
+        img = cuadro(v, t["medido_en"])
+        if img is None: continue
+        res.append({"n": t["n"], "inicio": t["inicio"], "dur": t["dur"], **medir(img)})
+    return res
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("video"); ap.add_argument("--analisis")
     a = ap.parse_args()
     v = pathlib.Path(a.video)
     ana = pathlib.Path(a.analisis) if a.analisis else v.with_suffix("") / "analisis.json"
     if not ana.exists(): sys.exit("falta %s: corre analizar_reel.py primero" % ana)
-    res = []
-    for t in json.load(open(ana))["tramos"]:
-        img = cuadro(v, t["medido_en"])
-        if img is None: continue
-        res.append({"n": t["n"], "inicio": t["inicio"], "dur": t["dur"], **medir(img)})
+    res = medir_tramos(v, json.load(open(ana))["tramos"])
     (ana.parent / "pantallas.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     for r in res:
         if r["tipo"] == "pantalla-de-color":
@@ -78,4 +82,5 @@ def main():
             print("%2d %6.2fs %5.2fs %s %s" % (r["n"], r["inicio"], r["dur"], r["tipo"], r.get("fondo", "")))
     print("pantallas:", sum(r["tipo"].startswith("pantalla") for r in res), "de", len(res))
 
-main()
+if __name__ == "__main__":
+    main()

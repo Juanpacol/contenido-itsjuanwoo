@@ -83,19 +83,11 @@ def libreria():
             pass
     return out
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("video"); ap.add_argument("--analisis"); ap.add_argument("--n", type=int, default=30)
-    ap.add_argument("--salida")
-    a = ap.parse_args()
-    v = pathlib.Path(a.video)
-    ana = pathlib.Path(a.analisis) if a.analisis else v.with_suffix("") / "analisis.json"
-    if not ana.exists(): sys.exit("falta %s: corre analizar_reel.py primero" % ana)
-    ons = json.load(open(ana))["sonido_fuerte"][: a.n]
+def medir_golpes(v, onsets):
     audio = leer(v)
     lib = libreria()
     res = []
-    for t in ons:
+    for t in onsets:
         i = int(max(t - 0.03, 0) * SR)
         seg = audio[i: i + int(VENT * SR)]
         r, L = rasgos(seg)
@@ -110,10 +102,23 @@ def main():
             h = huella(L)
         sc = sorted(((float(h @ hl), n) for n, _, hl in lib), reverse=True)[:3]
         res.append({"t": t, **r, "parecidos": [{"sonido": n, "coseno": round(s, 2)} for s, n in sc]})
+    return res
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("video"); ap.add_argument("--analisis"); ap.add_argument("--n", type=int, default=30)
+    ap.add_argument("--salida")
+    a = ap.parse_args()
+    v = pathlib.Path(a.video)
+    ana = pathlib.Path(a.analisis) if a.analisis else v.with_suffix("") / "analisis.json"
+    if not ana.exists(): sys.exit("falta %s: corre analizar_reel.py primero" % ana)
+    ons = json.load(open(ana))["sonido_fuerte"][: a.n]
+    res = medir_golpes(v, ons)
     sal = pathlib.Path(a.salida) if a.salida else ana.parent / "sonidos.json"
     sal.write_text(json.dumps(res, ensure_ascii=False, indent=1))
     for r in res:
         print("%6.2fs  %-30s ataque %3dms dur %3dms  ~ %s" % (r["t"], r["tipo"], r["ataque_ms"], r["duracion_ms"],
               ", ".join("%s %.2f" % (p["sonido"], p["coseno"]) for p in r["parecidos"][:2])))
 
-main()
+if __name__ == "__main__":
+    main()
