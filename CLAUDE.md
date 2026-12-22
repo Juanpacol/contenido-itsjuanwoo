@@ -28,6 +28,10 @@ Recetas propias: al terminar un video que quedó como a Juan Pablo le gusta, `py
 
 Reglas de edición: knowledge/reglas-edicion.md; `python3 tools/calidad/reglas.py <slug>` las comprueba (solo lee). Las correcciones manuales se anotan en knowledge/correcciones.md.
 
+Medidas de un referente: `python3 tools/medidas.py referencias/<nombre>.mp4` escribe referencias/<nombre>/medidas.json por capas (solo lee el reel; `--sonido` corre Demucs; PySceneDetect es opcional en .venv-scenedetect).
+
+Borrador de receta: `python3 tools/receta_desde_medidas.py referencias/<nombre>/medidas.json --id <id>` genera un borrador v2 con lo medido por código (ritmo, pausa máxima); las 9 piezas quedan sin clasificar (null aquí no significa apagada). No toca recetas/index.json.
+
 Flujo de referentes: cuando Juan Pablo comparte un reel, solo se mira la referencia, se copia el efecto y se deja en el catálogo del Estudio (pieza + receta), comparándolo con la referencia y guardando su imagen de vista previa (miniatura) para identificarla. No se aplica al video que está editando, no se hornea, no se renderiza, no se procesan clips de su video y no se ofrece nada de eso, salvo que lo pida. Regla completa en knowledge/biblioteca-estilos.md ("Regla del flujo de referentes").
 
 Repo layout: ideas/, guiones/, videos/, assets/, publicados/, knowledge/. One script in guiones/ and one folder in videos/ per video, same slug.
