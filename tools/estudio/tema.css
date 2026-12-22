@@ -75,3 +75,17 @@ textarea{height:90px}
 #fases button:hover,#fases button.on{color:var(--ui-text)}
 #fases .n{background:var(--ui-coral);color:#2a0f0a;border-radius:var(--ui-pill);padding:0 6px;margin-left:6px;font-size:10px;font-weight:700}
 header h1{margin-right:auto}
+
+/* ---------- ayuda bajo pedido (botón ?) ---------- */
+body:not(.con-ayuda) :is(.ayuda,.atajos,#left>div:last-child){display:none}
+.ayuda{background:var(--ui-surface);border:1px solid var(--ui-ring);border-radius:var(--ui-radio-s);padding:8px 12px;margin:6px 0 4px;color:var(--ui-text-2)}
+
+.menu{position:relative}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:15;width:250px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--ui-surface-2);border-radius:var(--ui-radio-s);box-shadow:0 0 0 1px var(--ui-ring-2),var(--ui-sombra)}
+
+/* ---------- tarjetas ---------- */
+.c .mini{display:block;width:100%;height:96px;object-fit:contain;background:var(--ui-mini);border-radius:var(--ui-radio-s);margin-bottom:8px}
+.c .t{padding-right:46px}.c .mini+.t{padding-right:0}
+.c .acc{position:absolute;top:7px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity var(--ui-t1) var(--ui-curva)}
+.c:hover .acc,.c:focus-within .acc,.c .acc.fija{opacity:1}
+.c .acc button{width:22px;height:22px;padding:0;border:0;border-radius:var(--ui-pill);background:var(--ui-glass);cursor:pointer;font-size:12px}
