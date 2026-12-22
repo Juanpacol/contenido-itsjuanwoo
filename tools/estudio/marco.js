@@ -52,7 +52,7 @@
 
   // ---------- línea de tiempo: nombres de pista a la izquierda y bloques con texto ----------
   // [nombre, alto en px, color]
-  const PISTAS = [["", 16], ["Subtítulos", 24, "#bb9af7"], ["Títulos", 20, "#ff9e64"], ["Pantallas", 20, "#7dcfff"], ["Cambios", 14, "#e0af68"], ["Tú", 34], ["Sonido", 24, "#a9b1d6"]];
+  const PISTAS = [["", 16], ["Subtítulos", 24, "#3d59a1"], ["Títulos", 20, "#ff9e64"], ["Pantallas", 20, "#7dcfff"], ["Cambios", 14, "#e0af68"], ["Tú", 34], ["Sonido", 24, "#a9b1d6"]];
   const HUECO = 3, ALTO = PISTAS.reduce((s, p) => s + p[1] + HUECO, 0), Y = {};
   PISTAS.reduce((y, [n, h]) => (Y[n] = [y, h], y + h + HUECO), 0);
   const nombres = document.createElement("div"); nombres.id = "tln";
@@ -94,7 +94,7 @@
     const bloque = (pista, a, b, texto) => {
       const [y, h] = Y[pista], color = PISTAS.find(p => p[0] == pista)[2], x = X(a) + 1, an = X(b - a) - 2;
       caja(x, y + 2, an, h - 4, 7, color); if (!texto || an < 26) return;
-      cx.save(); cx.beginPath(); cx.rect(x, y, an - 5, h); cx.clip(); cx.fillStyle = "#16161e"; cx.font = "600 11px Inter,system-ui"; cx.textBaseline = "middle"; cx.fillText(texto, x + 7, y + h / 2); cx.restore();
+      cx.save(); cx.beginPath(); cx.rect(x, y, an - 5, h); cx.clip(); cx.fillStyle = color == "#3d59a1" ? "#fff" : "#16161e"; cx.font = "600 11px Inter,system-ui"; cx.textBaseline = "middle"; cx.fillText(texto, x + 7, y + h / 2); cx.restore();
     };
     // regla de tiempo
     const paso = [1, 2, 5, 10, 15, 30, 60].find(s => X(s) >= 56) || 60;
