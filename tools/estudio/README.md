@@ -40,7 +40,7 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 
 ## Cómo está armado el Estudio
 
-`estudio.html` solo tiene la estructura y el CSS. El código vive en módulos que se cargan en este orden (todos en `tools/estudio/`, planos porque el servidor solo sirve ese nivel):
+`estudio.html` tiene la estructura y el CSS del cuadro de video; el CSS del marco está en `tema.css` (no toca el cuadro y no cuenta en la huella). El código vive en módulos que se cargan en este orden (todos en `tools/estudio/`, planos porque el servidor solo sirve ese nivel):
 
 | Archivo | Qué contiene |
 |---|---|

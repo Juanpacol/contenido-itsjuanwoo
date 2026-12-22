@@ -1,6 +1,6 @@
 # Estilo visual de la interfaz del Estudio (borrador de dirección, 2026-12-22)
 
-Sale de dos fuentes: el portafolio de Juan Pablo (repo `Juanpacol/mi-portfolio`, Next.js + framer-motion + Tailwind, leído como código; REA no aporta nada útil aquí porque está hecho para ingeniería inversa de apps, no para estilos) y el reel de un editor de referencia (`knowledge/ui-referencia-estudio.md`, análisis de Antigravity). Es una dirección: no hay código del Estudio cambiado.
+Sale de dos fuentes: el portafolio de Juan Pablo (repo `Juanpacol/mi-portfolio`, Next.js + framer-motion + Tailwind, leído como código; REA no aporta nada útil aquí porque está hecho para ingeniería inversa de apps, no para estilos) y el reel de un editor de referencia (`knowledge/ui-referencia-estudio.md`, análisis de Antigravity). La dirección ya está aplicada en `tools/estudio/tema.css` (solo tema oscuro).
 
 ## 1. Lo que usa el portafolio (con su origen)
 
