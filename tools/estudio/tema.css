@@ -106,3 +106,10 @@ details:not(.menu)[open]::details-content{block-size:auto}
 .etapas .actual{color:var(--ui-text)}.etapas .actual::before{background:var(--ui-degradado);animation:ui-pulso 1.4s var(--ui-curva) infinite}
 .etapas .fallo{color:var(--ui-danger)}.etapas .fallo::before{background:var(--r)}
 @keyframes ui-pulso{50%{opacity:.45}}
+
+/* ---------- línea de tiempo abajo, a todo el ancho ---------- */
+main{grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"left right" "tlw tlw"}
+#tlw{border-bottom:0;border-top:1px solid var(--ui-ring);padding:8px 14px;background:var(--ui-surface)}
+#tl{height:112px}
+/* en pantallas bajas el video y sus controles no caben encima: la línea de tiempo queda solo bajo el panel */
+@media (max-height:919px){main{grid-template-areas:"left right" "left tlw"}}
