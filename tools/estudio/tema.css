@@ -93,3 +93,8 @@ body:not(.con-ayuda) :is(.ayuda,.atajos,#left>div:last-child){display:none}
 /* ---------- entradas (solo al cambiar de pestaña o fase) ---------- */
 #panel.cambio>:not(.gr),#panel.cambio .gr>.c{animation:ui-entra var(--ui-t2) var(--ui-curva) backwards}
 #panel.cambio .gr>.c:nth-child(2){animation-delay:40ms}#panel.cambio .gr>.c:nth-child(3){animation-delay:80ms}#panel.cambio .gr>.c:nth-child(4){animation-delay:120ms}#panel.cambio .gr>.c:nth-child(n+5){animation-delay:160ms}
+
+/* ---------- acordeones (donde el navegador no lo soporta, abren sin animar) ---------- */
+:root{interpolate-size:allow-keywords}
+details:not(.menu)::details-content{block-size:0;overflow:hidden;transition:block-size var(--ui-t2) var(--ui-curva),content-visibility var(--ui-t2) allow-discrete}
+details:not(.menu)[open]::details-content{block-size:auto}
