@@ -308,6 +308,10 @@ def capa_subtitulos(ctx):
     except RuntimeError as e:
         return {"fuente": [], "datos": {}, "no_medido": [nm("*", str(e))]}
     fps = 10; pal = (ctx.get("transcripcion") or {}).get("palabras") or []
+    # una transcripción con muy pocas palabras para la duración (música encima, idioma mal detectado) descartaría subtítulos reales: no se usa para filtrar
+    voz_pobre = bool(pal) and len(pal) < 0.8 * len(frames) / fps
+    n_voz = len(pal)
+    if voz_pobre: pal = []
     ini = lambda sg: sg["ini"] / fps
     def validos(segs): return [sg for sg in segs if coincide_con_voz(sg["texto"], ini(sg) + (sg["fin"] - sg["ini"] + 1) / fps / 2, pal)] if pal else segs
     mejor = (0, None)
@@ -336,7 +340,8 @@ def capa_subtitulos(ctx):
             d["color_texto"] = ra.hexa(np.median(np.array(cols), axis=0)); d["color_texto_muestras"] = len(cols)
     except Exception as e:
         falta.append(nm("color_texto", f"no se pudo medir el color del texto: {e}"))
-    if not pal: falta.append(nm("filtro_por_voz", "sin transcripción no se puede descartar texto que no es subtítulo (capturas, menús): en reels mezclados la precisión medida baja a 32-40 %"))
+    if voz_pobre: falta.append(nm("filtro_por_voz", f"la transcripción tiene solo {n_voz} palabras para {len(frames) / fps:.0f} s: no se filtró por voz y puede colarse texto de capturas o menús", "mide de nuevo con --idioma en|es --forzar"))
+    elif not pal: falta.append(nm("filtro_por_voz", "sin transcripción no se puede descartar texto que no es subtítulo (capturas, menús): en reels mezclados la precisión medida baja a 32-40 %"))
     return {"fuente": ["vision (macOS) 10 cuadros por segundo"] + (["whisper (filtro por voz)"] if pal else []), "datos": d,
             "no_medido": falta + [nm("cobertura_temporal", "el reconocimiento se pierde algunos cuadros: en 45 de 50 instantes de control sin segmento había subtítulo visible; el conteo y las duraciones son cotas"),
                                   nm("caja_de_fondo", "no se mide: la heurística probada en 19 estilos dibujados no separa una pastilla de una sombra o un brillo (ver rasgos_texto.py)"), nm("color_texto_umbral", "color = mediana de los píxeles a 60 o más de luminosidad de la mediana (umbral propio, sin medir en reels); el texto oscuro sobre fondo claro sale algo más claro"), nm("subtitulos[].texto", "el texto se lee mal con fuentes estilizadas; solo las cajas son fiables"),
