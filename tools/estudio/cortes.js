@@ -90,12 +90,18 @@ function bindRender(P) {
   const a = P.querySelector("#rGo"), b = P.querySelector("#rRev"); if (a) a.onclick = () => go(false); if (b) b.onclick = () => go(true);
   vigilarRender(true);
 }
+// las etapas salen de las líneas «== n/5» de tools/video.sh
+const ETAPAS = ["Cortes", "Sincronizar", "Hornear", "Validar", "Render"];
+function etapasHTML(s) {
+  const n = parseInt(s.paso) || 0, bien = !s.corriendo && s.codigo === 0;
+  return n ? `<ol class="etapas">${ETAPAS.map((t, i) => `<li class="${bien || i + 1 < n ? "hecha" : i + 1 == n ? (s.corriendo ? "actual" : "fallo") : ""}">${t}</li>`).join("")}</ol>` : "";
+}
 async function vigilarRender(unaVez) {
   clearTimeout(RPOLL); const s = await fetch("/api/render").then(r => r.json()).catch(() => null); const o = $("#rOut"); if (!s) return;
   if (o && (s.corriendo || s.cola.length)) {
     const fin = !s.corriendo, bien = fin && s.codigo === 0;
-    o.innerHTML = `<div class="av ${bien ? "okk" : ""}" style="${fin && !bien && s.codigo != null ? "background:var(--ui-danger-bg);border-color:var(--ui-danger-ring);color:var(--ui-danger)" : ""}">${s.corriendo ? "⏳ Trabajando: " + (s.paso || "arrancando") : bien ? "✓ Terminado" : s.codigo != null ? "✕ Se detuvo: revisa el detalle" : "Último proceso"}${s.mp4 ? ` · <a href="${s.mp4}" target="_blank" style="color:inherit">abrir ${s.mp4.split("/").pop()}</a>` : ""}</div>
-     <details ${fin && !bien ? "open" : ""}><summary style="cursor:pointer;color:var(--ui-text-3)">Detalle</summary><pre style="white-space:pre-wrap;background:var(--ui-input);border:1px solid var(--ui-ring-2);border-radius:8px;padding:8px;font-size:11px;color:var(--ui-text-2)">${s.cola.join("\n").replace(/</g, "&lt;")}</pre></details>`;
+    const abierto = o.querySelector("details")?.open; o.innerHTML = etapasHTML(s) + `<div class="av ${bien ? "okk" : ""}" style="${fin && !bien && s.codigo != null ? "background:var(--ui-danger-bg);border-color:var(--ui-danger-ring);color:var(--ui-danger)" : ""}">${s.corriendo ? "⏳ Trabajando: " + (s.paso || "arrancando") : bien ? "✓ Terminado" : s.codigo != null ? "✕ Se detuvo: revisa el detalle" : "Último proceso"}${s.mp4 ? ` · <a href="${s.mp4}" target="_blank" style="color:inherit">abrir ${s.mp4.split("/").pop()}</a>` : ""}</div>
+     <details ${abierto || (fin && !bien) ? "open" : ""}><summary style="cursor:pointer;color:var(--ui-text-3)">Detalle</summary><pre style="white-space:pre-wrap;background:var(--ui-input);border:1px solid var(--ui-ring-2);border-radius:8px;padding:8px;font-size:11px;color:var(--ui-text-2)">${s.cola.join("\n").replace(/</g, "&lt;")}</pre></details>`;
   }
   if (s.corriendo) RPOLL = setTimeout(() => vigilarRender(), 1500); else if (!unaVez) cargarEstado();
 }

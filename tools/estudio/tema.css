@@ -98,3 +98,11 @@ body:not(.con-ayuda) :is(.ayuda,.atajos,#left>div:last-child){display:none}
 :root{interpolate-size:allow-keywords}
 details:not(.menu)::details-content{block-size:0;overflow:hidden;transition:block-size var(--ui-t2) var(--ui-curva),content-visibility var(--ui-t2) allow-discrete}
 details:not(.menu)[open]::details-content{block-size:auto}
+
+/* ---------- progreso del render por etapas ---------- */
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;padding:0;list-style:none;font-size:11px;color:var(--ui-text-3)}
+.etapas li::before{content:"";display:block;height:4px;margin-bottom:5px;border-radius:var(--ui-pill);background:var(--ui-surface-3)}
+.etapas .hecha{color:var(--ui-lima)}.etapas .hecha::before{background:var(--ui-lima)}
+.etapas .actual{color:var(--ui-text)}.etapas .actual::before{background:var(--ui-degradado);animation:ui-pulso 1.4s var(--ui-curva) infinite}
+.etapas .fallo{color:var(--ui-danger)}.etapas .fallo::before{background:var(--r)}
+@keyframes ui-pulso{50%{opacity:.45}}
