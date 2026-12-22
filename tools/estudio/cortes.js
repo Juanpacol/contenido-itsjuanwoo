@@ -31,20 +31,20 @@ function cortesHTML() {
   if (CORTADO) return `<h3>Cortes</h3><div class="av">Estás viendo el video ya cortado. Los cortes se editan sobre las tomas completas.</div><a class="btn p" href="estudio.html" style="text-decoration:none">Abrir sin cortar para editar cortes</a>`;
   const sucio = JSON.stringify(CUT) != CUT_OK;
   const total0 = CLIPS.reduce((s, c) => s + c.dur, 0), total1 = CLIPS.reduce((s, c) => s + durTras(c), 0);
-  let h = `<h3>Cortes</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><b>${seg(total0)} → ${seg(total1)}</b><span style="color:#888">(${seg(total0 - total1)} menos)</span>
+  let h = `<h3>Cortes</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0"><b>${seg(total0)} → ${seg(total1)}</b><span style="color:var(--ui-text-3)">(${seg(total0 - total1)} menos)</span>
    <button class="btn" id="cPausas">Quitar pausas largas</button><button class="btn p" id="cGuardar" ${sucio ? "" : "disabled"}>${sucio ? "Guardar cortes" : "✓ Cortes guardados"}</button></div>
-   <p style="color:#888;margin:4px 0">Clic en una palabra: el video salta ahí. Clic en una palabra y luego <b>Shift + clic</b> en otra: quita ese tramo (o lo devuelve si ya estaba quitado). Clic en ⏸ quita o devuelve una pausa. Las palabras en amarillo son posibles muletillas: escúchalas antes de quitarlas. Al reproducir, los tramos quitados se saltan.</p>`;
+   <p style="color:var(--ui-text-3);margin:4px 0">Clic en una palabra: el video salta ahí. Clic en una palabra y luego <b>Shift + clic</b> en otra: quita ese tramo (o lo devuelve si ya estaba quitado). Clic en ⏸ quita o devuelve una pausa. Las palabras en amarillo son posibles muletillas: escúchalas antes de quitarlas. Al reproducir, los tramos quitados se saltan.</p>`;
   for (const c of CLIPS) {
     h += `<h3>${c.id} · ${seg(c.dur)} → ${seg(durTras(c))}</h3>`;
     if (NEGRO[c.id]) { h += `<div class="av">Este clip se reemplaza por ${seg(NEGRO[c.id])} de negro (cierre).</div>`; continue }
     h += `<div style="line-height:2;font-size:14px">` + piezas(c).map(p => {
       const q = enCorte(c.id, p.a, p.b);
-      if (p.pausa) return `<span data-cp="${c.id}|${p.a}|${p.b}" title="Pausa de ${seg(p.d)}" style="cursor:pointer;padding:1px 6px;margin:0 2px;border-radius:5px;font-size:11px;${q ? "background:#3a1418;color:#f08a94;text-decoration:line-through" : p.d > 0.8 ? "background:#2b2410;color:#f3d27a" : "background:#1c1c20;color:#888"}">⏸ ${seg(p.d)}</span>`;
+      if (p.pausa) return `<span data-cp="${c.id}|${p.a}|${p.b}" title="Pausa de ${seg(p.d)}" style="cursor:pointer;padding:1px 6px;margin:0 2px;border-radius:5px;font-size:11px;${q ? "background:var(--ui-danger-bg);color:var(--ui-danger);text-decoration:line-through" : p.d > 0.8 ? "background:var(--ui-warn-bg);color:var(--ui-warn)" : "background:var(--ui-surface);color:var(--ui-text-3)"}">⏸ ${seg(p.d)}</span>`;
       const mul = MULETILLAS.includes(normW(p.t)), an = ANCLA && ANCLA.id == c.id && ANCLA.a == p.a;
-      return `<span data-cw="${c.id}|${p.a}|${p.b}" style="cursor:pointer;padding:1px 2px;border-radius:4px;${q ? "color:#f08a94;text-decoration:line-through;opacity:.7" : mul ? "color:#ffe14d" : ""}${an ? ";outline:1px solid #E11D2E" : ""}">${p.t}</span>`
+      return `<span data-cw="${c.id}|${p.a}|${p.b}" style="cursor:pointer;padding:1px 2px;border-radius:4px;${q ? "color:var(--ui-danger);text-decoration:line-through;opacity:.7" : mul ? "color:var(--y)" : ""}${an ? ";outline:1px solid var(--r)" : ""}">${p.t}</span>`
     }).join(" ") + `</div>`;
     const rs = CUT[c.id] || [];
-    if (rs.length) h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">` + rs.map((r, i) => `<span class="btn" style="cursor:default">${seg(r[0])}–${seg(r[1])} <a data-cv="${c.id}|${i}" title="Escuchar" style="cursor:pointer">▶</a> <a data-cx="${c.id}|${i}" title="Devolver" style="cursor:pointer;color:#f08a94">✕</a></span>`).join("") + `</div>`;
+    if (rs.length) h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">` + rs.map((r, i) => `<span class="btn" style="cursor:default">${seg(r[0])}–${seg(r[1])} <a data-cv="${c.id}|${i}" title="Escuchar" style="cursor:pointer">▶</a> <a data-cx="${c.id}|${i}" title="Devolver" style="cursor:pointer;color:var(--ui-danger)">✕</a></span>`).join("") + `</div>`;
   }
   return h;
 }
@@ -83,7 +83,7 @@ if (typeof drawTL == "function") { const _dt = drawTL; drawTL = function () { _d
 // ---------- render desde el Estudio ----------
 function renderHTML() {
   return `<h3>Sacar el video</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="rGo">Guardar y renderizar</button><button class="btn" id="rRev">Solo revisar (sin render, ~20 s)</button></div>
-  <p style="color:#888">Corre <code>tools/video.sh</code>: aplica los cortes guardados, hornea tu selección, valida y renderiza (unos 3 minutos). Puedes seguir usando el Estudio mientras tanto.</p><div id="rOut"></div>`;
+  <p style="color:var(--ui-text-3)">Corre <code>tools/video.sh</code>: aplica los cortes guardados, hornea tu selección, valida y renderiza (unos 3 minutos). Puedes seguir usando el Estudio mientras tanto.</p><div id="rOut"></div>`;
 }
 function bindRender(P) {
   const go = async sin => { await save(); const r = await fetch("/api/render", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sinRender: sin }) }).then(r => r.json()).catch(() => ({ ok: false, error: "Abre el Estudio desde su servidor (python3 server.py)." })); if (!r.ok) { $("#rOut").innerHTML = `<div class="av">${r.error}</div>`; return } vigilarRender() };
@@ -94,8 +94,8 @@ async function vigilarRender(unaVez) {
   clearTimeout(RPOLL); const s = await fetch("/api/render").then(r => r.json()).catch(() => null); const o = $("#rOut"); if (!s) return;
   if (o && (s.corriendo || s.cola.length)) {
     const fin = !s.corriendo, bien = fin && s.codigo === 0;
-    o.innerHTML = `<div class="av ${bien ? "okk" : ""}" style="${fin && !bien && s.codigo != null ? "background:#2a1010;border-color:#7a2c2c;color:#f0a0a0" : ""}">${s.corriendo ? "⏳ Trabajando: " + (s.paso || "arrancando") : bien ? "✓ Terminado" : s.codigo != null ? "✕ Se detuvo: revisa el detalle" : "Último proceso"}${s.mp4 ? ` · <a href="${s.mp4}" target="_blank" style="color:inherit">abrir ${s.mp4.split("/").pop()}</a>` : ""}</div>
-     <details ${fin && !bien ? "open" : ""}><summary style="cursor:pointer;color:#888">Detalle</summary><pre style="white-space:pre-wrap;background:#0f0f11;border:1px solid #333;border-radius:8px;padding:8px;font-size:11px;color:#bbb">${s.cola.join("\n").replace(/</g, "&lt;")}</pre></details>`;
+    o.innerHTML = `<div class="av ${bien ? "okk" : ""}" style="${fin && !bien && s.codigo != null ? "background:var(--ui-danger-bg);border-color:var(--ui-danger-ring);color:var(--ui-danger)" : ""}">${s.corriendo ? "⏳ Trabajando: " + (s.paso || "arrancando") : bien ? "✓ Terminado" : s.codigo != null ? "✕ Se detuvo: revisa el detalle" : "Último proceso"}${s.mp4 ? ` · <a href="${s.mp4}" target="_blank" style="color:inherit">abrir ${s.mp4.split("/").pop()}</a>` : ""}</div>
+     <details ${fin && !bien ? "open" : ""}><summary style="cursor:pointer;color:var(--ui-text-3)">Detalle</summary><pre style="white-space:pre-wrap;background:var(--ui-input);border:1px solid var(--ui-ring-2);border-radius:8px;padding:8px;font-size:11px;color:var(--ui-text-2)">${s.cola.join("\n").replace(/</g, "&lt;")}</pre></details>`;
   }
   if (s.corriendo) RPOLL = setTimeout(() => vigilarRender(), 1500); else if (!unaVez) cargarEstado();
 }
