@@ -12,6 +12,11 @@
   /* acentos por función */
   --ui-lila:#D8C8FF;--ui-celeste:#7EC8F2;--ui-lima:#D9F25C;--ui-coral:#FF9E8A;
   --ui-degradado:linear-gradient(120deg,#7EC8F2,#D8C8FF 52%,#FF9E8A);
+  --ui-on-lila:#16121f;--ui-mini:#808080;
+  /* estados: texto, anillo y fondo */
+  --ui-lima-ring:rgba(217,242,92,.34);--ui-lima-bg:rgba(217,242,92,.12);
+  --ui-warn:#FFD54A;--ui-warn-ring:rgba(255,213,74,.34);--ui-warn-bg:rgba(255,213,74,.14);
+  --ui-danger:#ff9aa4;--ui-danger-ring:rgba(225,29,46,.45);--ui-danger-bg:rgba(225,29,46,.16);
   /* forma y movimiento */
   --ui-radio-s:12px;--ui-radio-m:16px;--ui-radio-l:28px;--ui-pill:999px;
   --ui-sombra:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.28);
