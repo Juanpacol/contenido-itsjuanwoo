@@ -17,17 +17,13 @@
     "impacto"
    ],
    "cta": "cta-visor",
-   "tarj": "ninguna",
-   "stk": "ninguno",
+   "tarj": "evidencia",
+   "stk": null,
    "base": "pop",
    "color": "natural",
    "pal": "hibrida",
    "logos": "si",
-   "recurso": [
-    "tarjeta-recurso",
-    "contador-seccion",
-    "etiquetas-recurso"
-   ],
+   "recurso": [],
    "subY": 1150,
    "titleY": 300
   },
@@ -123,7 +119,10 @@
   "esquema": 2,
   "origen": "referente",
   "nombre": "@allenvert",
-  "fuente": "https://www.instagram.com/reel/Dgs_2S1IDz-/"
+  "fuente": "https://www.instagram.com/reel/Dgs_2S1IDz-/",
+  "falta": [
+   "Tarjetas que flotan sobre las manos: se usa «Pruebas en pantalla», que se parece pero no queda en el mismo sitio."
+  ]
  },
  {
   "id": "allenvert-camino",
@@ -136,25 +135,21 @@
    "sub": "una-palabra",
    "title": "kicker-serif",
    "trans": "corte-limpio",
-   "cv": "fondo-difuminado",
+   "cv": null,
    "face": [],
    "sfx": [
     "whoosh",
     "impacto",
     "tarjeta"
    ],
-   "cta": "cta-visor",
+   "cta": "cta-firma",
    "tarj": "evidencia",
-   "stk": "ninguno",
+   "stk": null,
    "base": "pop",
    "color": "natural",
    "pal": "hibrida",
    "logos": "si",
-   "recurso": [
-    "tarjeta-recurso",
-    "contador-seccion",
-    "etiquetas-recurso"
-   ],
+   "recurso": [],
    "subY": 1150,
    "titleY": 300
   },
@@ -212,7 +207,10 @@
   "esquema": 2,
   "origen": "referente",
   "nombre": "@@allenvert",
-  "fuente": "https://www.instagram.com/reel/DgJsDBaown4/"
+  "fuente": "https://www.instagram.com/reel/DgJsDBaown4/",
+  "falta": [
+   "Tarjeta pequeña de la cuenta con foto: se usa «Tarjeta de firma», parecida."
+  ]
  },
  {
   "id": "pikacodes-ia",
@@ -232,18 +230,14 @@
     "campanita",
     "cristal"
    ],
-   "cta": "cta-negro",
-   "tarj": "ninguna",
-   "stk": "ninguno",
+   "cta": null,
+   "tarj": null,
+   "stk": null,
    "base": "pop",
    "color": "natural",
    "pal": "hibrida",
    "logos": "si",
-   "recurso": [
-    "tarjeta-recurso",
-    "contador-seccion",
-    "etiquetas-recurso"
-   ],
+   "recurso": [],
    "subY": 1150,
    "titleY": 300
   },
@@ -306,7 +300,11 @@
   "fuente": "https://www.instagram.com/reel/Dg8qfejo-E5/",
   "reglas_medibles": {
    "ritmo_plano_s": 2.2
-  }
+  },
+  "falta": [
+   "Imágenes pequeñas y memes sobre fondo negro.",
+   "Plano en círculo tipo ojo de pez."
+  ]
  },
  {
   "id": "thelondonfounder-gusto",
@@ -327,18 +325,14 @@
     "obturador",
     "tarjeta"
    ],
-   "cv": "resaltado-colores",
-   "cta": "cta-visor",
-   "stk": "ninguno",
+   "cv": null,
+   "cta": null,
+   "stk": null,
    "base": "pop",
    "color": "natural",
    "pal": "hibrida",
    "logos": "si",
-   "recurso": [
-    "tarjeta-recurso",
-    "contador-seccion",
-    "etiquetas-recurso"
-   ],
+   "recurso": [],
    "subY": 1150,
    "titleY": 300
   },
@@ -421,18 +415,14 @@
     "whoosh-papel"
    ],
    "title": "kicker-serif",
-   "cv": "resaltado-colores",
-   "cta": "cta-visor",
-   "tarj": "ninguna",
+   "cv": null,
+   "cta": null,
+   "tarj": null,
    "base": "pop",
    "color": "natural",
    "pal": "hibrida",
    "logos": "si",
-   "recurso": [
-    "tarjeta-recurso",
-    "contador-seccion",
-    "etiquetas-recurso"
-   ],
+   "recurso": [],
    "subY": 1150,
    "titleY": 300
   },
@@ -498,7 +488,12 @@
   "fuente": "https://www.instagram.com/reel/Deb92wnISDm/",
   "reglas_medibles": {
    "ritmo_plano_s": 0.9
-  }
+  },
+  "falta": [
+   "Grabaciones de pantalla con zoom entre tomas.",
+   "Cuadrícula final con el presentador en un círculo.",
+   "Efecto térmico sobre la silueta."
+  ]
  },
  {
   "id": "anywayjulia-100-dias",
@@ -521,18 +516,14 @@
    "stk": "rebote",
    "sub": "tech-bold",
    "title": "kicker-serif",
-   "cv": "resaltado-colores",
-   "cta": "cta-visor",
-   "tarj": "ninguna",
+   "cv": null,
+   "cta": null,
+   "tarj": null,
    "base": "pop",
    "color": "natural",
    "pal": "hibrida",
    "logos": "si",
-   "recurso": [
-    "tarjeta-recurso",
-    "contador-seccion",
-    "etiquetas-recurso"
-   ],
+   "recurso": [],
    "subY": 1150,
    "titleY": 300
   },
@@ -570,6 +561,10 @@
   "fuente": "https://www.instagram.com/share/F2NiNx3RZ",
   "reglas_medibles": {
    "ritmo_plano_s": 2.14
-  }
+  },
+  "falta": [
+   "Persona recortada como muñeco sobre fondo de color o de calle.",
+   "Objetos y capturas animados sobre pantallas de color."
+  ]
  }
 ]

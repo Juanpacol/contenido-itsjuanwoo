@@ -151,7 +151,7 @@ El servidor escribe a disco por trozos (nunca el archivo entero en memoria), ace
 - `.venv-whisperx/bin/python tools/alinear_original.py <slug>` ajusta con el audio los tiempos de `estudio-data.json` (útil cuando una palabra aparece lejos de donde se dice). Si WhisperX no ubica alguna palabra del clip, lo deja como estaba.
 
 ## Formato de receta (v2)
-Los referentes (`recetas/index.json`) y las recetas propias (`recetas-propias.json`) usan un solo formato; `python3 tools/receta_esquema.py validar` lo comprueba y `migrar` pasa una receta v1 a v2 (rellena con los valores por defecto del Estudio lo que ella no declara). Solo lee, salvo `migrar --escribir`.
+Los referentes (`recetas/index.json`) y las recetas propias (`recetas-propias.json`) usan un solo formato; `python3 tools/receta_esquema.py validar` lo comprueba y `migrar` pasa una receta v1 a v2 (lo que ella no declara queda apagado con `null`: una receta solo lleva lo que tiene su reel; los ajustes salen de los valores por defecto y `recurso` queda vacío). El campo opcional `falta` lista lo que el reel hace y el catálogo todavía no tiene. Solo lee, salvo `migrar --escribir`.
 - `esquema: 2`, `id`, `nombre`, `origen` (`"referente"` o `"propia"`) y `fuente` opcional (el link, `"video <slug>"` o `"archivo"`).
 - `piezas` trae **siempre** las 9 categorías (`sub, title, trans, face, cv, cta, tarj, stk, sfx`) y los 7 ajustes (`base, color, pal, logos, recurso, subY, titleY`). En una categoría, `null` significa **apagada**; en `face` y `sfx`, `null` y `[]` también. Los ajustes no aceptan `null`. `tlf` es opcional (si falta, al aplicar todo queda vacío).
 - Al aplicar, el Estudio traduce `null` a la pieza «ninguna» de cada categoría (`NULO` en `nucleo.js` y en `receta_esquema.py`):

@@ -121,12 +121,13 @@ def errores_receta(r, cat):
     return err
 
 def migrar_v1(r):
-    """Pasa una receta v1 al formato v2 rellenando desde DEF_ESTILO lo que no declara (así se ve igual que hoy). Idempotente. [] se deja como está."""
+    """Pasa una receta v1 al formato v2. Una categoría que no declara queda apagada (null): la receta solo lleva lo que tiene su reel. Los ajustes salen de DEF_ESTILO y recurso queda vacío. Idempotente."""
     n = copy.deepcopy(r)
     if n.get("esquema") == 2: return n
     P = n.setdefault("piezas", {})
-    for k in CATEGORIAS + AJUSTES:
-        if k not in P: P[k] = copy.deepcopy(DEF_ESTILO[k])
+    for k in CATEGORIAS: P.setdefault(k, None)
+    for k in AJUSTES:
+        if k not in P: P[k] = [] if k == "recurso" else copy.deepcopy(DEF_ESTILO[k])
     n["esquema"] = 2
     n["origen"] = "referente"
     if not n.get("nombre") and n.get("creador"): n["nombre"] = "@" + n["creador"]
