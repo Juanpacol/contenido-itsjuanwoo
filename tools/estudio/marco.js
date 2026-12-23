@@ -132,4 +132,5 @@
   }
   window.onresize = () => { ajustar(); redibujar() };
   const listo = setInterval(() => { if (!CLIPS || !WORDS) return; clearInterval(listo); ajustar(); redibujar(); fotogramas().then(onda).finally(() => { window.MARCO_LISTO = true }) }, 100);
+  const ideas = document.createElement("script"); ideas.src = "_estudio/ideas.js"; document.body.appendChild(ideas);
 })();
