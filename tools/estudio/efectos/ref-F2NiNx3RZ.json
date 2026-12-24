@@ -1,0 +1,171 @@
+{
+ "reel": "ref-F2NiNx3RZ",
+ "fuente": "anyway.julia",
+ "estilo": [
+  "Cambios a golpe seco entre pantallas",
+  "Sans gruesa para la idea y serif delgada para el resto, palabra por palabra",
+  "Azul #74a8e2 como fondo y como color de énfasis"
+ ],
+ "piezas": [
+  {
+   "id": "saludo-globo-gris",
+   "nombre": "Saludo con globo y persona en gris",
+   "categoria": "efecto sobre ti",
+   "desde": 0,
+   "hasta": 3.37,
+   "que_hace": "Globo «hi», nombre grande; solo la persona pasa a blanco y negro; número gigante; la persona desaparece",
+   "que_pones": "toma fija, nombre, número",
+   "estado": "pendiente"
+  },
+  {
+   "id": "cuadro-encoge",
+   "nombre": "El video se encoge sobre negro",
+   "categoria": "transición",
+   "desde": 3.37,
+   "hasta": 4.77,
+   "que_hace": "El cuadro se reduce en dos saltos y el título se arma palabra por palabra",
+   "que_pones": "toma, pregunta corta",
+   "estado": "pendiente"
+  },
+  {
+   "id": "muneco-color",
+   "nombre": "Recorte sobre color con datos",
+   "categoria": "pantalla",
+   "desde": 4.77,
+   "hasta": 7.37,
+   "que_hace": "Figura recortada sobre azul; título, textos y tarjetas entran de golpe",
+   "que_pones": "foto o toma, textos, datos",
+   "estado": "pendiente"
+  },
+  {
+   "id": "muneco-lugar",
+   "nombre": "Recorte sobre foto de un lugar",
+   "categoria": "pantalla",
+   "desde": 7.37,
+   "hasta": 8.87,
+   "que_hace": "La misma figura y tarjetas; cambia solo el fondo; nombre del lugar abajo",
+   "que_pones": "foto del lugar",
+   "estado": "pendiente"
+  },
+  {
+   "id": "banda-objetos",
+   "nombre": "Banda que trae tus cosas",
+   "categoria": "pantalla",
+   "desde": 8.87,
+   "hasta": 15.63,
+   "que_hace": "Bandeja sobre rodillos acumula objetos; al final gris, borroso y texto grande",
+   "que_pones": "imágenes de objetos o capturas",
+   "estado": "pendiente"
+  },
+  {
+   "id": "franja-negro",
+   "nombre": "Foto en franja con palabra gigante",
+   "categoria": "título",
+   "desde": 15.63,
+   "hasta": 17.47,
+   "que_hace": "Foto apaisada sobre negro, serif arriba, palabra grande y serif abajo",
+   "que_pones": "foto, frase de tres partes",
+   "estado": "pendiente"
+  },
+  {
+   "id": "carpeta-correos",
+   "nombre": "Carpeta que suelta mensajes",
+   "categoria": "pantalla",
+   "desde": 17.47,
+   "hasta": 21.07,
+   "que_hace": "Cursor abre una carpeta y aparecen correos; luego frase por partes",
+   "que_pones": "capturas de mensajes",
+   "estado": "pendiente"
+  },
+  {
+   "id": "frase-escalonada",
+   "nombre": "Frase serif que se apila",
+   "categoria": "título",
+   "desde": 21.07,
+   "hasta": 23.33,
+   "que_hace": "A pantalla completa, una línea nueva por golpe y emoji al final",
+   "que_pones": "toma, frase",
+   "estado": "pendiente"
+  },
+  {
+   "id": "maleta",
+   "nombre": "Maleta que se abre con etiquetas",
+   "categoria": "pantalla",
+   "desde": 23.33,
+   "hasta": 25.0,
+   "que_hace": "Sobre blanco, la maleta se abre y muestra cifras",
+   "que_pones": "foto de objeto cerrado y abierto, cifras",
+   "estado": "pendiente"
+  },
+  {
+   "id": "franja-mensajes",
+   "nombre": "Franja con globos de mensajes",
+   "categoria": "pantalla",
+   "desde": 25.0,
+   "hasta": 26.93,
+   "que_hace": "Foto en franja y mensajes que aparecen arriba y abajo",
+   "que_pones": "toma o foto, mensajes",
+   "estado": "pendiente"
+  },
+  {
+   "id": "mensaje-sobre-foto",
+   "nombre": "Mensaje destacado sobre foto",
+   "categoria": "tarjeta",
+   "desde": 26.93,
+   "hasta": 29.63,
+   "que_hace": "Mensaje con frases resaltadas y serif más palabra grande",
+   "que_pones": "captura de mensaje, foto",
+   "estado": "pendiente"
+  },
+  {
+   "id": "casillero",
+   "nombre": "Casillero que se abre",
+   "categoria": "pantalla",
+   "desde": 29.63,
+   "hasta": 33.03,
+   "que_hace": "Casillero cerrado y luego abierto con contenido; cifra grande",
+   "que_pones": "foto cerrado y abierto, datos",
+   "estado": "pendiente"
+  },
+  {
+   "id": "palabras-alrededor",
+   "nombre": "Palabras repartidas alrededor",
+   "categoria": "título",
+   "desde": 33.03,
+   "hasta": 34.63,
+   "que_hace": "Palabras en distintos puntos sin tapar la cara",
+   "que_pones": "toma, frase",
+   "estado": "pendiente"
+  },
+  {
+   "id": "texto-curvo",
+   "nombre": "Texto curvo y paso a gris",
+   "categoria": "título",
+   "desde": 34.63,
+   "hasta": 37.0,
+   "que_hace": "Palabra en arco, contador; luego gris y dos palabras enormes",
+   "que_pones": "toma, cifra, frase",
+   "estado": "pendiente"
+  },
+  {
+   "id": "objeto-rompe",
+   "nombre": "Objeto que se rompe",
+   "categoria": "pantalla",
+   "desde": 37.0,
+   "hasta": 38.23,
+   "que_hace": "Sobre azul, el objeto se quiebra al decir la frase",
+   "que_pones": "foto entera y rota",
+   "estado": "pendiente"
+  },
+  {
+   "id": "torre-palabras",
+   "nombre": "Torre de palabras",
+   "categoria": "título",
+   "desde": 38.23,
+   "hasta": 40.73,
+   "que_hace": "Líneas que se apilan arriba; la última queda detrás de la persona",
+   "que_pones": "toma de cuerpo, frase",
+   "estado": "pendiente"
+  }
+ ]
+}

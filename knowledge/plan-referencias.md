@@ -1,6 +1,6 @@
 # Plan: rehacer el apartado de referencias
 
-Estado: propuesto, sin empezar. Se borra cuando esté terminado.
+Estado: hecha la galería con la extracción de piezas (un archivo por reel en `tools/estudio/efectos/`). Faltan construir piezas, comparar, aprobar y archivar las recetas. Se borra cuando esté terminado.
 
 ## 1. Qué cambia
 

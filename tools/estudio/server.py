@@ -13,14 +13,28 @@ LOG = "render/ultimo-proceso.log"
 PROC = None
 
 
-IDEAS = os.path.join(AQUI, "ideas-estado.json")  # decisiones sobre las fichas de idea, comunes a todos los videos
+IDEAS = os.path.join(AQUI, "ideas-estado.json")  # decisiones sobre las piezas de referencia, comunes a todos los videos
 
 
-def ideas():
+def referencias():
+    """Piezas de cada reel: las descritas en efectos/*.json (tools/efectos.py) y las fichas antiguas (tools/fichas.py)."""
     hechas = json.load(open(IDEAS)) if os.path.exists(IDEAS) else {}
-    out = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(RAIZ, "referencias", "*", "ideas.json")))]
+    def clip(reel, carpeta, archivo):
+        return f"/ref-clip/{reel}/{carpeta}/{archivo}" if os.path.isfile(os.path.join(RAIZ, "referencias", reel, carpeta, archivo)) else None
+    out = []
+    for f in sorted(glob.glob(os.path.join(AQUI, "efectos", "*.json"))):
+        r = json.load(open(f, encoding="utf-8"))
+        piezas = [{**p, "id": f"{r['reel']}:{p['id']}", "clip": clip(r["reel"], "efectos", p["id"] + ".mp4"),
+                   "tiempo": f"seg. {p['desde']:g} a {p['hasta']:g}"} for p in r["piezas"]]
+        out.append({"fuente": r.get("fuente") or r["reel"], "estilo": r.get("estilo", []), "piezas": piezas})
+    for f in sorted(glob.glob(os.path.join(RAIZ, "referencias", "*", "ideas.json"))):
+        r = json.load(open(f, encoding="utf-8"))
+        piezas = [{"id": i["id"], "nombre": i["categoria"], "categoria": i["categoria"], "clip": clip(r["reel"], "ideas", i["clip"]),
+                   "tiempo": f"seg. {i['segundo']:g}", "que_hace": i["describe"]} for i in r["ideas"]]
+        out.append({"fuente": r["reel"], "estilo": [], "piezas": piezas})
     for r in out:
-        for i in r["ideas"]: i["estado"] = hechas.get(i["id"])
+        r["video"] = os.path.basename(os.getcwd())  # el Estudio corre dentro de videos/<slug>
+        for p in r["piezas"]: p["decision"] = hechas.get(p["id"])
     return out
 
 
@@ -102,10 +116,10 @@ class H(http.server.SimpleHTTPRequestHandler):
             if not os.path.isfile(p): return self.send_error(404)
             self.send_response(200); self.send_header("Content-Type", self.guess_type(p)); self.end_headers()
             return self.wfile.write(open(p, "rb").read())
-        if self.path == "/api/ideas": return self._json(json.dumps(ideas()).encode())
-        m = re.fullmatch(r"/ideas-clip/([\w.-]+)/([\w-]+\.mp4)", self.path)  # clips de las fichas: solo dentro de referencias/<reel>/ideas
-        if m and not m[1].startswith("."):
-            p = os.path.join(RAIZ, "referencias", m[1], "ideas", m[2])
+        if self.path == "/api/referencias": return self._json(json.dumps(referencias()).encode())
+        m = re.fullmatch(r"/ref-clip/([\w-][\w.-]*)/(efectos|ideas)/([\w-]+\.mp4)", self.path)  # clips de las piezas: solo dentro de referencias/<reel>/
+        if m:
+            p = os.path.join(RAIZ, "referencias", m[1], m[2], m[3])
             if not os.path.isfile(p): return self.send_error(404)
             return self._archivo(p)
         if self.path == "/api/sonidos":
@@ -196,7 +210,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             cmd = ["sh", "tools/video.sh", SLUG] + (["--sin-render"] if datos.get("sinRender") else [])
             PROC = subprocess.Popen(cmd, cwd=RAIZ, stdout=open(LOG, "w"), stderr=subprocess.STDOUT, start_new_session=True)
             return self._json(b'{"ok":true}')
-        if self.path == "/api/ideas":  # {id, estado}: estado null borra la decisión
+        if self.path == "/api/referencias":  # {id, estado}: estado null borra la decisión
             if not mio: return self.send_error(403)
             if datos.get("estado") not in (None, "guardada", "tengo", "descartada"): return self.send_error(400)
             hechas = json.load(open(IDEAS)) if os.path.exists(IDEAS) else {}
