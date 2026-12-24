@@ -7,20 +7,27 @@
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const panel = document.createElement("section"); panel.id = "refs"; panel.hidden = true; document.body.appendChild(panel);
   const detalle = document.createElement("dialog"); detalle.id = "ref-detalle"; document.body.appendChild(detalle);
-  const b = document.createElement("button"); b.type = "button"; b.id = "ir-refs";
-  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Referencias</span>`;
-  rail.appendChild(b);
   let datos = [], ver = "todas";
   const piezas = () => datos.flatMap(r => r.piezas);
   const video = (p, extra) => p.clip ? `<video src="${esc(p.clip)}" loop playsinline preload="metadata" ${extra}></video>` : `<div class="sin-clip">Sin clip en este equipo</div>`;
   const marca = p => `<span class="estado ${p.decision || ""}">${ETIQUETA[p.decision] || "Pendiente"}</span>`;
   const cerrar = () => { detalle.close(); panel.hidden = true; panel.querySelectorAll("video").forEach(v => v.pause()) };
-  b.onclick = async e => { e.stopPropagation(); panel.hidden = false; datos = await (await fetch("/api/referencias")).json(); pintar() };
+  // Se entra desde Recetas: estilos completos o piezas sueltas de cada reel.
+  async function mostrar() { panel.hidden = false; datos = await (await fetch("/api/referencias")).json(); pintar() }
+  const _panel = renderPanel;
+  renderPanel = function () {
+    _panel(); if (tab != "recetas") return;
+    const s = document.createElement("div"); s.className = "cambia";
+    s.innerHTML = `<button type="button" class="btn on" aria-pressed="true">Estilos completos</button><button type="button" class="btn" id="ir-refs">Piezas de reels</button>`;
+    s.lastChild.onclick = e => { e.stopPropagation(); mostrar() };
+    document.querySelector("#panel").prepend(s);
+  };
+  renderPanel();
   addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden && !detalle.open) cerrar() });
 
   function pintar() {
     const cuenta = k => piezas().filter(p => k === "todas" || grupo(p.categoria) === k).length;
-    panel.innerHTML = `<header><h2>Referencias</h2><button type="button" class="btn" data-cerrar>Cerrar</button></header>
+    panel.innerHTML = `<header><h2>Piezas de reels</h2><button type="button" class="btn" data-cerrar>Cerrar</button></header>
       <nav>${GRUPOS.map(([k, n]) => `<button type="button" class="btn ${ver === k ? "on" : ""}" aria-pressed="${ver === k}" data-ver="${k}">${n} ${cuenta(k)}</button>`).join("")}</nav>` +
       (datos.length ? datos.map(r => {
         const xs = r.piezas.filter(p => ver === "todas" || grupo(p.categoria) === ver);

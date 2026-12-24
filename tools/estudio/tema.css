@@ -176,3 +176,8 @@ header{border-bottom:0}
 #ref-detalle textarea{width:100%;box-sizing:border-box;resize:none;padding:8px;border:0;border-radius:10px;background:var(--ui-bg);color:var(--ui-text);font:12px var(--ui-fuente)}
 #ref-detalle .principal{box-shadow:0 0 0 2px var(--ui-lima)}
 #ref-detalle .acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+/* versión simple: una sola navegación (la barra lateral, por pasos) */
+#fases{visibility:hidden}
+#rail h4{margin:10px 0 2px;font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-text-3);flex:none}
+#rail h4:first-child{margin-top:0}
+#panel .cambia{display:flex;gap:6px;margin:8px 0}

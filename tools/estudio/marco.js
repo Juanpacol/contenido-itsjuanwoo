@@ -18,7 +18,9 @@
     final: '<path d="M12 15V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/>',
   };
   const rail = document.createElement("aside"); rail.id = "rail";
-  rail.innerHTML = TABS.map(([k, n]) => `<button type="button" data-ir="${k}">${ico(ICONOS[k] || "")}<span>${k == "final" ? "Exportar" : n}</span></button>`).join("");
+  // agrupada en los pasos del video; «estilo» son los subtítulos
+  const PASO = { cortes: "1 · Cortar", recetas: "2 · Estilo", final: "3 · Exportar" }, NOMBRE = { estilo: "Subtítulos", final: "Exportar" };
+  rail.innerHTML = TABS.map(([k, n]) => `${PASO[k] ? `<h4>${PASO[k]}</h4>` : ""}<button type="button" data-ir="${k}">${ico(ICONOS[k] || "")}<span>${NOMBRE[k] || n}</span></button>`).join("");
   rail.onclick = e => { const b = e.target.closest("[data-ir]"); if (b) { tab = b.dataset.ir; renderNav(); renderPanel() } };
   main.prepend(rail);
   const marcarRail = () => rail.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.ir == tab));
@@ -112,18 +114,19 @@
     frases().forEach(f => bloque("Subtítulos", f.a, f.b, f.t));
     TITLES.forEach(T => bloque("Títulos", T.a, T.b, [T.m, T.ac].filter(Boolean).join(" ")));
     CVW.forEach(c => bloque("Pantallas", c.a, c.b, c.k || "CV"));
-    // cada transición lleva su nombre hasta donde empieza la siguiente; las quitadas quedan apagadas para poder devolverlas
+    // cada bloque mide lo que dura el efecto en el video; el nombre sale al pasar el cursor o tocarlo
     zonas = [];
-    const cambios = momentos(), trans = nombreDe("trans", st.trans);
-    cx.font = "600 11px Inter,system-ui"; const ancho = cx.measureText(trans).width + 16;
-    cambios.forEach((t, i) => {
-      const b = Math.min(cambios[i + 1] ?? TOTAL, t + ancho / w * TOTAL), fuera = quitada(t);
-      cx.globalAlpha = fuera ? .28 : 1; bloque("Transiciones", t, b, fuera ? "Quitada" : trans); cx.globalAlpha = 1;
-      zonas.push({ pista: "Transiciones", a: t, b: Math.max(b, t + 8 / w * TOTAL), t });
+    const trans = nombreDe("trans", st.trans), dura = esPantalla() ? TL().dur : st.trans == "empuje-abajo" ? .23 : .45;   // como fireTrans
+    const marca = (pista, a, b, zona) => { bloque(pista, a, Math.max(b, a + 6 / w * TOTAL)); zonas.push({ pista, a: a - 4 / w * TOTAL, b: Math.max(b, a + 10 / w * TOTAL), ...zona }) };
+    momentos().forEach(t => {
+      const fuera = quitada(t);
+      cx.globalAlpha = fuera ? .28 : 1; marca("Transiciones", t, t + dura, { t, nombre: (fuera ? "Quitada: " : "") + trans }); cx.globalAlpha = 1;
     });
-    // los efectos sobre ti duran todo el video; los stickers salen con cada título
-    if (st.face.length) { bloque("Efectos", 0, TOTAL, "Todo el video: " + st.face.map(id => nombreDe("face", id)).join(", ")); zonas.push({ pista: "Efectos", a: 0, b: TOTAL, efectos: true }) }
-    else stickers().forEach(T => { bloque("Efectos", T.a, T.b, "Sticker"); zonas.push({ pista: "Efectos", a: T.a, b: T.b, stickers: true }) });
+    // efectos sobre ti: el encogimiento solo dura su tramo; los demás, todo el video
+    const todo = st.face.filter(id => id != "encogimiento");
+    if (todo.length) { const n = "Todo el video: " + todo.map(id => nombreDe("face", id)).join(", "); bloque("Efectos", 0, TOTAL, n); zonas.push({ pista: "Efectos", a: 0, b: TOTAL, efectos: true, nombre: n }) }
+    if (st.face.includes("encogimiento")) marca("Efectos", TL().escini, TL().escini + TL().escdur, { efectos: true, nombre: nombreDe("face", "encogimiento") });
+    if (!st.face.length) stickers().forEach(T => { bloque("Efectos", T.a, T.b, "Sticker"); zonas.push({ pista: "Efectos", a: T.a, b: T.b, stickers: true, nombre: "Sticker" }) });
     const [fy, fh] = Y["Tú"]; cx.save(); cx.beginPath(); cx.roundRect(0, fy, w, fh, 8); cx.clip();
     for (const f of FOTOS) { if (!f) continue; const an = X(f.d), al = fh, uno = al * 45 / 80; for (let x = X(f.t); x < X(f.t) + an; x += uno) cx.drawImage(f.img, x, fy, uno, al) }
     CLIPS.slice(1).forEach(c => { cx.fillStyle = "#16161e"; cx.fillRect(X(c.start) - 1, fy, 2, fh) }); cx.restore();
@@ -151,9 +154,11 @@
     globo.style.left = Math.max(8, Math.min(x - globo.offsetWidth / 2, innerWidth - globo.offsetWidth - 8)) + "px";
     globo.style.top = (y - globo.offsetHeight - 10) + "px";
   }
+  const bajo = e => { const t = e.offsetX / cv.clientWidth * TOTAL; return [...zonas].reverse().find(z => Y[z.pista] && e.offsetY >= Y[z.pista][0] && e.offsetY < Y[z.pista][0] + Y[z.pista][1] && t >= z.a && t < z.b) };
+  cv.addEventListener("pointermove", e => { cv.title = bajo(e)?.nombre || "" });
   cv.addEventListener("pointerup", e => {
     if (e.shiftKey) return;
-    const t = e.offsetX / cv.clientWidth * TOTAL, z = [...zonas].reverse().find(z => Y[z.pista] && e.offsetY >= Y[z.pista][0] && e.offsetY < Y[z.pista][0] + Y[z.pista][1] && t >= z.a && t < z.b);
+    const z = bajo(e);
     if (!z) { globo.hidden = true; return }
     const cerrar = ["Cerrar", null];
     if (z.pista == "Transiciones") {
