@@ -54,7 +54,7 @@
 
   // ---------- línea de tiempo: nombres de pista a la izquierda y bloques con texto ----------
   // [nombre, alto en px, color]
-  const PISTAS = [["", 16], ["Subtítulos", 24, "#3d59a1"], ["Títulos", 20, "#ff9e64"], ["Pantallas", 20, "#7dcfff"], ["Transiciones", 20, "#e0af68"], ["Efectos", 20, "#bb9af7"], ["Tú", 26], ["Sonido", 18, "#a9b1d6"]];
+  const PISTAS = [["", 16], ["Subtítulos", 20, "#3d59a1"], ["Títulos", 18, "#ff9e64"], ["Pantallas", 18, "#7dcfff"], ["Transiciones", 14, "#e0af68"], ["Efectos", 16, "#bb9af7"], ["Sonidos", 14, "#7dcfff"], ["Tú", 24], ["Voz", 14, "#a9b1d6"]];
   const HUECO = 3; let ALTO = 0, Y = {}, puestas = "";
   const nombres = document.createElement("div"); nombres.id = "tln";
   const fila = document.createElement("div"); fila.id = "tlg"; sc.before(fila); fila.append(nombres, sc);
@@ -64,7 +64,7 @@
   let zonas = [];   // bloques que se pueden tocar en la línea de tiempo
   // solo salen las pistas que tienen algo en este video
   function acomodar() {
-    const vacia = { "Títulos": !TITLES.length, Pantallas: !CVW.length, Transiciones: !momentos().length, Efectos: !st.face.length && !stickers().length };
+    const vacia = { "Títulos": !TITLES.length, Pantallas: !CVW.length, Transiciones: !momentos().length, Efectos: !st.face.length && !stickers().length, Sonidos: !eventosTodos().length };
     const ver = PISTAS.filter(p => !vacia[p[0]]), clave = ver.map(p => p[0]).join();
     ALTO = 0; Y = {}; for (const [n, h] of ver) { Y[n] = [ALTO, h]; ALTO += h + HUECO }
     if (clave !== puestas) { puestas = clave; nombres.innerHTML = ver.map(([n, h]) => `<div style="height:${h}px;margin-bottom:${HUECO}px">${n}</div>`).join(""); cv.style.height = ALTO + "px" }
@@ -127,10 +127,13 @@
     if (todo.length) { const n = "Todo el video: " + todo.map(id => nombreDe("face", id)).join(", "); bloque("Efectos", 0, TOTAL, n); zonas.push({ pista: "Efectos", a: 0, b: TOTAL, efectos: true, nombre: n }) }
     if (st.face.includes("encogimiento")) marca("Efectos", TL().escini, TL().escini + TL().escdur, { efectos: true, nombre: nombreDe("face", "encogimiento") });
     if (!st.face.length) stickers().forEach(T => { bloque("Efectos", T.a, T.b, "Sticker"); zonas.push({ pista: "Efectos", a: T.a, b: T.b, stickers: true, nombre: "Sticker" }) });
+    if (Y.Sonidos) eventosTodos().forEach(([t, k]) => {
+      cx.globalAlpha = sonidoQuitado(t, k) ? .28 : 1; marca("Sonidos", Math.max(0, t), Math.max(0, t), { t, k, nombre: (sonidoQuitado(t, k) ? "Quitado: " : "Sonido: ") + k }); cx.globalAlpha = 1;
+    });
     const [fy, fh] = Y["Tú"]; cx.save(); cx.beginPath(); cx.roundRect(0, fy, w, fh, 8); cx.clip();
     for (const f of FOTOS) { if (!f) continue; const an = X(f.d), al = fh, uno = al * 45 / 80; for (let x = X(f.t); x < X(f.t) + an; x += uno) cx.drawImage(f.img, x, fy, uno, al) }
     CLIPS.slice(1).forEach(c => { cx.fillStyle = "#16161e"; cx.fillRect(X(c.start) - 1, fy, 2, fh) }); cx.restore();
-    const [sy, sh] = Y.Sonido; cx.fillStyle = "#a9b1d6";
+    const [sy, sh] = Y.Voz; cx.fillStyle = "#a9b1d6";
     let ult = -9; for (const [t, p] of ONDA) { const x = X(t); if (x - ult < 3) continue; ult = x; const a = Math.max(2, Math.min(1, p * 1.6) * (sh - 4)); cx.fillRect(x, sy + (sh - a) / 2, 2, a) }
     if (!CORTADO) { marcarCortes(cx, X, ALTO) }
     cx.restore(); tlImg = cx.getImageData(0, 0, W, ALTO * 2);
@@ -167,6 +170,16 @@
       ofrecer(e.clientX, e.clientY, `${nombre} · ${reloj(z.t)}`, [
         fuera ? ["Devolver esta", () => st.sinTrans = st.sinTrans.filter(x => x != k)] : ["Quitar esta", () => st.sinTrans = [...(st.sinTrans || []), k]],
         todas.every(x => (st.sinTrans || []).includes(x)) ? ["Devolver todas", () => st.sinTrans = []] : ["Quitar todas", () => st.sinTrans = todas], cerrar]);
+    } else if (z.pista == "Sonidos") {
+      // pueden sonar varios a la vez: se ofrecen todos los de ese punto
+      const aqui = zonas.filter(x => x.pista == "Sonidos" && Math.abs(x.t - z.t) < 6 / cv.clientWidth * TOTAL);
+      const cambiar = (claves, quitar) => () => st.sinSonidos = [...(st.sinSonidos || []).filter(x => !claves.includes(x)), ...(quitar ? claves : [])];
+      seek(Math.max(0, z.t - .6)); play();
+      ofrecer(e.clientX, e.clientY, "Sonido · " + reloj(Math.max(0, z.t)), [...aqui.flatMap(x => {
+        const fuera = sonidoQuitado(x.t, x.k), iguales = eventosTodos().filter(ev => ev[1] == x.k).map(ev => claveSonido(...ev));
+        const todos = iguales.every(c => (st.sinSonidos || []).includes(c));
+        return [[(fuera ? "Devolver " : "Quitar ") + x.k, cambiar([claveSonido(x.t, x.k)], !fuera)], [(todos ? "Devolver" : "Quitar") + " todos los " + x.k, cambiar(iguales, !todos)]];
+      }), cerrar]);
     } else if (z.efectos) ofrecer(e.clientX, e.clientY, "Efectos de todo el video", [...st.face.map(id => ["Quitar " + nombreDe("face", id), () => st.face = st.face.filter(x => x != id)]), cerrar]);
     else ofrecer(e.clientX, e.clientY, "Stickers", [["Quitar todos", () => st.stk = "ninguno"], cerrar]);
   });
