@@ -4,14 +4,14 @@
   /* marca */
   --r:#E11D2E;--y:#FFE14D;
   /* superficies por elevación */
-  --ui-bg:#13141c;--ui-surface:#1a1b26;--ui-surface-2:#24283b;--ui-surface-3:#2f3549;--ui-input:#16161e;--ui-glass:rgba(26,27,38,.74);
+  --ui-bg:#0e0e10;--ui-surface:#161619;--ui-surface-2:#1f1f23;--ui-surface-3:#2a2a2f;--ui-input:#111113;--ui-glass:rgba(22,22,25,.74);
   /* anillos en vez de bordes */
-  --ui-ring:rgba(122,162,247,.14);--ui-ring-2:rgba(122,162,247,.30);
+  --ui-ring:rgba(255,255,255,.07);--ui-ring-2:rgba(255,255,255,.14);
   /* texto (todos ≥4,5:1 sobre las superficies) */
-  --ui-text:#c0caf5;--ui-text-2:#a9b1d6;--ui-text-3:#868db3;
+  --ui-text:#ededee;--ui-text-2:#b4b4b8;--ui-text-3:#8b8b91;
   /* acentos por función */
-  --ui-lila:#3d59a1;--ui-celeste:#7dcfff;--ui-lima:#9ece6a;--ui-coral:#ff9e64;
-  --ui-degradado:linear-gradient(120deg,#2f4a8f,#3d59a1 55%,#4a6fc4);
+  --ui-lila:#4a4a52;--ui-celeste:#7dcfff;--ui-lima:#9ece6a;--ui-coral:#ff9e64;
+  --ui-degradado:linear-gradient(var(--r),var(--r));
   --ui-on-lila:#ffffff;--ui-mini:#808080;
   /* estados: texto, anillo y fondo */
   --ui-lima-ring:rgba(158,206,106,.34);--ui-lima-bg:rgba(158,206,106,.12);
@@ -31,7 +31,7 @@
 @media (prefers-reduced-motion:reduce){header *,#left>:not(#st),#left>:not(#st) *,#tlw *,#right *{animation:none!important;transition:none!important}}
 
 /* ---------- marco ---------- */
-body{margin:0;background-color:var(--ui-bg);background-image:radial-gradient(1100px 620px at 78% -12%,rgba(122,162,247,.14),transparent 62%),radial-gradient(900px 560px at -8% 108%,rgba(61,89,161,.16),transparent 60%);color:var(--ui-text);font:13px/1.45 var(--ui-fuente);height:100vh;display:grid;grid-template-rows:48px 1fr}
+body{margin:0;background-color:var(--ui-bg);color:var(--ui-text);font:13px/1.45 var(--ui-fuente);height:100vh;display:grid;grid-template-rows:48px 1fr}
 header{display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--ui-ring);position:relative;z-index:20}
 header h1{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 auto 0 0}header h1 b{color:var(--r)}
 .btn{background:var(--ui-surface-2);color:var(--ui-text);border:1px solid var(--ui-ring);border-radius:var(--ui-pill);padding:6px 12px;cursor:pointer;font:600 12px var(--ui-fuente);transition:background var(--ui-t1) var(--ui-curva),border-color var(--ui-t1) var(--ui-curva),filter var(--ui-t1) var(--ui-curva)}
@@ -40,7 +40,7 @@ header h1{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 auto 0 0
 .btn.on{background:var(--ui-lila);border-color:var(--ui-lila);color:var(--ui-on-lila)}
 .btn.warn{background:rgba(255,158,100,.14);border-color:rgba(255,158,100,.45);color:var(--ui-coral)}
 .btn.ok{background:rgba(158,206,106,.12);border-color:rgba(158,206,106,.38);color:var(--ui-lima)}
-:focus-visible{outline:2px solid var(--ui-lila);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ui-text-2);outline-offset:2px}
 main{display:grid;grid-template-columns:372px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"left tlw" "left right";min-height:0}
 #left{grid-area:left;border-right:1px solid var(--ui-ring);padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;overflow:auto}
 #tr{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap}
@@ -57,7 +57,7 @@ h3{margin:18px 0 8px;font-size:11px;font-weight:600;letter-spacing:.14em;color:v
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .c{background:var(--ui-surface);border:1px solid var(--ui-ring);border-radius:var(--ui-radio-m);padding:11px 12px;cursor:pointer;position:relative;transition:background var(--ui-t1) var(--ui-curva),border-color var(--ui-t1) var(--ui-curva),transform var(--ui-t1) var(--ui-curva)}
 .c:hover{background:var(--ui-surface-2);border-color:var(--ui-ring-2);transform:translateY(-1px)}
-.c.on{border-color:var(--ui-lila);background:rgba(61,89,161,.28)}
+.c.on{border-color:var(--ui-lila);background:rgba(255,255,255,.08)}
 .c .t{font-weight:650}.c .d{color:var(--ui-text-2);font-size:12px;margin-top:2px}
 .c .b{display:inline-block;margin-top:6px;font-size:9px;padding:1px 6px;border-radius:var(--ui-pill);background:var(--r);color:#fff}
 .row{display:flex;gap:10px;align-items:center;margin:6px 0}.row label{min-width:170px;color:var(--ui-text-2)}
