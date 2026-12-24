@@ -70,7 +70,7 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 `tools/validar.py` revisa que no haya piezas repetidas, que cada control tenga valor por defecto, que cada sonido exista y que las recetas usen piezas del catálogo. La huella del horneado incluye `catalogo.json` y todos los módulos (menos `panel.js` y `cortes.js`, que no cambian lo horneado).
 
 ## Referencias (piezas de cada reel)
-La galería **Referencias** (barra lateral) muestra cada reel partido en piezas, con su clip, qué hace y qué material pones tú. «Me gusta: adaptarla a mi video» marca la pieza y copia una frase para pegar en el chat de Claude; «Descartar» la aparta. Las marcas se guardan en `ideas-estado.json`; los botones no cambian ningún video.
+La galería **Piezas de reels** (Recetas → Piezas de reels) muestra cada reel partido en piezas, con su clip, qué hace y qué material pones tú. «Me gusta: adaptarla a mi video» marca la pieza y copia una frase para pegar en el chat de Claude; «Descartar» la aparta. Las marcas se guardan en `ideas-estado.json`; los botones no cambian ningún video.
 
 1. `python3 tools/efectos.py detectar referencias/<reel>.mp4`: tramos entre cambios de pantalla y hojas de cuadros (con fundidos o zooms suaves puede fallar).
 2. Mirando las hojas, describir cada pieza en `efectos/<reel>.json`.

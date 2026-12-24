@@ -115,13 +115,10 @@ async function vigilarRender(unaVez) {
 async function cargarEstado() {
   if (!$("#estado")) $("#nav").insertAdjacentHTML("beforebegin", `<div id="estado" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px;font-size:12px"></div>`);
   EST = await fetch("/api/estado").then(r => r.json()).catch(() => null); if (!EST) return;
-  const chip = (txt, ok, tip) => `<span title="${tip}" style="padding:3px 8px;border-radius:999px;border:1px solid ${ok ? "var(--ui-lima-ring)" : "var(--ui-warn-ring)"};background:${ok ? "var(--ui-lima-bg)" : "var(--ui-warn-bg)"};color:${ok ? "var(--ui-lima)" : "var(--ui-warn)"}">${ok ? "✓" : "•"} ${txt}</span>`;
-  $("#estado").innerHTML = [
-    chip("Cortes", EST.cortes != "pendiente", EST.cortes == "pendiente" ? "Hay cortes guardados que aún no se aplican: se aplican al renderizar." : "Los cortes guardados ya están aplicados."),
-    chip("Estilo", !!EST.estilo, EST.estilo ? "Guardado " + new Date(EST.estilo).toLocaleString() : "Aún no guardas tu selección."),
-    chip("Horneado", EST.horneado == "ok", EST.horneado == "ok" ? "El horneado corresponde a lo último guardado." : "Lo guardado cambió desde el último horneado."),
-    chip(EST.renderizando ? "Renderizando…" : "Render", EST.render == "ok" && !EST.renderizando, EST.ultimo ? "Último: " + EST.ultimo : "Aún no hay render."),
-  ].join("");
+  // un solo aviso con lo que falta antes de tener el MP4
+  const falta = [EST.cortes == "pendiente" && "aplicar cortes", !EST.estilo && "guardar", EST.horneado != "ok" && "hornear", EST.render != "ok" && "exportar"].filter(Boolean);
+  const texto = EST.renderizando ? "Exportando…" : falta.length ? "Falta: " + falta.join(", ") : "✓ Listo";
+  $("#estado").innerHTML = `<span style="color:${falta.length || EST.renderizando ? "var(--ui-text-3)" : "var(--ui-lima)"}">${texto}</span>`;
 }
 cargarEstado();
 // Subir archivos (arrastrar/pegar): se carga desde aquí para no tocar estudio.html, que entra en la huella del horneado.
