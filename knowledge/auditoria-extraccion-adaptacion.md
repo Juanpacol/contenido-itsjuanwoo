@@ -277,3 +277,25 @@ Resultado en la prueba ampliada de la sección 16: los 6 fallos conocidos pasan 
 Límites: si el texto es tan largo que a 50 % sigue sin caber, la prueba lo marcará; no se mide legibilidad (a 50 % un título de 52 px baja a 26 px). Subtítulos largos no se tocaron (la prueba de ancho de subtítulos no encontró fallos).
 
 Corrección (2026-12-22): aplicado a todos los títulos, el ajuste encogía un estilo grande a propósito (`crece`: caso sam-letras-destello −30 %), que no se vio porque la suite se corrió con `--sin-videos`. Ahora solo aplica a `kicker-serif` y `cta-negro`.
+
+## 18. Auditoría de precisión para sacar referencias (2026-12-22)
+
+Fuente: etiquetas a mano de 10 reels (`referencias/lote-referentes/verdad/`) y los `medidas.json` guardados el 20-12. No se volvió a medir ni a etiquetar.
+
+| Capa | Resultado | Qué tan confiable es la cifra |
+|---|---|---|
+| Cortes | precisión 61,7 %, cobertura 93,8 % (unión de dos detectores) | vigente |
+| Tipo de unión | 122 de 162 (75 %); `pantalla_grafica` no se clasifica | vigente |
+| Subtítulos | 100 de 150 segmentos ciertos (67 %) | vieja: las etiquetas salieron sin el filtro por voz; falta re-etiquetar |
+| Subtítulos, pérdidas | 53 de 80 instantes «sin subtítulo» sí tenían uno; los datos guardados recuperan 13 de esos 53 | el detector pierde cobertura |
+| Títulos | 32 de 89 ciertos (36 %) | vieja, misma causa |
+| Sonido | vacío en 10 de 10 (no se corrió `--sonido`) | sin medir |
+
+Huecos, por impacto:
+1. No hay cifra actual de subtítulos ni títulos: re-etiquetar los 10 reels con las herramientas ya corregidas.
+2. Cobertura de subtítulos: el detector busca una sola banda fija y pierde texto.
+3. `michaeljaekim`: el filtro por voz deja cero subtítulos (transcripción de muy pocas palabras e idioma sin informar). El filtro debe desactivarse o avisar cuando la transcripción es pobre.
+4. Solo se proponen `sub`, `title` y `trans`. `face`, `cv`, `cta`, `tarj`, `stk` y `sfx` se llenan a mano: ningún paso de visión clasifica piezas.
+5. Calibración: 20 de 21 estilos de subtítulo y 16 de 17 títulos; ninguna transición, efecto, tarjeta, sticker ni cierre.
+6. Uniones: 61,7 % de precisión en cortes significa que cerca de 4 de cada 10 candidatos sobran y ensucian ritmo y transición.
+7. Las 6 recetas existentes no se han rehecho con las medidas nuevas.

@@ -31,7 +31,10 @@ const TL=()=>Object.assign({},TLF0,colRol(),TREL,st.tlf||{});
 const _cv=document.createElement("canvas").getContext("2d");
 // tamaño de letra para que el texto más largo mida "frac" del ancho de la pantalla (324 px), medido con la fuente real
 function ajusteAncho(lineas,peso,frac,esp,fam){_cv.font=`${peso} 100px ${fam||"Inter"}`;const w=Math.max(...lineas.map(l=>_cv.measureText(l).width+esp*100*l.length),1);return 324*frac/(w/100)}
-function ccMom(){const m=TL().momentos;return m&&m.length?m:CLIPS.slice(1).filter((c,i)=>!(st.cta=="cta-negro"&&i==CLIPS.length-2)).map(c=>c.start)}
+// Transiciones quitadas una por una (st.sinTrans): se anclan al clip y a lo que va corrido dentro de él, no al segundo del video.
+const claveTrans=t=>{const c=CLIPS[clipAt(t)];return c.id+"@"+(t-c.start).toFixed(1)},quitada=t=>(st.sinTrans||[]).includes(claveTrans(t));
+function ccTodas(){const m=TL().momentos;return m&&m.length?m:CLIPS.slice(1).filter((c,i)=>!(st.cta=="cta-negro"&&i==CLIPS.length-2)).map(c=>c.start)}
+function ccMom(){return ccTodas().filter(t=>!quitada(t))}
 // Justo después de una pantalla (0.35 s): progreso 0→1 del "asentamiento" del video, para que la salida no sea un salto seco.
 function ccPost(t){if(!esPantalla()||!TL().csal)return null;const d=TL().dur;const m=ccMom().find(m=>t>=m+d&&t<m+d+0.35);return m==null?null:(t-m-d)/0.35}
 function ccAt(t){if(!esPantalla())return null;const d=TL().dur;return ccMom().find(m=>t>=m&&t<m+d)??null}

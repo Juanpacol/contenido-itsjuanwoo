@@ -1,6 +1,6 @@
 const OPT=Object.fromEntries(Object.entries(CAT.piezas).map(([k,l])=>[k,l.map(p=>[p.id,p.nombre,p.desc,...("extra" in p?[p.extra]:[])])]));
 const REG={encabezado:[.02,.095],resumen:[.095,.19],"técnicas":[.185,.32],certificaciones:[.32,.385],experiencia:[.40,.53],"viñetas":[.43,.53],proyectos:[.62,.86]};
-let CVW=[],TITLES=[],MARKS=[],TRANS=[],CWI=Infinity,GRAFS=[],GRAFS_ERR=[];
+let CVW=[],TITLES=[],MARKS=[],TRANS=[],TRANS_TODAS=[],CWI=Infinity,GRAFS=[],GRAFS_ERR=[];
 let C2=null,C4=null;
 function rolCV(){const i=CLIPS.findIndex(c=>c.tipo=="cv");if(i>=0)return i;return CLIPS.findIndex(c=>new Set(D.words.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur).map(w=>w[2].toLowerCase().replace(/[^a-záéíóúñ]/g,"")).filter(k=>REG[k])).size>=3)}
 function clipAt(t){for(let i=CLIPS.length-1;i>=0;i--)if(t>=CLIPS[i].start)return i;return 0}
@@ -47,7 +47,8 @@ function rebuild(){applyPal();
  TITLES=TITLES.filter(x=>x.a<TOTAL);  // quita los títulos de clips que no existen
  const GH=TITLES.find(x=>x.hook)||{a:0.3,b:4.6};  // el gancho es el ancla de los tiempos de la receta
  if(st.title=="ninguno")TITLES=TITLES.filter(x=>x.cta);  // receta con títulos apagados: solo queda el cierre
- TRANS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
+ TRANS_TODAS=CLIPS.slice(1).map(c=>c.start).concat(CVW.length?((st.cv=="zoom-alterna"||st.cv=="zoom-combo"||st.cv=="difuminado-alterna")?CVW.flatMap(w=>[w.a,w.b]):[CVW[0].a,c3.start+c3.dur-0.3]):[]);
+ TRANS=TRANS_TODAS.filter(t=>!quitada(t));
  // Gráficos colocados (st.graficos): cada uno se ancla a un clip y a una palabra (no a segundos) y aquí se resuelve a [a, b) del video final.
  GRAFS=[];GRAFS_ERR=[];(st.graficos||[]).forEach(g=>{const an=g.ancla||{},c=CLIPS.find(x=>x.id===an.clip||x.id.startsWith(an.clip+"-")),nz=t=>String(t).toLowerCase().replace(/[^a-záéíóúñ0-9]/g,"");
   const ws=c?WORDS.filter(w=>w[0]>=c.start&&w[0]<c.start+c.dur&&nz(w[2])===nz(an.palabra)):[],w=ws[an.ocurrencia|0];

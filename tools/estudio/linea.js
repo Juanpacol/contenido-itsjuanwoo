@@ -67,23 +67,6 @@
   const _ph = drawPH;   // al reproducir con zoom, la vista sigue al cursor
   drawPH = function (t) { _ph(t); if (Z > 1 && !arrastrando) { const x = t / TOTAL * cv.clientWidth, w = sc.clientWidth; if (x < sc.scrollLeft + 20 || x > sc.scrollLeft + w - 20) sc.scrollLeft = x - w * 0.3 } };
 
-  // una pista por color (mismos colores de la leyenda), con los tramos quitados encima de todas
-  const PISTAS = { palabras: [34, 92], titulos: [134, 24], cv: [164, 24], trans: [194, 24] };
-  drawTL = function () {
-    const W = cv.width = cv.clientWidth * 2, H = cv.height = 224, X = t => t / TOTAL * W; if (!CLIPS || !W) return;
-    CLIPS.forEach((c, i) => { cx.fillStyle = i % 2 ? "#17171c" : "#1b1b21"; cx.fillRect(X(c.start), 0, X(c.dur), H); cx.fillStyle = "#8f8f9a"; cx.font = "18px system-ui"; cx.fillText(c.id, X(c.start) + 6, 22) });
-    cx.fillStyle = "rgba(255,255,255,.04)"; for (const [y, h] of Object.values(PISTAS)) cx.fillRect(0, y, W, h);
-    const barra = (color, a, b, y, h) => { cx.fillStyle = color; cx.beginPath(); cx.roundRect ? cx.roundRect(X(a), y, Math.max(2, X(b - a) - 2), h, 6) : cx.rect(X(a), y, Math.max(2, X(b - a) - 2), h); cx.fill() };
-    const [py, ph] = PISTAS.palabras; WORDS.forEach(w => { const h = Math.min(ph - 8, 12 + clean(w[2]).length * 8); barra("#dddddd", w[0], w[1], py + (ph - h) / 2, h) });
-    TITLES.forEach(T => barra("#ff4d8d", T.a, T.b, PISTAS.titulos[0] + 4, 16));
-    CVW.forEach(w => barra("#3ccf6e", w.a, w.b, PISTAS.cv[0] + 4, 16));
-    const [ty] = PISTAS.trans; cx.fillStyle = "#ffc83d"; TRANS.forEach(x => { cx.beginPath(); cx.moveTo(X(x), ty + 2); cx.lineTo(X(x) + 10, ty + 12); cx.lineTo(X(x), ty + 22); cx.lineTo(X(x) - 10, ty + 12); cx.fill() });
-    if (!CORTADO) { cx.fillStyle = "rgba(225,29,46,.45)"; for (const c of CLIPS) for (const r of CUT[c.id] || []) cx.fillRect(X(c.start + r[0]), 0, Math.max(2, X(r[1] - r[0])), H) }
-    tlImg = cx.getImageData(0, 0, W, H);
-  };
-  window.onresize = () => { drawTL(); drawPH(G) };
-  if (CLIPS) { drawTL(); drawPH(G) }
-
   // un fotograma
   const paso = d => seek(G + d / FPS);
   const b1 = $("#b1"), pp = $("#pp");

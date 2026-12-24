@@ -119,6 +119,8 @@ if sys.platform == "darwin" and __import__("shutil").which("swift"):
         ok(cv["datos"] and cv["datos"]["filtrado_por_voz"] and cv["datos"]["n_subtitulos"] >= 6, "con voz que coincide se conservan los subtítulos")
         ajena = {"palabras": [[0.6 * i, 0.6 * i + 0.3, w] for i, w in enumerate("zzzz qqqq xxxx jjjj kkkk wwww vvvv bbbb".split())]}; cx = M.capa_subtitulos({"reel": reel, "transcripcion": ajena})
         ok(not cx["datos"], "con voz que no coincide el texto se descarta: " + str(cx["no_medido"][:1]))
+        pobre = M.capa_subtitulos({"reel": reel, "transcripcion": {"palabras": [[0.1, 0.4, "xq"]]}})
+        ok(pobre["datos"] and not pobre["datos"]["filtrado_por_voz"] and any(x["campo"] == "filtro_por_voz" for x in pobre["no_medido"]), "con una transcripción muy pobre no se filtra y se avisa")
         ok(abs(d["y_centro"] - 0.65) <= 0.05 and d["palabras_por_subtitulo"] == 1.0 and abs(d["dur_mediana_s"] - 0.6) <= 0.2, "subtítulo sintético: altura 0.65, una palabra, 0.6 s: " + str((d["y_centro"], d["palabras_por_subtitulo"], d["dur_mediana_s"])))
 # receta v2: parametros.sub se valida y el borrador lo rellena desde medidas
 E = cargar("receta_esquema", "tools/receta_esquema.py"); cat = json.load(open(RAIZ / "tools/estudio/catalogo.json")); rec = json.load(open(RAIZ / "tools/estudio/recetas/index.json"))[0]

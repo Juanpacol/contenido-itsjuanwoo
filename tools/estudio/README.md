@@ -69,6 +69,13 @@ Avisa, sin cortar, si una receta usa una pieza que no existe en el catálogo del
 
 `tools/validar.py` revisa que no haya piezas repetidas, que cada control tenga valor por defecto, que cada sonido exista y que las recetas usen piezas del catálogo. La huella del horneado incluye `catalogo.json` y todos los módulos (menos `panel.js` y `cortes.js`, que no cambian lo horneado).
 
+## Referencias (piezas de cada reel)
+La galería **Referencias** (barra lateral) muestra cada reel partido en piezas, con su clip, qué hace y qué material pones tú. «Me gusta: adaptarla a mi video» marca la pieza y copia una frase para pegar en el chat de Claude; «Descartar» la aparta. Las marcas se guardan en `ideas-estado.json`; los botones no cambian ningún video.
+
+1. `python3 tools/efectos.py detectar referencias/<reel>.mp4`: tramos entre cambios de pantalla y hojas de cuadros (con fundidos o zooms suaves puede fallar).
+2. Mirando las hojas, describir cada pieza en `efectos/<reel>.json`.
+3. `python3 tools/efectos.py clips tools/estudio/efectos/<reel>.json`: un clip por pieza (local, fuera de git).
+
 ## Agregar un referente nuevo
 
 1. Analizarlo (`tools/escuchar_referencia.sh`, medir cuadro por cuadro) y agregar sus piezas como se explica arriba.
@@ -151,7 +158,7 @@ El servidor escribe a disco por trozos (nunca el archivo entero en memoria), ace
 - `.venv-whisperx/bin/python tools/alinear_original.py <slug>` ajusta con el audio los tiempos de `estudio-data.json` (útil cuando una palabra aparece lejos de donde se dice). Si WhisperX no ubica alguna palabra del clip, lo deja como estaba.
 
 ## Formato de receta (v2)
-Los referentes (`recetas/index.json`) y las recetas propias (`recetas-propias.json`) usan un solo formato; `python3 tools/receta_esquema.py validar` lo comprueba y `migrar` pasa una receta v1 a v2 (rellena con los valores por defecto del Estudio lo que ella no declara). Solo lee, salvo `migrar --escribir`.
+Los referentes (`recetas/index.json`) y las recetas propias (`recetas-propias.json`) usan un solo formato; `python3 tools/receta_esquema.py validar` lo comprueba y `migrar` pasa una receta v1 a v2 (lo que ella no declara queda apagado con `null`: una receta solo lleva lo que tiene su reel; los ajustes salen de los valores por defecto y `recurso` queda vacío). El campo opcional `falta` lista lo que el reel hace y el catálogo todavía no tiene. Solo lee, salvo `migrar --escribir`.
 - `esquema: 2`, `id`, `nombre`, `origen` (`"referente"` o `"propia"`) y `fuente` opcional (el link, `"video <slug>"` o `"archivo"`).
 - `piezas` trae **siempre** las 9 categorías (`sub, title, trans, face, cv, cta, tarj, stk, sfx`) y los 7 ajustes (`base, color, pal, logos, recurso, subY, titleY`). En una categoría, `null` significa **apagada**; en `face` y `sfx`, `null` y `[]` también. Los ajustes no aceptan `null`. `tlf` es opcional (si falta, al aplicar todo queda vacío).
 - Al aplicar, el Estudio traduce `null` a la pieza «ninguna» de cada categoría (`NULO` en `nucleo.js` y en `receta_esquema.py`):
