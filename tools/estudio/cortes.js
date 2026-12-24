@@ -77,8 +77,13 @@ function cortesTick() {
   for (const r of CUT[c.id] || []) if (t >= r[0] && t < r[1] - 0.03) { v.currentTime = Math.min(r[1], c.dur - 0.01); break }
 }
 
-// tramos quitados en la línea de tiempo
-if (typeof drawTL == "function") { const _dt = drawTL; drawTL = function () { _dt(); if (CORTADO || !CLIPS) return; const W = cv.width, H = cv.height, X = t => t / TOTAL * W; cx.fillStyle = "rgba(225,29,46,.45)"; for (const c of CLIPS) for (const r of CUT[c.id] || []) cx.fillRect(X(c.start + r[0]), 0, Math.max(2, X(r[1] - r[0])), H); tlImg = cx.getImageData(0, 0, W, H) } }
+// tramos quitados en la línea de tiempo: franja completa solo en Cortes; en el resto, una marca bajo la regla
+function marcarCortes(c2, X, alto) {
+  const entera = tab == "cortes", e = c2.canvas.height == alto ? 2 : 1;   // cortes.js pinta en píxeles; marco.js, a media escala
+  c2.fillStyle = entera ? "rgba(225,29,46,.45)" : "#e11d2e";
+  for (const c of CLIPS) for (const r of CUT[c.id] || []) c2.fillRect(X(c.start + r[0]), 14 * e, Math.max(2, X(r[1] - r[0])), entera ? alto - 14 * e : 3 * e);
+}
+if (typeof drawTL == "function") { const _dt = drawTL; drawTL = function () { _dt(); if (CORTADO || !CLIPS) return; const W = cv.width, H = cv.height, X = t => t / TOTAL * W; marcarCortes(cx, X, H); tlImg = cx.getImageData(0, 0, W, H) } }
 
 // ---------- render desde el Estudio ----------
 function renderHTML() {

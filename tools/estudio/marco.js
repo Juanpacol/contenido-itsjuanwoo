@@ -52,13 +52,22 @@
 
   // ---------- línea de tiempo: nombres de pista a la izquierda y bloques con texto ----------
   // [nombre, alto en px, color]
-  const PISTAS = [["", 16], ["Subtítulos", 24, "#3d59a1"], ["Títulos", 20, "#ff9e64"], ["Pantallas", 20, "#7dcfff"], ["Cambios", 14, "#e0af68"], ["Tú", 34], ["Sonido", 24, "#a9b1d6"]];
-  const HUECO = 3, ALTO = PISTAS.reduce((s, p) => s + p[1] + HUECO, 0), Y = {};
-  PISTAS.reduce((y, [n, h]) => (Y[n] = [y, h], y + h + HUECO), 0);
+  const PISTAS = [["", 16], ["Subtítulos", 24, "#3d59a1"], ["Títulos", 20, "#ff9e64"], ["Pantallas", 20, "#7dcfff"], ["Transiciones", 20, "#e0af68"], ["Efectos", 20, "#bb9af7"], ["Tú", 26], ["Sonido", 18, "#a9b1d6"]];
+  const HUECO = 3; let ALTO = 0, Y = {}, puestas = "";
   const nombres = document.createElement("div"); nombres.id = "tln";
-  nombres.innerHTML = PISTAS.map(([n, h]) => `<div style="height:${h}px;margin-bottom:${HUECO}px">${n}</div>`).join("");
   const fila = document.createElement("div"); fila.id = "tlg"; sc.before(fila); fila.append(nombres, sc);
-  cv.style.height = ALTO + "px";
+  const nombreDe = (k, id) => (OPT[k].find(x => x[0] == id) || [, id])[1];
+  const stickers = () => st.stk && st.stk != "ninguno" ? TITLES : [];
+  const momentos = () => [...new Set(esPantalla() ? ccTodas() : TRANS_TODAS)].sort((a, b) => a - b);   // las pantallas usan sus propios momentos
+  let zonas = [];   // bloques que se pueden tocar en la línea de tiempo
+  // solo salen las pistas que tienen algo en este video
+  function acomodar() {
+    const vacia = { "Títulos": !TITLES.length, Pantallas: !CVW.length, Transiciones: !momentos().length, Efectos: !st.face.length && !stickers().length };
+    const ver = PISTAS.filter(p => !vacia[p[0]]), clave = ver.map(p => p[0]).join();
+    ALTO = 0; Y = {}; for (const [n, h] of ver) { Y[n] = [ALTO, h]; ALTO += h + HUECO }
+    if (clave !== puestas) { puestas = clave; nombres.innerHTML = ver.map(([n, h]) => `<div style="height:${h}px;margin-bottom:${HUECO}px">${n}</div>`).join(""); cv.style.height = ALTO + "px" }
+    return ver;
+  }
 
   // fotogramas y forma de onda: se sacan de los proxies una sola vez, sin estorbar la reproducción
   const FOTOS = [], ONDA = [];
@@ -87,10 +96,10 @@
   }
 
   drawTL = function () {
-    const W = cv.width = cv.clientWidth * 2; cv.height = ALTO * 2; if (!CLIPS || !W) return;
+    const W = cv.width = cv.clientWidth * 2; if (!CLIPS || !W) return; const ver = acomodar(); cv.height = ALTO * 2;
     cx.save(); cx.scale(2, 2); const w = W / 2, X = t => t / TOTAL * w;
     const caja = (x, y, an, al, r, color) => { cx.fillStyle = color; cx.beginPath(); an = Math.max(2, an); cx.roundRect(x, y, an, al, Math.min(r, an / 2)); cx.fill() };
-    for (const [n, h] of PISTAS) if (n) caja(0, Y[n][0], w, h, 8, "rgba(255,255,255,.035)");
+    for (const [n, h] of ver) if (n) caja(0, Y[n][0], w, h, 8, "rgba(255,255,255,.035)");
     const bloque = (pista, a, b, texto) => {
       const [y, h] = Y[pista], color = PISTAS.find(p => p[0] == pista)[2], x = X(a) + 1, an = X(b - a) - 2;
       caja(x, y + 2, an, h - 4, 7, color); if (!texto || an < 26) return;
@@ -103,13 +112,24 @@
     frases().forEach(f => bloque("Subtítulos", f.a, f.b, f.t));
     TITLES.forEach(T => bloque("Títulos", T.a, T.b, [T.m, T.ac].filter(Boolean).join(" ")));
     CVW.forEach(c => bloque("Pantallas", c.a, c.b, c.k || "CV"));
-    TRANS.forEach(t => { const [y, h] = Y.Cambios; caja(X(t) - 4, y + 3, 8, h - 6, 3, "#e0af68") });
+    // cada transición lleva su nombre hasta donde empieza la siguiente; las quitadas quedan apagadas para poder devolverlas
+    zonas = [];
+    const cambios = momentos(), trans = nombreDe("trans", st.trans);
+    cx.font = "600 11px Inter,system-ui"; const ancho = cx.measureText(trans).width + 16;
+    cambios.forEach((t, i) => {
+      const b = Math.min(cambios[i + 1] ?? TOTAL, t + ancho / w * TOTAL), fuera = quitada(t);
+      cx.globalAlpha = fuera ? .28 : 1; bloque("Transiciones", t, b, fuera ? "Quitada" : trans); cx.globalAlpha = 1;
+      zonas.push({ pista: "Transiciones", a: t, b: Math.max(b, t + 8 / w * TOTAL), t });
+    });
+    // los efectos sobre ti duran todo el video; los stickers salen con cada título
+    if (st.face.length) { bloque("Efectos", 0, TOTAL, "Todo el video: " + st.face.map(id => nombreDe("face", id)).join(", ")); zonas.push({ pista: "Efectos", a: 0, b: TOTAL, efectos: true }) }
+    else stickers().forEach(T => { bloque("Efectos", T.a, T.b, "Sticker"); zonas.push({ pista: "Efectos", a: T.a, b: T.b, stickers: true }) });
     const [fy, fh] = Y["Tú"]; cx.save(); cx.beginPath(); cx.roundRect(0, fy, w, fh, 8); cx.clip();
     for (const f of FOTOS) { if (!f) continue; const an = X(f.d), al = fh, uno = al * 45 / 80; for (let x = X(f.t); x < X(f.t) + an; x += uno) cx.drawImage(f.img, x, fy, uno, al) }
     CLIPS.slice(1).forEach(c => { cx.fillStyle = "#16161e"; cx.fillRect(X(c.start) - 1, fy, 2, fh) }); cx.restore();
     const [sy, sh] = Y.Sonido; cx.fillStyle = "#a9b1d6";
     let ult = -9; for (const [t, p] of ONDA) { const x = X(t); if (x - ult < 3) continue; ult = x; const a = Math.max(2, Math.min(1, p * 1.6) * (sh - 4)); cx.fillRect(x, sy + (sh - a) / 2, 2, a) }
-    if (!CORTADO) { cx.fillStyle = "rgba(225,29,46,.45)"; for (const c of CLIPS) for (const r of CUT[c.id] || []) cx.fillRect(X(c.start + r[0]), 18, Math.max(1, X(r[1] - r[0])), ALTO - 18) }
+    if (!CORTADO) { marcarCortes(cx, X, ALTO) }
     cx.restore(); tlImg = cx.getImageData(0, 0, W, ALTO * 2);
   };
   // cabezal blanco con tirador; el guion sigue al mismo tiempo (se conserva el seguimiento del zoom que pone linea.js)
@@ -119,6 +139,33 @@
     cx.fillStyle = "#fff"; cx.fillRect(x - 1.5, 10, 3, cv.height - 10); cx.beginPath(); cx.roundRect(x - 8, 2, 16, 18, 6); cx.fill(); seguir(t);
   };
   function redibujar() { drawTL(); drawPH(G) }
+  const _panel = renderPanel;
+  renderPanel = function () { _panel(); if (tlImg) redibujar() };   // al cambiar de pestaña cambia cómo se ven los cortes
+
+  // tocar un bloque de transición o efecto: lo muestra y deja quitarlo
+  const globo = document.createElement("div"); globo.id = "tlq"; globo.hidden = true; document.body.appendChild(globo);
+  function ofrecer(x, y, titulo, acciones) {
+    globo.innerHTML = `<b></b>`; globo.firstChild.textContent = titulo;
+    for (const [texto, hacer] of acciones) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = texto; b.onclick = () => { globo.hidden = true; if (hacer) { hacer(); commit() } }; globo.appendChild(b) }
+    globo.hidden = false;
+    globo.style.left = Math.max(8, Math.min(x - globo.offsetWidth / 2, innerWidth - globo.offsetWidth - 8)) + "px";
+    globo.style.top = (y - globo.offsetHeight - 10) + "px";
+  }
+  cv.addEventListener("pointerup", e => {
+    if (e.shiftKey) return;
+    const t = e.offsetX / cv.clientWidth * TOTAL, z = [...zonas].reverse().find(z => Y[z.pista] && e.offsetY >= Y[z.pista][0] && e.offsetY < Y[z.pista][0] + Y[z.pista][1] && t >= z.a && t < z.b);
+    if (!z) { globo.hidden = true; return }
+    const cerrar = ["Cerrar", null];
+    if (z.pista == "Transiciones") {
+      const nombre = nombreDe("trans", st.trans), k = claveTrans(z.t), fuera = quitada(z.t), todas = momentos().map(claveTrans);
+      seek(Math.max(0, z.t - .6)); play();
+      ofrecer(e.clientX, e.clientY, `${nombre} · ${reloj(z.t)}`, [
+        fuera ? ["Devolver esta", () => st.sinTrans = st.sinTrans.filter(x => x != k)] : ["Quitar esta", () => st.sinTrans = [...(st.sinTrans || []), k]],
+        todas.every(x => (st.sinTrans || []).includes(x)) ? ["Devolver todas", () => st.sinTrans = []] : ["Quitar todas", () => st.sinTrans = todas], cerrar]);
+    } else if (z.efectos) ofrecer(e.clientX, e.clientY, "Efectos de todo el video", [...st.face.map(id => ["Quitar " + nombreDe("face", id), () => st.face = st.face.filter(x => x != id)]), cerrar]);
+    else ofrecer(e.clientX, e.clientY, "Stickers", [["Quitar todos", () => st.stk = "ninguno"], cerrar]);
+  });
+  addEventListener("keydown", e => { if (e.key == "Escape") globo.hidden = true });
 
   // reproducir y reloj viven en la barra de la línea de tiempo, como en la referencia
   const barra = $("#tlz"), pp = $("#pp"), time = $("#time");

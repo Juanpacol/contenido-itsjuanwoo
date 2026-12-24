@@ -13,7 +13,7 @@ function eventosSonido(){const e=[];const on=k=>st.sfx.includes(k);
  if(on("teclado")&&st.cta=="cta-comentario"){const T=TITLES.find(x=>x.cta);if(T)for(let i=0;i<String(T.ac||"CV").length;i++)e.push([T.tType+i*0.14,"teclado"])}
  if(st.cta=="cta-negro"){const T=TITLES.find(x=>x.cta);if(T){e.push([T.a,"campanita"]);e.push([T.a+0.35,"cristal"])}}
  if(on("tarjeta")&&(st.tarj=="evidencia"||st.tarj=="collage"))CARDS.forEach(c=>e.push([c.a,"tarjeta"]));
- if(esPantalla())ccMom().forEach(m=>(pieza("trans",st.trans).sonidos||[]).forEach(([d,k])=>{if(on(k))e.push([m+d,k])}));else if(on("gota"))CLIPS.slice(1).forEach(c=>e.push([c.start,"gota"]));
+ if(esPantalla())ccMom().forEach(m=>(pieza("trans",st.trans).sonidos||[]).forEach(([d,k])=>{if(on(k))e.push([m+d,k])}));else if(on("gota"))CLIPS.slice(1).forEach(c=>{if(!quitada(c.start))e.push([c.start,"gota"])});
  if(st.title=="apilado"&&on("click-palabra")){const H=TITLES.find(x=>x.hook);if(H)WORDS.filter(w=>w[0]>=H.a-0.05&&w[0]<H.b).forEach(w=>e.push([w[0],"click-palabra"]))}
  if(st.logos=="si"&&on("click"))WORDS.forEach(w=>{if(LOGO[clean(w[2]).toLowerCase()])e.push([w[0],"click"])});
  return e.sort((a,b)=>a[0]-b[0])}

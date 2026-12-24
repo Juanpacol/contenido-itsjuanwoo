@@ -2,7 +2,7 @@
 let G=0,curClip=-1,playing=false,loopOn=false,lastG=0;
 let pend=null,transPend=false;
 function load(i,off){curClip=i;pend=off;v.src=CLIPS[i].src;v.load();}
-function applyPend(){if(pend==null)return;if(Math.abs(v.currentTime-pend)>0.2){v.currentTime=pend;return}pend=null;if(playing)v.play();if(transPend){transPend=false;requestAnimationFrame(fireTrans)}}
+function applyPend(){if(pend==null)return;if(Math.abs(v.currentTime-pend)>0.2){v.currentTime=pend;return}pend=null;if(playing)v.play();if(transPend){transPend=false;if(!quitada(CLIPS[curClip].start))requestAnimationFrame(fireTrans)}}
 v.addEventListener("loadedmetadata",applyPend);v.addEventListener("canplay",applyPend);v.addEventListener("seeked",applyPend);
 function seek(t){t=Math.max(0,Math.min(TOTAL-0.05,t));const i=clipAt(t);G=t;if(i!==curClip)load(i,t-CLIPS[i].start);else v.currentTime=t-CLIPS[i].start;lastG=t;frame(true)}
 v.onended=()=>{if(loopOn){v.currentTime=0;v.play();return}if(curClip<CLIPS.length-1){transPend=true;load(curClip+1,0)}else{playing=false;$("#pp").textContent="▶"}};

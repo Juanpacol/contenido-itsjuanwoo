@@ -133,6 +133,8 @@ header{border-bottom:0}
 #tlg{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}
 #tln div{display:flex;align-items:center;font-size:11px;color:var(--ui-text-2)}
 #tl{display:block;width:100%;background:transparent}
+#tlq{position:fixed;z-index:50;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:var(--ui-radio-s);background:var(--ui-surface-2);box-shadow:0 0 0 1px var(--ui-ring-2),var(--ui-sombra);font-size:12px}
+#tlq[hidden]{display:none}
 .leg{display:none}
 @media (max-width:1400px){main{grid-template-columns:76px 210px 344px minmax(0,1fr)}#rail button{width:68px}}
 @media (max-width:1000px){main{grid-template-columns:76px 344px minmax(0,1fr);grid-template-areas:"rail left right" "rail tlw tlw"}#guion{display:none}}
