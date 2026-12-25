@@ -16,6 +16,11 @@ function recursoHTML(t){if(!RECS||!RECS.secciones)return"";const s=RECS.seccione
  const on=id=>st.recurso.includes(id),ctx={s,t,o};
  const dentro=(on("contador-seccion")?PIEZAS.rec["contador-seccion"](ctx):"")+(on("tarjeta-recurso")?PIEZAS.rec["tarjeta-recurso"](ctx):"")+(on("etiquetas-recurso")?PIEZAS.rec["etiquetas-recurso"](ctx):"");if(!dentro)return"";
  return `<div style="position:absolute;left:50%;top:${(TL().rcy*576).toFixed(1)}px;transform:translate(-50%,${((1-o)*6).toFixed(1)}px)">${dentro}</div>`}
+// Imágenes sobre ti (st.imagenes): hasta 3 en fila encima de la cabeza. Ancho, alto y posición medidos en el reel de referencia
+// (@authenticallynana): cada una 20 % del ancho, 3:4, borde superior al 12 %. Cada una se ancla a su clip, no al segundo del video.
+const imagenesPuestas=()=>(st.imagenes||[]).map(x=>{const c=CLIPS.find(c=>c.id==x.clip);return c&&{...x,a:c.start+x.desde,b:c.start+x.desde+x.dur}}).filter(Boolean);
+function imagenesHTML(t){const L=imagenesPuestas().filter(x=>t>=x.a&&t<x.b).slice(0,3);if(!L.length)return"";
+ return `<div style="position:absolute;left:0;right:0;top:69px;display:flex;gap:5px;justify-content:center">${L.map(x=>`<img src="assets/recursos/${encodeURIComponent(x.archivo)}" style="width:65px;height:87px;object-fit:cover;border-radius:2px;box-shadow:0 2px 8px #0006">`).join("")}</div>`}
 // Los subtítulos se apartan: mientras hay una sección de recursos con tarjeta o contador, suben para quedar encima del contador (como en el reel). Y en px del video (1080x1920).
 function recursoSubY(t,Y){const s=RECS&&RECS.secciones&&RECS.secciones.find(x=>t>=x.a&&t<x.b);if(!s||!(st.recurso.includes("tarjeta-recurso")||st.recurso.includes("contador-seccion")))return Y;return Math.min(Y,TL().rcy*1920-230)}
 

@@ -64,7 +64,7 @@
   let zonas = [];   // bloques que se pueden tocar en la línea de tiempo
   // solo salen las pistas que tienen algo en este video
   function acomodar() {
-    const vacia = { "Títulos": !TITLES.length, Pantallas: !CVW.length, Transiciones: !momentos().length, Efectos: !st.face.length && !stickers().length, Sonidos: !eventosTodos().length };
+    const vacia = { "Títulos": !TITLES.length, Pantallas: !CVW.length, Transiciones: !momentos().length, Efectos: !st.face.length && !stickers().length && !imagenesPuestas().length, Sonidos: !eventosTodos().length };
     const ver = PISTAS.filter(p => !vacia[p[0]]), clave = ver.map(p => p[0]).join();
     ALTO = 0; Y = {}; for (const [n, h] of ver) { Y[n] = [ALTO, h]; ALTO += h + HUECO }
     if (clave !== puestas) { puestas = clave; nombres.innerHTML = ver.map(([n, h]) => `<div style="height:${h}px;margin-bottom:${HUECO}px">${n}</div>`).join(""); cv.style.height = ALTO + "px" }
@@ -127,6 +127,10 @@
     if (todo.length) { const n = "Todo el video: " + todo.map(id => nombreDe("face", id)).join(", "); bloque("Efectos", 0, TOTAL, n); zonas.push({ pista: "Efectos", a: 0, b: TOTAL, efectos: true, nombre: n }) }
     if (st.face.includes("encogimiento")) marca("Efectos", TL().escini, TL().escini + TL().escdur, { efectos: true, nombre: nombreDe("face", "encogimiento") });
     if (!st.face.length) stickers().forEach(T => { bloque("Efectos", T.a, T.b, "Sticker"); zonas.push({ pista: "Efectos", a: T.a, b: T.b, stickers: true, nombre: "Sticker" }) });
+    imagenesPuestas().forEach(x => {
+      marca("Efectos", x.a, x.b, { imagen: x.id, t: x.a, nombre: "Imagen: " + x.archivo });
+      cx.fillStyle = "#fff"; cx.fillRect(X(x.a), Y.Efectos[0] + 3, Math.max(4, X(x.b - x.a)), Y.Efectos[1] - 6);   // en blanco para verse sobre la barra de "todo el video"
+    });
     if (Y.Sonidos) eventosTodos().forEach(([t, k]) => {
       cx.globalAlpha = sonidoQuitado(t, k) ? .28 : 1; marca("Sonidos", Math.max(0, t), Math.max(0, t), { t, k, nombre: (sonidoQuitado(t, k) ? "Quitado: " : "Sonido: ") + k }); cx.globalAlpha = 1;
     });
@@ -180,6 +184,9 @@
         const todos = iguales.every(c => (st.sinSonidos || []).includes(c));
         return [[(fuera ? "Devolver " : "Quitar ") + x.k, cambiar([claveSonido(x.t, x.k)], !fuera)], [(todos ? "Devolver" : "Quitar") + " todos los " + x.k, cambiar(iguales, !todos)]];
       }), cerrar]);
+    } else if (z.imagen) {
+      seek(z.t);
+      ofrecer(e.clientX, e.clientY, "Imagen · " + reloj(z.t), [...zonas.filter(x => x.imagen && x.t < z.b && x.b > z.a).map(x => ["Quitar " + x.nombre.slice(8), () => st.imagenes = st.imagenes.filter(i => i.id != x.imagen)]), cerrar]);
     } else if (z.efectos) ofrecer(e.clientX, e.clientY, "Efectos de todo el video", [...st.face.map(id => ["Quitar " + nombreDe("face", id), () => st.face = st.face.filter(x => x != id)]), cerrar]);
     else ofrecer(e.clientX, e.clientY, "Stickers", [["Quitar todos", () => st.stk = "ninguno"], cerrar]);
   });
