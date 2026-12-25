@@ -69,11 +69,19 @@ function panelHTML(T_){let h="";
 return h}
 const COMB={color:["color","paleta"],final:["mezcla","textos","avisos","render"]};
 let ENTRO="",ENTRO_T;
+// "Imágenes sobre ti": tocar una la pone en el momento actual durante 2 s (el reel no deja ver cuánto duran)
+function seccionImagenes(P){const d=document.createElement("div");d.innerHTML=`<h3>Imágenes sobre ti</h3><p style="color:var(--ui-text-3)">Ponte en el momento del video y toca una imagen. Salen hasta 3 a la vez, encima de tu cabeza. Sube más con ＋ Subir → Recurso.</p><div style="display:flex;gap:8px;flex-wrap:wrap"></div>`;const h3=P.querySelector("h3");if(h3)h3.before(d);else P.appendChild(d);
+ const caja=d.lastChild;fetch("/api/recursos").then(r=>r.ok?r.json():[]).then(L=>{if(!L.length){caja.textContent="Aún no hay imágenes en este video.";return}
+  L.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="btn";b.title=n;b.style.padding="3px";const im=document.createElement("img");im.src="assets/recursos/"+encodeURIComponent(n);im.alt=n;im.style.cssText="display:block;width:54px;height:72px;object-fit:cover;border-radius:4px";b.appendChild(im);
+   b.onclick=()=>{const c=CLIPS[clipAt(G)],t=G;if(imagenesPuestas().filter(x=>t>=x.a&&t<x.b).length>=3){alert("Ya hay 3 imágenes en este momento. Quita una tocándola en la línea de tiempo.");return}
+    st.imagenes=[...(st.imagenes||[]),{id:Date.now().toString(36),archivo:n,clip:c.id,desde:Math.floor((t-c.start)*1000)/1000,dur:2}];commit();lastRecurso="";frame(true)};
+   caja.appendChild(b)})}).catch(()=>{caja.textContent="No se pudo leer la lista. Reinicia el servidor del Estudio."})}
 function renderPanel(){const P=$("#panel");let h=(COMB[tab]||[tab]).map(panelHTML).join("");
  h=`<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center;color:var(--ui-text-3);font-size:12px"><button class="btn" id="ayuda" title="Ayuda y atajos" aria-pressed="${document.body.classList.contains("con-ayuda")}">?</button><details class="menu"><summary class="btn" title="Favoritos y ocultos">⋯</summary><div>★ favorito (va primero en todos los videos) · ✕ ocultar <button class="btn ${verOcultos?'on':''}" id="verOc">${verOcultos?'Esconder ocultos':'Ver ocultos ('+PREF.ocultos.length+')'}</button></div></details></div>`+h;
  const GUIA={cortes:"Marca lo que sobra (pausas, muletillas, errores). Al reproducir se salta; se corta de verdad al renderizar.",recetas:"“Aplicar todo” pone el estilo del creador en tu video y lo reproduce desde el inicio.",estilo:"Clic en un estilo: salta a una parte con subtítulos y la reproduce.",titulos:"Clic en un estilo: salta al título “TIP #1” y lo reproduce. El gancho del inicio usa el mismo estilo.",trans:"Clic en una transición: salta 1 s antes del cambio del clip 01 al 02 y la reproduce.",efectos:"Clic en un efecto: “sobre ti” salta a una toma tuya; “sobre el CV” salta al recorrido del CV.",color:"Clic en un color o en un modo de paleta: salta a una toma o a un título para ver el cambio.",final:"Corrige textos, revisa la zona segura de Instagram y guarda tu selección para Claude.",paleta:"Clic en un modo: salta a un título para ver los colores aplicados.",sonido:"Activa “Sonido” bajo el video. Los botones ▶ suenan al instante.",textos:"",avisos:"",render:""};
  if(GUIA[tab])h=`<div class="ayuda">👁 ${GUIA[tab]}</div>`+h;
  P.innerHTML=h;
+ if(tab=="efectos")seccionImagenes(P);
  if(tab!=ENTRO){ENTRO=tab;P.classList.add("cambio");clearTimeout(ENTRO_T);ENTRO_T=setTimeout(()=>P.classList.remove("cambio"),800)}/* solo al cambiar de pestaña o fase: elegir una tarjeta no repite la entrada */
  P.querySelectorAll("[data-oir]").forEach(b=>b.onclick=()=>oirFile(b.dataset.oir));
  P.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>{const[f,e]=b.dataset.ver.split("|");veredicto(f,e)});

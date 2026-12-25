@@ -122,6 +122,10 @@ class H(http.server.SimpleHTTPRequestHandler):
             p = os.path.join(RAIZ, "referencias", m[1], m[2], m[3])
             if not os.path.isfile(p): return self.send_error(404)
             return self._archivo(p)
+        if self.path == "/api/recursos":  # imágenes subidas a este video, para ponerlas sobre ti
+            d = "assets/recursos"
+            L = sorted(n for n in os.listdir(d) if n.lower().endswith(tuple(IMAGEN))) if os.path.isdir(d) else []
+            return self._json(json.dumps(L).encode())
         if self.path == "/api/sonidos":
             return self._json(open(SONIDOS, "rb").read() if os.path.exists(SONIDOS) else b"{}")
         if self.path == "/api/prefs":
