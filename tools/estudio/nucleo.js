@@ -33,6 +33,10 @@ const _cv=document.createElement("canvas").getContext("2d");
 function ajusteAncho(lineas,peso,frac,esp,fam){_cv.font=`${peso} 100px ${fam||"Inter"}`;const w=Math.max(...lineas.map(l=>_cv.measureText(l).width+esp*100*l.length),1);return 324*frac/(w/100)}
 // Transiciones quitadas una por una (st.sinTrans): se anclan al clip y a lo que va corrido dentro de él, no al segundo del video.
 const claveTrans=t=>{const c=CLIPS[clipAt(t)];return c.id+"@"+(t-c.start).toFixed(1)},quitada=t=>(st.sinTrans||[]).includes(claveTrans(t));
+// Efectos de sonido quitados uno por uno (st.sinSonidos): mismo anclaje que las transiciones, más el nombre del sonido.
+const claveSonido=(t,k)=>claveTrans(t)+"|"+k,sonidoQuitado=(t,k)=>(st.sinSonidos||[]).includes(claveSonido(t,k));
+// al reproducir, el sonido se pide cerca de su segundo, no exactamente en él
+const sonidoQuitadoAhora=k=>(st.sinSonidos||[]).some(x=>{const [ancla,n]=x.split("|"),[id,d]=ancla.split("@"),c=CLIPS.find(c=>c.id==id);return n==k&&c&&Math.abs(c.start+ +d-G)<.4});
 function ccTodas(){const m=TL().momentos;return m&&m.length?m:CLIPS.slice(1).filter((c,i)=>!(st.cta=="cta-negro"&&i==CLIPS.length-2)).map(c=>c.start)}
 function ccMom(){return ccTodas().filter(t=>!quitada(t))}
 // Justo después de una pantalla (0.35 s): progreso 0→1 del "asentamiento" del video, para que la salida no sea un salto seco.

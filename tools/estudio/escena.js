@@ -22,7 +22,7 @@ let TARJ=[],CARDS=[],CARDKEY="",lastCards="",lastPh=-1,PAL=null,typing=false,AC=
 const SFXF=CAT.sonidos,SB={};let SFXLIB=[];fetch("assets/sfx/index.json").then(r=>r.json()).then(x=>SFXLIB=x).catch(()=>{});
 const sfxFile=k=>(st.sfxMap&&st.sfxMap[k])||SFXF[k];
 function playFile(f){AC=AC||new AudioContext();fetch("assets/sfx/"+f).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{const n=AC.createBufferSource();n.buffer=b;n.connect(AC.destination);n.start()})}
-function sfx(k){if(!st.sfx.includes(k)||v.muted)return;const now=performance.now();if(now-(lastS[k]||0)<(k=="teclado"?60:250))return;lastS[k]=now;
+function sfx(k){if(!st.sfx.includes(k)||v.muted||sonidoQuitadoAhora(k))return;const now=performance.now();if(now-(lastS[k]||0)<(k=="teclado"?60:250))return;lastS[k]=now;
  AC=AC||new AudioContext();const go=b=>{const n=AC.createBufferSource(),g=AC.createGain();g.gain.value=k=="teclado"?.5:.8;n.buffer=b;n.connect(g);g.connect(AC.destination);n.start()};
  const f=sfxFile(k);if(SB[f])return go(SB[f]);fetch(`assets/sfx/${f}`).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{SB[f]=b;go(b)}).catch(()=>{})}
 function applyPal(){const r=PAL&&PAL.roles,x=$("#st").style,set=(k,v)=>x.setProperty(k,v);

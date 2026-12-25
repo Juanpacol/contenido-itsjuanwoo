@@ -5,7 +5,8 @@ const FUENTES={sub:{entorno:["Inter","Instrument Serif"],minimal:["Inter"],"tech
 const BASEF={pop:"Archivo Black",clean:"Inter",bold:"Arial Black",impacto:"Impact"};
 function fuentesUsadas(){const f=new Set();const add=a=>(a||[]).forEach(x=>f.add(x));
  add(FUENTES.sub[st.sub]||[BASEF[st.base]]);add(FUENTES.title[st.title]||["Archivo Black","Instrument Serif"]);add(FUENTES.cv[st.cv]);add(FUENTES.cta[st.cta]||(st.cta=="cta-comentario"?["Inter","JetBrains Mono"]:[]));return [...f]}
-function eventosSonido(){const e=[];const on=k=>st.sfx.includes(k);
+const eventosSonido=()=>eventosTodos().filter(([t,k])=>!sonidoQuitado(t,k));
+function eventosTodos(){const e=[];const on=k=>st.sfx.includes(k);
  if(on("whoosh")&&!esPantalla())TRANS.forEach(t=>e.push([t,"whoosh"]));
  TITLES.forEach(T=>{if(T.hook){if(on("impacto"))e.push([T.a,"impacto"])}else if(on("pop"))e.push([T.a,"pop"])});
  TITLES.forEach(T=>{if(!T.cta&&on("campanita"))e.push([T.a,"campanita"])});
