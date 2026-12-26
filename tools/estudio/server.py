@@ -108,6 +108,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
+        if self.path == "/api/video": return self._json(json.dumps(SLUG).encode())  # lo usa inicio.py
         if self.path == "/api/estado": return self._json(json.dumps(estado()).encode())
         if self.path == "/api/render": return self._json(json.dumps(estado_render()).encode())
         if self.path == "/api/subida": return self._json(json.dumps(estado_ingesta()).encode())
