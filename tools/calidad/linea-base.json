@@ -11,6 +11,14 @@
   "ancho": -1.2,
   "alto_w": 24.3
  },
+ "julia-alrededor": {
+  "ancho": -13.7,
+  "alto_w": -6.2
+ },
+ "julia-frase-apilada": {
+  "ancho": -12.7,
+  "alto_w": -6.4
+ },
  "julia-letterbox": {
   "ancho": -0.3,
   "alto_w": -43.3

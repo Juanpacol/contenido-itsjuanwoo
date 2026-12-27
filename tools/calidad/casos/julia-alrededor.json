@@ -1,0 +1,72 @@
+{
+ "descripcion": "Palabras repartidas de @anyway.julia (t=34.2)",
+ "referencia": {
+  "video": "referencias/ref-F2NiNx3RZ.mp4",
+  "t": 34.2,
+  "caja": [
+   0.05,
+   0.34,
+   0.95,
+   0.68
+  ],
+  "color": "claro"
+ },
+ "nuestro": {
+  "color": "claro",
+  "caja": [
+   0.05,
+   0.34,
+   0.95,
+   0.68
+  ]
+ },
+ "estado": {
+  "trans": "palabras-alrededor"
+ },
+ "tlf": {
+  "momentos": [
+   10.0
+  ],
+  "dur": 2
+ },
+ "palabras": [
+  [
+   10.0,
+   10.2,
+   "if"
+  ],
+  [
+   10.2,
+   10.4,
+   "i'll"
+  ],
+  [
+   10.4,
+   10.6,
+   "make"
+  ],
+  [
+   10.6,
+   10.8,
+   "it"
+  ],
+  [
+   10.8,
+   11.0,
+   "to"
+  ],
+  [
+   11.0,
+   11.2,
+   "the"
+  ],
+  [
+   11.2,
+   11.4,
+   "thing"
+  ]
+ ],
+ "t": 11.6,
+ "neutro": true,
+ "fuentes": true
+}

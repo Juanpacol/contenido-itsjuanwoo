@@ -66,6 +66,13 @@
   "estS": "",
   "colS": "",
   "escS": 1,
+  "fapal": 12,
+  "fatam": 66,
+  "fatop": 27,
+  "facolor": "#FFFFFF",
+  "faemoji": "",
+  "patam": 38,
+  "pacolor": "#FFFFFF",
   "qzblur": 8,
   "qzgris": 1,
   "qzcolor": "#FFFFFF",
@@ -1014,6 +1021,111 @@
     "desc": "Giro y escala.",
     "extra": 0,
     "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
+   },
+   {
+    "id": "frase-apilada",
+    "nombre": "Frase serif que se apila",
+    "desc": "Lo que vas diciendo se apila en letra serif blanca sobre tu video, una línea tras otra, sin borrar las anteriores. (de @anyway.julia)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Frase serif que se apila",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.4,
+       4,
+       0.05,
+       " s"
+      ],
+      [
+       "fapal",
+       "Palabras acumuladas",
+       2,
+       14,
+       1,
+       ""
+      ],
+      [
+       "fatam",
+       "Tamaño máximo de la letra",
+       20,
+       80,
+       1,
+       "px"
+      ],
+      [
+       "fatop",
+       "Altura",
+       10,
+       60,
+       1,
+       " %"
+      ],
+      [
+       "facolor",
+       "Color de la letra",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Con el emoji y el tiempo del original",
+      "valores": {
+       "dur": 2.3,
+       "faemoji": "😅"
+      }
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": [
+     [
+      0,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "id": "palabras-alrededor",
+    "nombre": "Palabras repartidas alrededor",
+    "desc": "La frase se parte en cuatro y aparece de golpe en distintos puntos a tu alrededor, en serif blanca pequeña. (de @anyway.julia)",
+    "extra": 1,
+    "ajustes": {
+     "titulo": "Palabras repartidas alrededor",
+     "controles": [
+      [
+       "dur",
+       "Cuánto dura",
+       0.4,
+       4,
+       0.05,
+       " s"
+      ],
+      [
+       "patam",
+       "Tamaño de la letra",
+       16,
+       48,
+       1,
+       "px"
+      ],
+      [
+       "pacolor",
+       "Color de la letra",
+       "color"
+      ]
+     ],
+     "original": {
+      "etiqueta": "Tiempo y blanco del original",
+      "valores": {
+       "dur": 1,
+       "pacolor": "#FFFFFF"
+      }
+     },
+     "momentos": true
+    },
+    "pantalla": true,
+    "sonidos": []
    },
    {
     "id": "quiebre-gris",
