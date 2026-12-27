@@ -195,6 +195,14 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_POST(self):
         global PROC
         if self.path.startswith("/api/subir"): return self._subir()
+        if self.path == "/api/chat":  # solo el Estudio de esta misma página (gasta del plan de Claude)
+            if self.headers.get("Origin") not in (f"http://127.0.0.1:{port}", f"http://localhost:{port}"): return self.send_error(403)
+            try:
+                p = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 20000)))
+                pedido = (str(p["texto"]), str(p["modelo"]), dict(p["estado"]))
+            except Exception: return self.send_error(400)
+            sys.path.insert(0, AQUI); import chat
+            return self._json(json.dumps(chat.responder(*pedido)).encode())
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
         datos = json.loads(body)  # valida
         mio = self.headers.get("Origin") in (f"http://127.0.0.1:{port}", f"http://localhost:{port}")
