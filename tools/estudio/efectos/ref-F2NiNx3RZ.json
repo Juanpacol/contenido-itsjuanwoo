@@ -85,7 +85,7 @@
    "hasta": 23.33,
    "que_hace": "A pantalla completa, una línea nueva por golpe y emoji al final",
    "que_pones": "toma, frase",
-   "estado": "pendiente"
+   "estado": "hecha"
   },
   {
    "id": "maleta",
@@ -135,7 +135,7 @@
    "hasta": 34.63,
    "que_hace": "Palabras en distintos puntos sin tapar la cara",
    "que_pones": "toma, frase",
-   "estado": "pendiente"
+   "estado": "hecha"
   },
   {
    "id": "texto-curvo",

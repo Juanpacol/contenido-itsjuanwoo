@@ -68,10 +68,11 @@ def superponer(ref_f, ref_m, nue_f, nue_m, destino):
     return iou
 
 
-def proyecto_neutro():
+def proyecto_neutro(fuentes=False):
     """Proyecto temporal con un video sintético, para piezas que alteran el video de atrás y no deben dibujarse sobre el tuyo. Devuelve su carpeta."""
     d = os.path.join(ROOT, "videos", f"zz-neutro-{os.getpid()}"); os.makedirs(d)
     for n, o in (("server.py", "../../tools/estudio/server.py"), ("estudio.html", "../../tools/estudio/estudio.html")): os.symlink(o, os.path.join(d, n))
+    if fuentes: os.makedirs(os.path.join(d, "assets")); os.symlink("../../../assets/fonts", os.path.join(d, "assets", "fonts"))  # "fuentes": true → las letras reales, no las del sistema
     clip = os.path.join(d, "neutro.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=duration=30:size=540x960:rate=30", "-f", "lavfi", "-i", "sine=frequency=300:duration=30", "-c:v", "libx264", "-c:a", "aac", "-shortest", clip], check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, "tools/ingestar_toma.py"), d, clip, "--nombre", "neutro", "--sin-transcribir"], capture_output=True, check=True)
@@ -113,7 +114,7 @@ def main():
     ref = medir(ref_f, COLOR[caso["referencia"]["color"]], cj)
     if not ref:
         sys.exit("No encontré la tinta en el cuadro del original.")
-    neutro = proyecto_neutro() if caso.get("neutro") else None   # "neutro": true → el caso se dibuja sobre un video sintético propio, nunca sobre el tuyo
+    neutro = proyecto_neutro(caso.get("fuentes")) if caso.get("neutro") else None   # "neutro": true → el caso se dibuja sobre un video sintético propio, nunca sobre el tuyo
     proc, puerto = servidor(neutro); salida = os.path.join("/tmp", f"cal_{nombre}.png")
     try:
         extra = {}; hist = []

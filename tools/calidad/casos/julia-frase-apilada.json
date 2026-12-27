@@ -1,0 +1,77 @@
+{
+ "descripcion": "Frase serif apilada de @anyway.julia (t=23.0)",
+ "referencia": {
+  "video": "referencias/ref-F2NiNx3RZ.mp4",
+  "t": 23.0,
+  "caja": [
+   0.08,
+   0.25,
+   0.92,
+   0.56
+  ],
+  "color": "claro"
+ },
+ "nuestro": {
+  "color": "claro",
+  "caja": [
+   0.08,
+   0.25,
+   0.92,
+   0.56
+  ]
+ },
+ "estado": {
+  "trans": "frase-apilada"
+ },
+ "tlf": {
+  "momentos": [
+   10.0
+  ],
+  "dur": 3
+ },
+ "palabras": [
+  [
+   10.0,
+   10.2,
+   "what"
+  ],
+  [
+   10.2,
+   10.4,
+   "did"
+  ],
+  [
+   10.4,
+   10.6,
+   "move"
+  ],
+  [
+   10.6,
+   10.8,
+   "is"
+  ],
+  [
+   10.8,
+   11.0,
+   "something"
+  ],
+  [
+   11.0,
+   11.2,
+   "i"
+  ],
+  [
+   11.2,
+   11.4,
+   "never"
+  ],
+  [
+   11.4,
+   11.6,
+   "planned"
+  ]
+ ],
+ "t": 11.9,
+ "neutro": true,
+ "fuentes": true
+}
