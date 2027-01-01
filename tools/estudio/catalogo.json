@@ -1002,6 +1002,20 @@
     "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
    },
    {
+    "id": "brochazo",
+    "nombre": "Brochazo",
+    "desc": "La escena entra pintada a brochazos. (propia, video Vapor)",
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
+   },
+   {
+    "id": "luz-calida",
+    "nombre": "Luz cálida",
+    "desc": "Un destello ámbar suave entre escenas. (propia, video Vapor)",
+    "extra": 0,
+    "sin_miniatura": "es movimiento: no tiene un cuadro fijo que mostrar"
+   },
+   {
     "id": "iris-reveal",
     "nombre": "Iris",
     "desc": "Un círculo que se abre.",
