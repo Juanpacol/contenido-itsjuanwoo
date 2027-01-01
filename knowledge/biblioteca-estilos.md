@@ -67,3 +67,6 @@ Medidas por código: `python3 tools/medidas.py referencias/<nombre>.mp4` escribe
 | 2026-12-16 | sam.john.creates (segunda pasada, cuadro por cuadro) | Piezas nuevas: Pastilla de color (Estilo), Letras que crecen (Títulos), pantalla de color gruesa con estilos naranja/negro y Montserrat Black (Transiciones). Pendientes: texto detrás del sujeto, glitch RGB, destello térmico | Estilo; Títulos; Transiciones |
 | 2026-12-16 | sam.john.creates (texto detrás del sujeto) | Pieza nueva: Texto detrás de ti (Títulos) + tools/recorte.py (recorte de persona con modelo local). Pendiente: el destello térmico amarillo/morado | Títulos |
 | 2026-12-17 | reel de 3 cursos (DzV8EyqJu, toma única) | Piezas nuevas: Recurso recomendado, Contador de la lista y Etiquetas bajo el recurso (Efectos → Recursos recomendados; las antiguas "Tarjetas de evidencia" pasan a llamarse "Pruebas en pantalla"), con subtítulos que se apartan; guion con marcas (tools/plantillas). Pendiente: desfase por tipo, tipografía de YouTube, camino completo con un video real | Efectos |
+
+## Pintura y collage (propia)
+Video de imágenes con música, sin persona a cámara: `knowledge/receta-pintura-cafe.md`.
